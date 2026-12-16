@@ -80,7 +80,11 @@ nav.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3p
 .bar::after{content:'';position:absolute;top:0;bottom:0;left:calc(var(--lx) + 5px);width:35px;background:var(--gold);clip-path:polygon(22px 0,35px 0,13px 100%,0 100%);pointer-events:none}
 .bar{position:relative;--lx:150px}
 @media(min-width:1272px){.bar::before{left:-38px;width:calc(var(--lx) + 68px);clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}}
-#nav{margin-left:22px}
+.navw{position:relative;flex:1;min-width:0;align-self:stretch;display:flex;margin-left:22px}
+.nvh{position:absolute;top:0;bottom:3px;width:30px;border:0;padding:0;display:flex;align-items:center;color:rgb(255 255 255/.7);font:400 26px/1 Barlow,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.nvh.l{left:0;justify-content:flex-start;padding-left:2px;background:linear-gradient(90deg,var(--navy) 35%,transparent)}
+.nvh.r{right:0;justify-content:flex-end;padding-right:2px;background:linear-gradient(270deg,var(--navy) 35%,transparent)}
+.navw.cl .nvh.l,.navw.cr .nvh.r{opacity:1;pointer-events:auto}
 .bar{display:flex;align-items:center;gap:10px;padding-block:0}
 .bar .home{flex:none;display:flex;align-items:center;padding:6px 0}
 .bar .home{position:relative}
@@ -96,14 +100,14 @@ nav.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3p
 .sub a.ext{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold);font-weight:700}
 .rul .tbtn{min-height:42px;font-size:17px;padding:0 18px;margin:12px 0 4px}
 </style>
-<nav class="top" aria-label="Main"><div class="wrap bar"><a class="home" href="#home" aria-label="Rumble Pit HQ home"><img src="img/league.png?v=2" width="895" height="400" alt="Rumble Pit"></a><div class="scroll" id="nav">
+<nav class="top" aria-label="Main"><div class="wrap bar"><a class="home" href="#home" aria-label="Rumble Pit HQ home"><img src="img/league.png?v=2" width="895" height="400" alt="Rumble Pit"></a><div class="navw"><div class="scroll" id="nav">
 <a href="#home" data-s="home">Home</a><a href="#news" data-s="news">News</a><a href="#rosters" data-s="rosters">Rosters</a><a href="#standings" data-s="season">2026 Season</a><a href="#history" data-s="history">History</a>
-</div></div>
+</div><button class="nvh l" type="button" tabindex="-1" aria-hidden="true">‹</button><button class="nvh r" type="button" tabindex="-1" aria-hidden="true">›</button></div></div>
 <div class="sub" id="sub" hidden><div class="wrap scroll"><a href="#news" data-s="news">Latest</a><a href="#rumble-report" data-s="rumble-report">Rumble Report</a><a href="#monday-night-sweat" data-s="monday-night-sweat">Monday Night Sweat</a></div></div>
 <div class="sub" id="sub3" hidden><div class="wrap scroll"><a href="#standings" data-s="standings">Standings</a><a href="#playoffs" data-s="playoffs">Playoffs</a></div></div>
 <div class="sub" id="sub4" hidden><div class="wrap scroll"><a href="#rosters" data-s="rosters">Team Rosters</a><a href="#contracts" data-s="contracts">All Contracts</a><a href="#draft-budget" data-s="draft-budget">Draft Budget</a><a href="#how-contracts-work" data-s="how-contracts-work">How Contracts Work</a><a class="ext" href="https://docs.google.com/forms/d/e/1FAIpQLSfobLU0g63R5P59h0xK6CkMAsirrg_6sA5MnKZ_QowT2pLt-A/viewform" target="_blank" rel="noopener">Submit a Trade ↗</a></div></div>
 <div class="sub" id="sub2" hidden><div class="wrap scroll"><a href="#history" data-s="history">Champions</a><a href="#best-worst" data-s="best-worst">Best &amp; Worst</a><a href="#records" data-s="records">All-Time Records</a><a href="#owners" data-s="owners">Owner Stats</a></div></div>
-</nav><script>{const n=document.querySelector('nav.top .bar'),h=n.querySelector('.home'),f=()=>n.style.setProperty('--lx',Math.round(h.getBoundingClientRect().right-n.getBoundingClientRect().left)+'px');f();addEventListener('resize',f);addEventListener('load',f)}</script>
+</nav><script>{const n=document.querySelector('nav.top .bar'),h=n.querySelector('.home'),f=()=>n.style.setProperty('--lx',Math.round(h.getBoundingClientRect().right-n.getBoundingClientRect().left)+'px');f();addEventListener('resize',f);addEventListener('load',f)}</script><script>{const w=document.querySelector('.navw'),n=document.getElementById('nav'),u=()=>{const m=n.scrollWidth-n.clientWidth;w.classList.toggle('cl',n.scrollLeft>2);w.classList.toggle('cr',n.scrollLeft<m-2)};n.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('load',u);new ResizeObserver(u).observe(n);w.querySelector('.l').onclick=()=>n.scrollBy({left:-n.clientWidth*.6,behavior:'smooth'});w.querySelector('.r').onclick=()=>n.scrollBy({left:n.clientWidth*.6,behavior:'smooth'});u()}</script>
 
 <style>
 .ticker{background:var(--card);border-bottom:1px solid var(--rule)}
