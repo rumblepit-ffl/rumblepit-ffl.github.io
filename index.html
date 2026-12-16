@@ -75,12 +75,11 @@ table.ro{width:100%;border-collapse:collapse;font-size:15px}
 <body>
 
 <style>
-nav.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgb(0 0 0/.25)}
+nav.top{position:sticky;top:0;z-index:20;--lx:150px;background:linear-gradient(90deg,#fff 0 var(--lx),var(--navy) calc(var(--lx) + 20px));border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgb(0 0 0/.25)}
 .bar{display:flex;align-items:center;gap:10px;padding-block:0}
 .bar .home{flex:none;display:flex;align-items:center;padding:6px 0}
 .bar .home{position:relative}
-.bar .home::before{content:"";position:absolute;inset:-4px -14px;background:radial-gradient(closest-side,rgb(255 255 255/.30),rgb(255 255 255/.10) 60%,transparent);pointer-events:none}
-.bar .home img{position:relative;height:40px;width:auto;filter:drop-shadow(0 0 2px rgb(255 255 255/.9)) drop-shadow(0 0 8px rgb(255 255 255/.45))}
+.bar .home img{position:relative;height:40px;width:auto}
 @media(min-width:700px){.bar .home img{height:50px}}
 #nav{display:flex;gap:2px;flex:1;min-width:0;align-self:stretch}
 #nav a{flex:none;display:flex;align-items:center;color:#fff;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;padding:0 10px;border-bottom:3px solid transparent;text-transform:uppercase}
@@ -92,14 +91,14 @@ nav.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3p
 .sub a.ext{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold);font-weight:700}
 .rul .tbtn{min-height:42px;font-size:17px;padding:0 18px;margin:12px 0 4px}
 </style>
-<nav class="top" aria-label="Main"><div class="wrap bar"><a class="home" href="#home" aria-label="Rumble Pit HQ home"><img src="img/league.png" width="895" height="400" alt="Rumble Pit"></a><div class="scroll" id="nav">
+<nav class="top" aria-label="Main"><div class="wrap bar"><a class="home" href="#home" aria-label="Rumble Pit HQ home"><img src="img/league.png?v=2" width="895" height="400" alt="Rumble Pit"></a><div class="scroll" id="nav">
 <a href="#home" data-s="home">Home</a><a href="#news" data-s="news">News</a><a href="#standings" data-s="season">2026 Season</a><a href="#rosters" data-s="rosters">Rosters</a><a href="#history" data-s="history">History</a>
 </div></div>
 <div class="sub" id="sub" hidden><div class="wrap scroll"><a href="#news" data-s="news">Latest</a><a href="#rumble-report" data-s="rumble-report">Rumble Report</a><a href="#monday-night-sweat" data-s="monday-night-sweat">Monday Night Sweat</a></div></div>
 <div class="sub" id="sub3" hidden><div class="wrap scroll"><a href="#standings" data-s="standings">Standings</a><a href="#playoffs" data-s="playoffs">Playoffs</a></div></div>
 <div class="sub" id="sub4" hidden><div class="wrap scroll"><a href="#rosters" data-s="rosters">Team Rosters</a><a href="#contracts" data-s="contracts">All Contracts</a><a href="#draft-budget" data-s="draft-budget">Draft Budget</a><a href="#how-contracts-work" data-s="how-contracts-work">How Contracts Work</a><a class="ext" href="https://docs.google.com/forms/d/e/1FAIpQLSfobLU0g63R5P59h0xK6CkMAsirrg_6sA5MnKZ_QowT2pLt-A/viewform" target="_blank" rel="noopener">Submit a Trade ↗</a></div></div>
 <div class="sub" id="sub2" hidden><div class="wrap scroll"><a href="#history" data-s="history">Champions</a><a href="#best-worst" data-s="best-worst">Best &amp; Worst</a><a href="#records" data-s="records">All-Time Records</a><a href="#owners" data-s="owners">Owner Stats</a></div></div>
-</nav>
+</nav><script>{const n=document.querySelector('nav.top'),h=n.querySelector('.home'),f=()=>n.style.setProperty('--lx',Math.round(h.getBoundingClientRect().right)+'px');f();addEventListener('resize',f);addEventListener('load',f)}</script>
 
 <style>
 .ticker{background:var(--card);border-bottom:1px solid var(--rule)}
@@ -123,7 +122,7 @@ footer img{height:46px;width:auto;background:#fff;border-radius:6px;padding:4px 
 footer nav{display:flex;flex-wrap:wrap;gap:16px}
 footer nav a{color:#fff;font-weight:600}
 </style>
-<footer><div class="wrap"><img src="img/league.png" alt="Rumble Pit" width="895" height="400"><nav aria-label="Footer"><a href="#home">Home</a><a href="#rumble-report">Rumble Report</a><a href="#standings">Standings</a><a href="#playoffs">Playoffs</a><a href="#rosters">Rosters</a><a href="#history">History</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfobLU0g63R5P59h0xK6CkMAsirrg_6sA5MnKZ_QowT2pLt-A/viewform" target="_blank" rel="noopener">Submit a Trade ↗</a></nav><span>© <span id="cyear">2026</span> Rumble Pit Media Enterprises LLC.</span><script>document.getElementById('cyear').textContent=new Date().getFullYear()</script></div></footer>
+<footer><div class="wrap"><img src="img/league.png?v=2" alt="Rumble Pit" width="895" height="400"><nav aria-label="Footer"><a href="#home">Home</a><a href="#rumble-report">Rumble Report</a><a href="#standings">Standings</a><a href="#playoffs">Playoffs</a><a href="#rosters">Rosters</a><a href="#history">History</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfobLU0g63R5P59h0xK6CkMAsirrg_6sA5MnKZ_QowT2pLt-A/viewform" target="_blank" rel="noopener">Submit a Trade ↗</a></nav><span>© <span id="cyear">2026</span> Rumble Pit Media Enterprises LLC.</span><script>document.getElementById('cyear').textContent=new Date().getFullYear()</script></div></footer>
 
 <style>
 section.blk{margin-top:28px}
