@@ -75,7 +75,11 @@ table.ro{width:100%;border-collapse:collapse;font-size:15px}
 <body>
 
 <style>
-nav.top{position:sticky;top:0;z-index:20;--lx:150px;background:linear-gradient(90deg,#fff 0 var(--lx),var(--navy) calc(var(--lx) + 20px));border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgb(0 0 0/.25)}
+nav.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgb(0 0 0/.25)}
+.bar::before{content:'';position:absolute;top:0;bottom:0;left:-100vw;width:calc(100vw + var(--lx) + 30px);background:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);pointer-events:none}
+.bar::after{content:'';position:absolute;top:0;bottom:0;left:calc(var(--lx) + 8px);width:32px;background:var(--gold);clip-path:polygon(22px 0,32px 0,10px 100%,0 100%);pointer-events:none}
+.bar{position:relative;--lx:150px}
+#nav{margin-left:22px}
 .bar{display:flex;align-items:center;gap:10px;padding-block:0}
 .bar .home{flex:none;display:flex;align-items:center;padding:6px 0}
 .bar .home{position:relative}
@@ -98,7 +102,7 @@ nav.top{position:sticky;top:0;z-index:20;--lx:150px;background:linear-gradient(9
 <div class="sub" id="sub3" hidden><div class="wrap scroll"><a href="#standings" data-s="standings">Standings</a><a href="#playoffs" data-s="playoffs">Playoffs</a></div></div>
 <div class="sub" id="sub4" hidden><div class="wrap scroll"><a href="#rosters" data-s="rosters">Team Rosters</a><a href="#contracts" data-s="contracts">All Contracts</a><a href="#draft-budget" data-s="draft-budget">Draft Budget</a><a href="#how-contracts-work" data-s="how-contracts-work">How Contracts Work</a><a class="ext" href="https://docs.google.com/forms/d/e/1FAIpQLSfobLU0g63R5P59h0xK6CkMAsirrg_6sA5MnKZ_QowT2pLt-A/viewform" target="_blank" rel="noopener">Submit a Trade ↗</a></div></div>
 <div class="sub" id="sub2" hidden><div class="wrap scroll"><a href="#history" data-s="history">Champions</a><a href="#best-worst" data-s="best-worst">Best &amp; Worst</a><a href="#records" data-s="records">All-Time Records</a><a href="#owners" data-s="owners">Owner Stats</a></div></div>
-</nav><script>{const n=document.querySelector('nav.top'),h=n.querySelector('.home'),f=()=>n.style.setProperty('--lx',Math.round(h.getBoundingClientRect().right)+'px');f();addEventListener('resize',f);addEventListener('load',f)}</script>
+</nav><script>{const n=document.querySelector('nav.top .bar'),h=n.querySelector('.home'),f=()=>n.style.setProperty('--lx',Math.round(h.getBoundingClientRect().right-n.getBoundingClientRect().left)+'px');f();addEventListener('resize',f);addEventListener('load',f)}</script>
 
 <style>
 .ticker{background:var(--card);border-bottom:1px solid var(--rule)}
