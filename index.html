@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumble Pit HQ</title>
+<meta name="claude:search" content="Rumble Pit HQ is the home site of a 12-team fantasy football league, styled like a pro football league website with a navy and gold header, scores strip, standings, playoff picture, and a History section with champions by year, record seasons, an all-time leaderboard and per-owner history, plus a Rosters section with every team's player contracts, salaries, keeper costs and next season's draft budgets. Its News section holds the Rumble Report weekly recaps and the Monday Night Sweat previews, each edition rebuilt as its own article page with week-by-week navigation. Built mobile-first for reading on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Roboto+Condensed:wght@700&family=Arimo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#00335F;--blue:#014A88;--gold:#FCBA02;--bg:light-dark(#eef1f5,#0b1622);--card:light-dark(#fff,#132232);--ink:light-dark(#121820,#eef2f7);--mut:light-dark(#5d6672,#9aa8b8);--rule:light-dark(#dde2e8,#22364a);--soft:light-dark(#f5f7fa,#0f1d2b);--win:light-dark(#1b7f3b,#5fd38a);--loss:light-dark(#b3261e,#ff8a80);--link:light-dark(#014A88,#7fb8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cn{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Rosters */
+.rteam{display:flex;align-items:center;gap:14px;padding:16px}
+.rteam .lg{width:64px;height:64px}
+.rteam h2{font:800 28px/1 "Barlow Condensed",sans-serif;margin:0}
+.rteam p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.kpis div{padding:12px 8px;text-align:center}
+.kpis div+div{border-left:1px solid var(--rule)}
+.kpis b{display:block;font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.kpis small{display:block;margin-top:5px;font:700 11.5px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+table.ro{width:100%;border-collapse:collapse;font-size:15px}
+.ro th{font:700 12.5px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);text-align:right;padding:10px 5px;border-bottom:2px solid var(--rule);white-space:normal;vertical-align:bottom}
+.ro th.l,.ro td.l{text-align:left}
+.ro td{padding:9px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap;vertical-align:middle;font-variant-numeric:tabular-nums}
+.ro td.pl{text-align:left;white-space:normal;width:100%}
+.ro td.pl b{display:block;font-weight:700;line-height:1.2}
+.ro td.pl small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3;margin-top:2px}
+.ro td.ps{text-align:left;font:800 14px/1 "Barlow Condensed",sans-serif;color:var(--mut);letter-spacing:.03em}
+.ro td.mo{font:700 17px/1 "Barlow Condensed",sans-serif}
+.ro tr.grp td{background:var(--soft);font:800 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:7px 6px;text-align:left}
+.cv{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px}
+.cv b{font:700 17px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.bd{display:inline-block;font:800 10.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 5px;border-radius:3px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.bd.t1{background:light-dark(#fff3cc,#3a3115);color:light-dark(#6b5200,#f3d27a)}
+.bd.t2{background:var(--gold);color:var(--navy)}
+.bd.dr{background:var(--navy);color:#fff}
+.bd.tr{background:light-dark(#e3eefb,#16304a);color:light-dark(#014A88,#9cc7f2)}
+.ro td.tmc{text-align:left}.ro td.tmc .lg{width:24px;height:24px;vertical-align:middle}
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.flt input{flex:1 1 200px;min-width:0;font:500 16px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.pchips{display:flex;gap:6px;flex-wrap:wrap}
+.pchips button{all:unset;cursor:pointer;font:800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;padding:9px 11px;border-radius:999px;background:var(--card);border:1px solid var(--rule);color:var(--mut)}
+.pchips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pchips button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ro .srt{all:unset;cursor:pointer}.ro th[aria-sort] .srt{color:var(--ink)}
+.rul{padding:4px 18px 14px;line-height:1.55}
+.rul h3{font:800 20px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:18px 0 6px}
+.rul ul{margin:0;padding-left:20px}.rul li{margin:5px 0}
+.dtr{display:grid;gap:8px}
+.dtr .card{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.dtr .lg{width:30px;height:30px}
+.dtr .amt{margin-left:auto;font:800 22px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.dtr small{display:block;color:var(--mut);font-size:12.5px}
+.bl{padding:4px 14px 8px}.bl div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.bl .lg{width:26px;height:26px}.bl span{flex:1;line-height:1.25}.bl small{display:block;color:var(--mut);font-size:12.5px}
+.bl b{font:700 18px/1 "Barlow Condensed",sans-serif;white-space:nowrap}.bl b.p{color:var(--win,#1a7f37)}.bl b.n{color:light-dark(#b3261e,#ff8a80)}
+.bl div.tot{border-bottom:0;border-top:2px solid var(--ink);margin-top:2px}.bl div.tot span{font:800 16px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}.bl div.tot b{font-size:24px}
+@media(max-width:420px){table.ro{font-size:14px}.ro th{font-size:11.5px;letter-spacing:.03em}.ro td.tmc{display:none}.ro th.tmh{display:none}.ro td.mo .cv b,.cv b{font-size:16px}.ro td,.ro th{padding-inline:3px}.ro td.pl small{font-size:12px}.kpis b{font-size:23px}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgb(0 0 0/.25)}
+.bar{display:flex;align-items:center;gap:10px;padding-block:0}
+.bar .home{flex:none;display:flex;align-items:center;padding:6px 0}
+.bar .home{position:relative}
+.bar .home::before{content:"";position:absolute;inset:-4px -14px;background:radial-gradient(closest-side,rgb(255 255 255/.30),rgb(255 255 255/.10) 60%,transparent);pointer-events:none}
+.bar .home img{position:relative;height:40px;width:auto;filter:drop-shadow(0 0 2px rgb(255 255 255/.9)) drop-shadow(0 0 8px rgb(255 255 255/.45))}
+@media(min-width:700px){.bar .home img{height:50px}}
+#nav{display:flex;gap:2px;flex:1;min-width:0;align-self:stretch}
+#nav a{flex:none;display:flex;align-items:center;color:#fff;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;padding:0 10px;border-bottom:3px solid transparent;text-transform:uppercase}
+#nav a[aria-current=true]{border-color:var(--gold);color:var(--gold)}
+.sub{background:var(--blue)}
+.sub .wrap{display:flex;gap:6px;padding-block:7px;align-items:center}
+.sub a{flex:none;color:#fff;font:600 14px/18px Barlow,sans-serif;padding:4px 12px;border-radius:999px;background:rgb(255 255 255/.12)}
+.sub a[aria-current=true]{background:var(--gold);color:var(--navy)}
+.sub a.ext{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold);font-weight:700}
+.rul .tbtn{min-height:42px;font-size:17px;padding:0 18px;margin:12px 0 4px}
+</style>
+<nav class="top" aria-label="Main"><div class="wrap bar"><a class="home" href="#home" aria-label="Rumble Pit HQ home"><img src="img/league.png" width="895" height="400" alt="Rumble Pit"></a><div class="scroll" id="nav">
+<a href="#home" data-s="home">Home</a><a href="#news" data-s="news">News</a><a href="#standings" data-s="season">2026 Season</a><a href="#rosters" data-s="rosters">Rosters</a><a href="#history" data-s="history">History</a>
+</div></div>
+<div class="sub" id="sub" hidden><div class="wrap scroll"><a href="#news" data-s="news">Latest</a><a href="#rumble-report" data-s="rumble-report">Rumble Report</a><a href="#monday-night-sweat" data-s="monday-night-sweat">Monday Night Sweat</a></div></div>
+<div class="sub" id="sub3" hidden><div class="wrap scroll"><a href="#standings" data-s="standings">Standings</a><a href="#playoffs" data-s="playoffs">Playoffs</a></div></div>
+<div class="sub" id="sub4" hidden><div class="wrap scroll"><a href="#rosters" data-s="rosters">Team Rosters</a><a href="#contracts" data-s="contracts">All Contracts</a><a href="#draft-budget" data-s="draft-budget">Draft Budget</a><a href="#how-contracts-work" data-s="how-contracts-work">How Contracts Work</a><a class="ext" href="https://docs.google.com/forms/d/e/1FAIpQLSfobLU0g63R5P59h0xK6CkMAsirrg_6sA5MnKZ_QowT2pLt-A/viewform" target="_blank" rel="noopener">Submit a Trade ↗</a></div></div>
+<div class="sub" id="sub2" hidden><div class="wrap scroll"><a href="#history" data-s="history">Champions</a><a href="#best-worst" data-s="best-worst">Best &amp; Worst</a><a href="#records" data-s="records">All-Time Records</a><a href="#owners" data-s="owners">Owner Stats</a></div></div>
+</nav>
+
+<style>
+.ticker{background:var(--card);border-bottom:1px solid var(--rule)}
+.ticker .wrap{display:flex;gap:10px;padding-block:10px;scroll-snap-type:x mandatory}
+.tk{flex:none;scroll-snap-align:start;width:196px;border:1px solid var(--rule);border-radius:8px;padding:7px 10px;font-size:14px;background:var(--soft)}
+.tk .h{font:700 12px/1 "Barlow Condensed",sans-serif;color:var(--mut);letter-spacing:.06em;margin-bottom:5px}
+.tk .r{display:flex;align-items:center;gap:7px;padding:2px 0}
+.tk .tn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 15px/1.2 "Barlow Condensed",sans-serif}
+.tk .r b{margin-left:auto;font-family:"Barlow Condensed",sans-serif;font-size:17px}
+.tk .r.l{color:var(--mut)}
+.lg{border-radius:50%;object-fit:cover;flex:none;background:#fff;border:1px solid var(--rule)}
+</style>
+<div class="ticker" id="tick" aria-label="Week 14 final scores"><div class="wrap scroll" id="ticker"></div></div>
+
+<main id="main"></main>
+
+<style>
+footer{background:var(--navy);color:#cfd9e4;margin-top:40px;border-top:4px solid var(--gold)}
+footer .wrap{padding-block:26px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;font-size:14px}
+footer img{height:46px;width:auto;background:#fff;border-radius:6px;padding:4px 8px}
+footer nav{display:flex;flex-wrap:wrap;gap:16px}
+footer nav a{color:#fff;font-weight:600}
+</style>
+<footer><div class="wrap"><img src="img/league.png" alt="Rumble Pit" width="895" height="400"><nav aria-label="Footer"><a href="#home">Home</a><a href="#rumble-report">Rumble Report</a><a href="#standings">Standings</a><a href="#playoffs">Playoffs</a><a href="#rosters">Rosters</a><a href="#history">History</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfobLU0g63R5P59h0xK6CkMAsirrg_6sA5MnKZ_QowT2pLt-A/viewform" target="_blank" rel="noopener">Submit a Trade ↗</a></nav><span>© <span id="cyear">2026</span> Rumble Pit Media Enterprises LLC.</span><script>document.getElementById('cyear').textContent=new Date().getFullYear()</script></div></footer>
+
+<style>
+section.blk{margin-top:28px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.sh h2{font-size:clamp(26px,6vw,34px);text-transform:uppercase}
+.sh a{color:var(--link);font-weight:700;font-size:15px;flex:none}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgb(255 255 255/.06) calc(10% - 1px) 10%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:20px;padding-block:26px 30px}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr 1fr;align-items:center;padding-block:44px}}
+.kick{display:inline-block;background:var(--gold);color:var(--navy);font:800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:6px 9px;border-radius:3px;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,10vw,58px);margin:12px 0 10px;text-transform:uppercase}
+.hero p{margin:0 0 18px;color:#d6e1ec;font-size:17px;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--gold);color:var(--navy);font:800 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgb(255 255 255/.5)}
+.bug{background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.16);border-radius:14px;padding:16px}
+.bug .tag{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--gold);text-align:center;margin-bottom:12px}
+.bug .row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center}
+.bug .t img{margin:0 auto 8px;width:clamp(76px,22vw,112px);height:clamp(76px,22vw,112px);border:3px solid #fff}
+.bug .t.l img{border-color:rgb(255 255 255/.35);filter:saturate(.6)}
+.bug .n{font:700 17px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.bug .o{font-size:13px;color:#b9c8d8}
+.bug .s{font:800 clamp(34px,9vw,46px)/1 "Barlow Condensed",sans-serif;margin-top:6px}
+.bug .t.l .s{color:#9fb2c6}
+.bug .vs{font:800 18px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+</style>
+
+<style>
+.grid2{display:grid;gap:14px}
+@media(min-width:760px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mu{padding:14px}
+.mu .lab{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--blue);text-transform:uppercase;margin-bottom:10px}
+:root[data-theme=dark] .mu .lab{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mu .lab{color:var(--gold)}}
+.mu .tr{display:flex;align-items:center;gap:10px;padding:6px 0}
+.mu .tr .nm{font-weight:700;line-height:1.2}
+.mu .tr .ow{font-size:13px;color:var(--mut)}
+.mu .tr .sd{margin-left:auto;font:800 20px/1 "Barlow Condensed",sans-serif;color:var(--mut)}
+.mu p{margin:10px 0 0;font-size:15px;color:var(--mut);border-top:1px solid var(--rule);padding-top:10px}
+.byes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.bye{flex:1 1 220px;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--soft);border:1px dashed var(--rule);border-radius:10px}
+.bye small{display:block;color:var(--mut)}
+</style>
+
+<style>
+.ed{display:grid;gap:12px}
+@media(min-width:700px){.ed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.ed{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ec{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px;align-items:start;transition:transform .15s}
+.ec:hover{transform:translateY(-2px)}
+.ec .wk{background:var(--navy);color:#fff;border-radius:8px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:4px solid var(--gold)}
+.ec .wk small{font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:var(--gold)}
+.ec .wk b{font:800 38px/1 "Barlow Condensed",sans-serif}
+.ec .tg{font:700 12px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.ec h3{font-size:22px;margin:4px 0 4px}
+.ec p{margin:0;font-size:14.5px;color:var(--mut);line-height:1.4}
+.ec.new .wk{background:var(--gold);color:var(--navy)}.ec.new .wk small{color:var(--navy)}
+.ec.sw .wk{background:#001F3D;border-color:var(--gold)}.ec.sw.new .wk{background:var(--gold);color:#001F3D}.ec.sw.new .wk small{color:#001F3D}
+.ph.sw,.wkh.sw{background:#001F3D;border-bottom-color:var(--gold)}
+</style>
+
+<style>
+table.st{width:100%;border-collapse:collapse;font-size:15px}
+.st th{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);text-align:right;padding:10px 8px;border-bottom:2px solid var(--rule)}
+.st th:nth-child(-n+2){text-align:left}
+.st td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.st td.tm{text-align:left;white-space:normal}.st .tm .rn{display:none}
+.st .tm div{display:flex;align-items:center;gap:10px;line-height:1.2}
+.st .tm b{display:block}.st .tm small{color:var(--mut)}
+.st td.rk{text-align:left;font:800 18px/1 "Barlow Condensed",sans-serif;color:var(--mut);width:28px}
+.st tr.in td.rk{color:var(--blue)}
+.st tr.line td{border-bottom:3px solid var(--gold)}
+.st .cl{font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;padding:4px 6px;border-radius:3px;background:var(--soft);color:var(--mut);text-transform:uppercase}
+.st .cl.y{background:var(--gold);color:var(--navy)}
+.st .cl.p{background:var(--navy);color:#fff}
+@media(max-width:560px){.st .hide{display:none}.st td,.st th{padding-inline:5px}}
+.note{font-size:13px;color:var(--mut);margin:10px 2px 0}
+.fs{padding:4px 0 8px}
+table.full{min-width:980px}
+table.full td,table.full th{padding:9px 10px}
+table.full th:nth-child(2),table.full td.tm{position:sticky;left:0;background:var(--card);z-index:1;min-width:190px;box-shadow:1px 0 0 var(--rule)}
+table.full td.rk,table.full th:first-child{width:34px}
+@media(max-width:600px){.stdc{margin-inline:-16px;border-radius:0;border-inline:0}
+table.full{min-width:0;font-size:14px}table.full td,table.full th{padding:8px 6px}table.full th{font-size:11.5px;letter-spacing:.03em}
+table.full td.rk,table.full th:first-child{display:none}table.full td.tm .rn{display:block;width:18px;flex:none;text-align:center;font:800 17px/1 "Barlow Condensed",sans-serif;color:var(--mut)}table.full tr.in td.tm .rn{color:var(--blue)}
+table.full th:nth-child(2),table.full td.tm{left:0;min-width:0;width:148px;max-width:148px;padding-left:10px}
+table.full td.tm div{gap:6px}table.full td.tm .lg{width:24px;height:24px}table.full td.tm b{font:700 16px/1.05 "Barlow Condensed",sans-serif}table.full td.tm{overflow:hidden}table.full td.tm small{display:none}
+table.full .cl{font-size:10.5px;padding:3px 5px}}
+.st td.pos{color:var(--win);font-weight:600}.st td.neg{color:var(--loss);font-weight:600}
+.ed.one{grid-template-columns:minmax(0,1fr)}
+.hx td,.hx th{white-space:nowrap}
+@media(max-width:600px){.st.hx td,.st.hx th{padding:8px 5px;font-size:14px}.st.hx th{font-size:11.5px;letter-spacing:.03em}.st.hx td.o .lg{width:22px;height:22px}.st.hx td.o div{gap:6px}.st.hx .fin{font-size:11px;padding:3px 5px;letter-spacing:.02em}}
+.phh{display:flex;align-items:center;gap:14px}.phh h1{line-height:.95}
+.chh{height:clamp(64px,19vw,96px);width:auto;flex:none;filter:drop-shadow(0 0 1px rgb(255 255 255/.8)) drop-shadow(0 0 5px rgb(255 255 255/.32)) drop-shadow(0 2px 4px rgb(0 0 0/.18))}
+.stk{--s:.64;width:calc(1.19in*var(--s));height:calc(1.19in*var(--s));border-radius:50%;overflow:hidden;background:#00467A;border:.75pt solid #00467A;display:grid;place-items:center;text-align:center;flex:none}
+.stk>*{grid-area:1/1;font-family:"Bahnschrift SemiCondensed",Bahnschrift,"Barlow Condensed",sans-serif;font-stretch:semi-condensed;font-weight:700;white-space:nowrap}
+.stk b{font-size:calc(78pt*var(--s));line-height:1;color:#EDB000;transform:translateY(-.045em)}
+@supports (text-box:trim-both cap alphabetic){.stk b{text-box:trim-both cap alphabetic;transform:none}}
+.stk span{color:#FFFFFF;line-height:1.1;text-transform:uppercase}
+.champs{display:grid;gap:10px}
+@media(min-width:760px){.champs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ch{display:grid;grid-template-columns:calc(1.19in*.64) minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 14px 7px 10px}
+.ch .yr{font:800 26px/1 "Barlow Condensed",sans-serif;letter-spacing:-.01em;color:var(--navy);background:var(--gold);border-radius:8px;text-align:center;padding:10px 0}
+:root[data-theme=dark] .ch .yr{color:var(--navy)}
+.ch .w,.ch .l{display:flex;align-items:center;gap:8px;min-width:0}
+.ch .w{font:700 clamp(32px,10.4vw,48px)/1 "Barlow Condensed",sans-serif}
+.ch .l{font-size:15px;color:var(--mut);margin-top:6px}
+.ch sub{font-size:.68em;font-weight:600;color:var(--mut);margin-left:.22em;vertical-align:baseline;position:relative;top:.25em}
+.ch .rec{font:800 clamp(30px,9.8vw,46px)/1 "Barlow Condensed",sans-serif;color:var(--ink);flex:none}
+.ch .tag2{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);flex:none;white-space:nowrap}
+.ch .none{color:var(--mut);font-style:italic;font-weight:500;font-family:Barlow,sans-serif;font-size:15px}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:var(--navy);color:var(--gold);font:800 14px/1 "Barlow Condensed",sans-serif;flex:none}
+.ch .l .lg,.ch .l .av{width:22px;height:22px;font-size:11px}
+.otab td.o,.otab th.o{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--rule);text-align:left}
+.otab td.o div{display:flex;align-items:center;gap:8px}
+.otab th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--ink)}
+.st.num th,.st.num td{text-align:center}.st.num th:first-child,.st.num td:first-child{text-align:left}.st.num thead tr+tr th:first-child{text-align:center}.st.num th{white-space:normal;line-height:1.1;vertical-align:bottom}.st.num td.rk{width:auto}
+.st.num.sea th:nth-child(2),.st.num.sea td:nth-child(2){text-align:center}
+.lb td:nth-child(3),.lb td:nth-child(6),.lb td:nth-child(10),.lb td:nth-child(14),.lb th.grp,.lb thead tr+tr th:nth-child(1),.lb thead tr+tr th:nth-child(4),.lb thead tr+tr th:nth-child(8),.lb thead tr+tr th:nth-child(12){border-left:1px solid var(--rule)}
+.fs.yby{overflow:auto;max-height:var(--yh,640px);overscroll-behavior-y:auto;padding-top:0;border-radius:10px 10px 0 0}.yby thead th{position:sticky;top:0;background:var(--card);z-index:2;box-shadow:inset 0 -2px 0 var(--rule)}
+.srt{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:2px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;-webkit-tap-highlight-color:transparent}.srt:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:2px}.srt i{font-style:normal;font-size:.75em;color:var(--blue)}th[aria-sort=ascending],th[aria-sort=descending]{color:var(--ink)}
+.lb th.o{z-index:3}
+.otab tr.top td{background:light-dark(#fff7dd,#2a2410)}
+.otab tr.top td.o{background:light-dark(#fff7dd,#2a2410)}
+.pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pick label{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.pick select{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 36px 0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.oh{display:grid;gap:14px}
+@media(min-width:860px){.oh{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+.ohh{display:flex;align-items:center;gap:14px;padding:16px}
+.ohh .lg,.ohh .av{width:64px;height:64px;font-size:28px}
+.ohh h3{font:800 30px/1 "Barlow Condensed",sans-serif;margin:0}
+.ohh:has(.case){flex-wrap:wrap}.ohh .case{flex-basis:100%;border-top:1px solid var(--rule);padding-top:12px;margin-top:2px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}
+.ohh .case .tag2{display:block;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;line-height:1.2;text-transform:uppercase;color:var(--mut);text-align:left}
+.ohh .case .row{display:grid;grid-template-columns:repeat(auto-fill,calc(1.19in*var(--cs,.56)));gap:7px}.ohh .case .stk{--s:var(--cs,.56);box-shadow:0 2px 4px rgb(0 0 0/.2)}
+.ohh .rings{margin-top:6px;font-size:15px;color:var(--mut)}
+.ohh .rings b{color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}
+.kp div{background:var(--soft);border:1px solid var(--rule);border-radius:10px;padding:10px;text-align:center}
+.kp b{display:block;font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--link)}
+.kp span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.fin{font:700 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:4px 7px;border-radius:4px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.fin.c{background:var(--gold);color:var(--navy)}.fin.r{background:var(--navy);color:#fff}
+tr.dnp td{color:var(--mut);font-style:italic}
+
+</style>
+
+<style>
+.ph{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+.ph .wrap{padding-block:22px 20px}
+.ph h1{font-size:clamp(36px,9vw,52px);text-transform:uppercase}
+.ph p{margin:6px 0 0;color:#c9d6e3}
+.rrm{background:#fff;border-bottom:4px solid var(--gold)}
+.rrm .wrap{padding-block:18px;text-align:center}
+.rrm img{width:min(360px,80%);height:auto;margin:0 auto}
+.rrm p{margin:8px 0 0;color:#4b5563;font-size:15px}
+</style>
+
+<style>
+.wkh{background:var(--navy);color:#fff}
+.wkh .wrap{max-width:640px;padding-block:18px 16px}
+.crumb{font-size:14px;color:#b9c8d8}.crumb a{color:#fff;font-weight:600}
+.wkh h1{font-size:clamp(32px,8.5vw,46px);margin:10px 0 6px;text-transform:uppercase}
+.wkh p{margin:0;color:#d6e1ec}
+.chips{display:flex;gap:6px;padding-block:12px 2px}
+.chips a{flex:none;min-width:44px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;font:700 17px/1 "Barlow Condensed",sans-serif;background:rgb(255 255 255/.1);color:#fff}
+.chips a[aria-current=true]{background:var(--gold);color:var(--navy)}
+.doc{max-width:672px;margin:12px auto 0;padding:0 12px}
+.rr{max-width:640px;margin:0 auto;color:var(--ink)}
+.rr .mast{background:#fff;border:1px solid var(--rule);border-bottom:4px solid var(--gold);border-radius:12px;text-align:center;padding:14px 14px 10px}
+.rr .mast img{width:min(78%,340px);height:auto;margin:0 auto}
+.rr .mast p{margin:6px 0 0;font:700 14px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5d6672}
+.rr .mast.mns{background:#13325C;padding:0;overflow:hidden;border-color:#13325C;border-bottom-color:var(--gold)}
+.rr .mast.mns img{width:100%;max-width:none}
+.rr .atop{font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:4px 2px 0}
+.rr .rs{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 16px 18px;margin-top:14px}
+.rr .rs:first-of-type{border-top:5px solid var(--gold)}
+.rr .rh{font:800 clamp(24px,6.5vw,30px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:0 0 12px}
+.rr h2.t1,.rr h3.t2,.rr h4.t3{font-family:"Barlow Condensed",sans-serif;font-weight:800;margin:6px 0 6px;line-height:1.02}
+.rr h2.t1{font-size:clamp(30px,8.5vw,40px);text-transform:none}
+.rr h3.t2{font-size:24px}.rr h4.t3{font-size:20px;font-weight:700}
+.rr p{margin:0 0 10px;font-size:16.5px;line-height:1.55;color:var(--ink)}
+.rr p.m,.rr .m{color:var(--mut);font-size:14.5px;line-height:1.4}
+.rr p.m{margin-bottom:8px}
+.rr p.s,.rr .s{font-size:13px;color:var(--mut);letter-spacing:.03em}
+.rr p.n{font:800 22px/1.1 "Barlow Condensed",sans-serif}
+.rr .sub-h{font:800 19px/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);border-left:4px solid var(--gold);padding:2px 0 2px 10px;margin:18px 0 8px}
+.rr .k{font:700 13.5px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+.rr div.k{margin:4px 0 6px}
+.rr .n{font:800 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.rr .t1,.rr .t2,.rr .t3{font-family:"Barlow Condensed",sans-serif;font-weight:700}
+.rr span.t1{font-size:24px}.rr span.t2{font-size:19px}.rr span.t3{font-size:17px}
+.rr .dim{color:var(--mut)}.rr .win{color:var(--win)}.rr .loss{color:var(--loss)}
+.rr .rk{float:right;font:800 46px/.8 "Barlow Condensed",sans-serif;color:var(--gold);margin:0 0 4px 10px}
+.rr .aw{border-top:1px solid var(--rule);padding:14px 0 4px;margin-top:6px}
+.rr .rs>.aw:first-of-type,.rr .rh+.aw{border-top:0;padding-top:0}
+.rr .stats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:12px 0}
+.rr .stats>div{background:var(--soft);border:1px solid var(--rule);border-radius:10px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:5px;justify-content:center}
+.rr .stats b{font:800 24px/1 "Barlow Condensed",sans-serif;color:var(--link)}
+.rr .stats b.win{color:var(--win)}.rr .stats b.loss{color:var(--loss)}
+.rr .stats span{overflow-wrap:anywhere;font-size:11px;line-height:1.25;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.rr .bx{border-radius:12px;padding:12px 14px;margin:12px 0}
+.rr .bx.card{background:var(--card);border:1px solid var(--rule)}
+.rr .bx.soft{background:var(--soft);border:1px solid var(--rule)}
+.rr .bx.hi{background:light-dark(#fff7dd,#2a2410);border:1px solid light-dark(#f1d98a,#5c4a14);border-left:5px solid var(--gold)}
+.rr .bx.gold{border:2px solid var(--gold);background:light-dark(#fffaf0,#1d1a10)}
+.rr .bx.panel{background:var(--navy);color:#fff}
+.rr .bx.panel *{color:#fff}.rr .bx.panel .n,.rr .bx.panel b.n,.rr .bx.panel .t1{color:var(--gold)}
+.rr .bx.panel .m,.rr .bx.panel p{color:#d6e1ec}.rr .bx.panel .k{color:var(--gold)}
+.rr .grid{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
+.rr .bx.panel>.grid+.grid{margin-top:8px}
+.rr .bx.panel:has(>.grid){padding:8px}
+.rr .bx.panel .bx{background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.14);margin:0;padding:12px}
+.rr .bx.panel .bx p{margin:4px 0 0;font-size:13.5px;line-height:1.3}
+.rr .bx.panel .bx p.n,.rr .bx.panel .bx .n{font-size:30px;color:var(--gold)}
+.rr .grid>.bx{margin:0}
+.rr .bx.panel .row .l>span.n,.rr .bx.panel .stats b{color:var(--gold)}.rr .bx.panel .bx .row{padding:0}.rr .bx.panel .bx .n{font-size:30px}
+.rr .bx.panel .stats>div{background:rgb(255 255 255/.07);border-color:rgb(255 255 255/.14)}.rr .bx.panel .stats span{color:#c9d6e3}
+.rr .bx>:last-child,.rr .aw>:last-child{margin-bottom:0}
+.rr .bx p{font-size:15.5px}
+.rr .bx>.k:first-child{margin-top:0}
+.rr .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0}
+.rr .row+.row,.rr .tm+.tm,.rr .row+.tm,.rr .tm+.row{border-top:1px solid var(--rule)}
+.rr .row .l{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;font-size:15.5px}
+.rr .row .l>span:first-child.n{color:var(--link);min-width:28px}
+.rr .row .r{display:flex;align-items:center;gap:8px;flex:none;text-align:right}
+.rr .row .lead{min-width:28px;display:inline-flex}
+.rr .row .lead .n{color:var(--link)}
+.rr .stk{display:flex;flex-direction:column;gap:2px}
+.rr .sl{font-size:13.5px}
+.rr .tm{display:flex;align-items:center;gap:12px;padding:10px 0}
+.rr .tm .lead{min-width:24px}.rr .tm .lead .n{color:var(--link);font-size:20px}
+.rr .tm .tx{flex:1;min-width:0}
+.rr .tm .tx p,.rr .tm .tx h4,.rr .tm .tx h3{margin:0 0 2px}
+.rr .tm .tx p{font-size:15px;line-height:1.35}
+.rr .tm .tx .row{padding:0;border:0}
+.rr .tm .sc{display:flex;align-items:center;gap:8px;flex:none}
+.rr .tm .sc .n{font-size:26px}
+.rr .lg{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--rule);flex:none;display:inline-block;vertical-align:middle}
+.rr .lg.big{width:44px;height:44px}
+.rr .wl{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:5px;font:800 14px/1 "Barlow Condensed",sans-serif}
+.rr .wl.w{background:var(--gold);color:var(--navy)}.rr .wl.l{background:var(--soft);color:var(--mut);border:1px solid var(--rule)}
+.rr .tag{display:inline-block;font:800 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:5px 8px;border-radius:4px;background:var(--gold);color:var(--navy);white-space:nowrap}
+.rr .tag.dk{background:var(--navy);color:#fff}.rr .tag.soft{background:light-dark(#fff3cc,#3a3115);color:light-dark(#6b5200,#f3d27a)}
+.rr .tag.ghost{background:transparent;color:var(--mut);border:1px solid var(--rule)}
+.rr .mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:8px;text-align:center;margin:6px 0 10px}
+.rr .mu .sd{display:flex;flex-direction:column;align-items:center;gap:3px}
+.rr .mu .lg{width:52px;height:52px;margin-bottom:4px}
+.rr .mu .nm{font:700 17px/1.1 "Barlow Condensed",sans-serif}
+.rr .mu .vs{font:800 16px/1 "Barlow Condensed",sans-serif;color:var(--mut);padding-top:18px}
+.rr .bx.mnsh{text-align:center;padding:16px}
+.rr .bx.mnsh p{color:#fff;font-size:16px;margin:2px 0}
+.doc .load{padding:60px 0;text-align:center;color:var(--mut)}
+.pager{position:sticky;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--rule);margin-top:20px;box-shadow:0 -4px 14px rgb(0 0 0/.08)}
+.pager .wrap{max-width:640px;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding-block:8px calc(8px + env(safe-area-inset-bottom))}
+.pager a,.pager span{min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:10px;font:700 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:0 12px}
+.pager a{background:var(--navy);color:#fff}
+.pager a.all{background:var(--soft);color:var(--ink);border:1px solid var(--rule)}
+.pager span{color:var(--mut);border:1px dashed var(--rule)}
+</style>
+
+<style>
+.bracket{display:grid;gap:16px}
+@media(min-width:860px){.bracket{grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}}
+.rd h3{font-size:20px;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.slot{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.slot:last-child{border:0}
+.slot .sd{font:800 18px/1 "Barlow Condensed",sans-serif;color:var(--gold);width:24px}
+.slot.tbd{color:var(--mut);font-style:italic}
+.cons .slot{font-size:15px}
+</style>
+
+<script>
+{
+const T={
+ kody:{n:'Roosters',o:'Kody',l:'roosters',r:'13-1',pf:1893.27,s:1,st:'Clinched 1 seed'},
+ darren:{n:'Yakkum',o:'Darren',l:'yakkum',r:'10-4',pf:1984.20,s:2,st:'Clinched bye'},
+ kevin:{n:'Purple Drank',o:'Kevin',l:'purpledrank',r:'10-4',pf:1849.65,s:3,st:'Clinched playoffs'},
+ joe:{n:'1-2-3 Packers',o:'Joe',l:'packers',r:'9-5',pf:2084.93,s:4,st:'Clinched playoffs'},
+ josh:{n:'gronky punch',o:'Josh',l:'gronkypunch',r:'9-5',pf:1747.67,s:5,st:'Clinched playoffs'},
+ watson:{n:'MoneyMakers',o:'Watson',l:'moneymakers',r:'9-5',pf:1625.79,s:6,st:'Clinched playoffs'},
+ jeff:{n:'Emmaculate Concepcion',o:'Jeff',l:'concepcion',r:'7-7',pf:1667.64,s:7,st:'Eliminated'},
+ brian:{n:'Ginger Snaps',o:'Brian',l:'gingersnaps',r:'6-8',pf:1751.29,s:8,st:'Eliminated'},
+ dave:{n:'Munson',o:'Dave',l:'munson',r:'3-11',pf:1634.79,s:9,st:'Eliminated'},
+ marcus:{n:'Sandy Tiger Sharks',o:'Marcus',l:'tigersharks',r:'3-11',pf:1519.09,s:10,st:'Eliminated'},
+ pico:{n:'Chase Me If You Cam',o:'Pico',l:'helmet',r:'3-11',pf:1463.34,s:11,st:'Eliminated'},
+ craig:{n:'Stribling Warriors',o:'Craig',l:'striblingwarriors',r:'2-12',pf:1307.25,s:12,st:'Eliminated'}
+};
+const LATEST_WEEK=14;
+const SCORES=[['joe',208.44,'kevin',178.92],['darren',152.38,'craig',104.85],['jeff',165.31,'dave',112.06],['kody',142.19,'marcus',70.91],['josh',139.81,'brian',135.48],['watson',94.36,'pico',84.25]];
+/* Rumble Report editions: page body lives in rr/w<N>.html. Monday Night Sweat: rr/m<N>.html. Add new weeks at the top. */
+const ED=[
+ {w:14,tag:'Week 14 heartbreak',t:'Somebody Hand Kevin a Purple Drank',d:'Kevin plays a perfect lineup, scores 178.92, loses to Joe’s 208.44 and slides to the 3 seed.'},
+ {w:13,tag:'Last playoff spot secured',t:'Gronky Ticket Punched!',d:'gronky punch hangs 158.42 on Kevin, the week’s high score, and Josh clinches at 8-5.'},
+ {w:12,tag:'Ice cream sandwiches for everyone',t:'1-2-3 Feelers!',d:'Joe buries Watson by 58 with three starters over 30 and locks up a playoff spot.'},
+ {w:11,tag:'Monday night',t:'Gettin’ Chiggy With It',d:'A Thursday waiver tight end saves the first-place Roosters by 0.45 on Monday night.'},
+ {w:10,tag:'Record book',t:'The Feelers Are Feelin’ It!',d:'Joe drops 249 points, the biggest week in RumblePit history, and it isn’t close.'},
+ {w:9,tag:'The hottest team in the league',t:'Yak, Yak, Yakkum on Heaven’s Door',d:'Darren’s rebuilt roster hangs 191 on Jeff and still hasn’t lost since the big trade.'},
+ {w:8,tag:'Yakkum’s early trade returns',t:'Darren Is Coming for the League',d:'Chase, Higgins and Love turn Yakkum into the week’s biggest score by a mile.'},
+ {w:7,tag:'Monday night',t:'You Can Call It a Comeback',d:'Dak covers a 21.89-point Monday deficit and Joe steals one from Brian.'},
+ {w:6,tag:'Down to the wire',t:'Sacked on the Final Snap',d:'Jayden Daniels nearly erases a 25.72-point Monday deficit before the 49ers defense closes it out.'},
+ {w:5,tag:'Playoff picture',t:'Crowded at the Top',d:'Three teams share first at 4-1, and half the league sits within a game of the lead.'},
+ {w:4,tag:'Undefeated watch',t:'The Last Unbeaten, Beaten',d:'MoneyMakers knock off gronky punch, and nobody in RumblePit is perfect anymore.'},
+ {w:3,tag:'Undefeated watch',t:'The Last Unbeaten',d:'gronky punch goes 3-0 with a 38-point dismantling of Emmaculate Concepcion.'},
+ {w:2,tag:'The big story',t:'Feelers Flip the Script, Fillet the Sharks',d:'One week after Marcus hung 203 on the league, Joe drops the week’s high score on him.'},
+ {w:1,tag:'The big story',t:'Marcus Goes Nuclear, League on Notice',d:'The Sandy Tiger Sharks open with 203.04 and win by 62. Caleb Williams leads the way.'}
+];
+const MNS=[
+ {w:14,tag:'Steelers at Jaguars',t:'Featuring Absolutely Nothing Worth Watching',d:'MoneyMakers 94.36, Chase Me If You Cam 68.23. Pico trails by 26.13 with DK Metcalf left.'},
+ {w:13,tag:'Cowboys at Seahawks',t:'One Real Sweat, Big Playoff Stakes',d:'Emmaculate Concepcion 107.42, 1-2-3 Packers 105.16, with Darnold, Smith-Njigba and Dak all still to play.'},
+ {w:12,tag:'Panthers at Buccaneers',t:'Three Long Shots',d:'Kody is done at 148.35. Dave needs Bucky Irving and Tetairoa McMillan to cover 71 points.'},
+ {w:11,tag:'Bengals at Commanders',t:'Five Games Still Alive',d:'Jeff is done at 115.96. Kody trails by 11.12 with Chig Okonkwo left.'},
+ {w:10,tag:'Chargers at Ravens',t:'Coin Flip',d:'Jeff is done at 119.10. Kevin trails by 8.43 with Justin Herbert left.'},
+ {w:9,tag:'Bills at Vikings',t:'Ginger Snaps vs. Chase Me If You Cam',d:'Brian leads 77.89 to 74.56 with Jefferson left. Pico still has four starters to play.'}
+];
+const PUB={rr:{list:ED,name:'Rumble Report',slug:'rumble-report',route:'week',file:'w'},mns:{list:MNS,name:'Monday Night Sweat',slug:'monday-night-sweat',route:'sweat',file:'m'}};
+const $=s=>document.querySelector(s);
+const logo=(k,z)=>`<img class="lg" src="img/${T[k].l}.jpg" width="${z}" height="${z}" alt="" loading="lazy">`;
+const f2=n=>n.toFixed(2);
+
+$('#ticker').innerHTML=SCORES.map(([a,as,b,bs])=>`<div class="tk"><div class="h">FINAL · WEEK ${LATEST_WEEK}</div><div class="r">${logo(a,22)}<span class="tn">${T[a].n}</span><b>${f2(as)}</b></div><div class="r l">${logo(b,22)}<span class="tn">${T[b].n}</span><b>${f2(bs)}</b></div></div>`).join('');
+const fitTk=()=>document.querySelectorAll('#ticker .tn').forEach(e=>{let z=15;e.style.fontSize='';while(e.scrollWidth>e.clientWidth&&z>11){z-=.5;e.style.fontSize=z+'px'}});fitTk();document.fonts&&document.fonts.ready.then(fitTk);
+
+const card=(e,i,_,r='week')=>`<a class="card ec${i===0?' new':''}${r==='sweat'?' sw':''}" href="#${r}-${e.w}"><div class="wk"><small>WEEK</small><b>${e.w}</b></div><div><div class="tg">${e.tag}</div><h3>${e.t}</h3><p>${e.d}</p></div></a>`;
+
+const mu=(lab,a,b,txt)=>`<div class="card mu"><div class="lab">${lab}</div>${[a,b].map(k=>`<div class="tr">${logo(k,44)}<div><div class="nm">${T[k].n}</div><div class="ow">${T[k].o} · ${T[k].r}</div></div><div class="sd">#${T[k].s}</div></div>`).join('')}${txt?`<p>${txt}</p>`:''}</div>`;
+const byes=`<div class="byes">${['kody','darren'].map(k=>`<div class="bye">${logo(k,40)}<div><b>#${T[k].s} ${T[k].n}</b><small>First-round bye · ${T[k].r}</small></div></div>`).join('')}</div>`;
+
+/* Every regular-season result, from the Rumble Report game summaries: [week, [[team, pts, team, pts], ...]] */
+const GAMES=[[1,[["kody",150.35,"craig",90.44],["marcus",203.04,"watson",140.72],["kevin",125.58,"dave",120.73],["josh",163.21,"joe",104.9],["darren",123.27,"pico",96.26],["brian",163.89,"jeff",119.28]]],[2,[["joe",161.43,"marcus",118.94],["pico",145.29,"kevin",121.84],["josh",140.56,"dave",72.43],["jeff",135.87,"darren",122.34],["kody",133.64,"brian",91.65],["watson",111.8,"craig",97.11]]],[3,[["joe",143.48,"pico",142.51],["josh",145.62,"jeff",107.51],["kevin",140.5,"kody",131.89],["brian",147.2,"marcus",112.45],["watson",124.15,"darren",100.21],["craig",103.19,"dave",89.86]]],[4,[["darren",168.65,"dave",140.35],["brian",143.17,"pico",92.96],["jeff",127.49,"craig",96.96],["kody",136.02,"joe",115.57],["watson",127.54,"josh",114.03],["kevin",118.46,"marcus",99.9]]],[5,[["brian",111.95,"craig",106.59],["dave",159.18,"pico",132.12],["darren",188.92,"joe",158.35],["marcus",114.09,"jeff",76.17],["kevin",149.1,"watson",104.48],["kody",183.2,"josh",84.12]]],[6,[["kevin",116.47,"dave",113.76],["darren",121.93,"marcus",118.77],["watson",98.22,"brian",91.54],["kody",125.93,"craig",90.06],["josh",132.3,"pico",99.59],["joe",137.73,"jeff",96.15]]],[7,[["joe",150.31,"brian",140.8],["kody",123.47,"dave",116.53],["darren",116.09,"josh",107.76],["kevin",115.81,"craig",88.33],["marcus",140.96,"pico",107.71],["jeff",126.67,"watson",88.73]]],[8,[["darren",183.03,"joe",135.46],["kevin",165.39,"brian",100.67],["watson",125.45,"dave",92.82],["kody",121.46,"pico",102.44],["jeff",117.32,"marcus",102.93],["josh",94.57,"craig",72.79]]],[9,[["darren",191.44,"jeff",138.88],["dave",147.14,"craig",89.04],["kody",140.08,"kevin",107.32],["watson",134.78,"josh",117.02],["joe",106.74,"marcus",77.83],["pico",93.16,"brian",87.68]]],[10,[["joe",249.22,"craig",69.98],["kody",142.6,"darren",138.94],["brian",154.12,"josh",124.22],["watson",133.72,"pico",87.84],["kevin",128.22,"jeff",119.1],["dave",124.12,"marcus",79.42]]],[11,[["kody",116.41,"jeff",115.96],["joe",139.59,"dave",135.98],["watson",157.64,"brian",133.12],["kevin",127.58,"darren",101.78],["craig",102.38,"marcus",95.92],["josh",92.58,"pico",79.86]]],[12,[["joe",155.46,"watson",97.34],["kody",148.35,"dave",118.77],["darren",133.41,"brian",115.38],["kevin",129.54,"craig",96.41],["josh",133.45,"marcus",85.98],["jeff",102.86,"pico",72.9]]],[13,[["jeff",119.07,"joe",118.25],["josh",158.42,"kevin",124.92],["darren",141.81,"marcus",97.95],["brian",134.64,"dave",91.06],["kody",97.68,"watson",86.86],["pico",126.45,"craig",99.12]]],[14,[["joe",208.44,"kevin",178.92],["josh",139.81,"brian",135.48],["darren",152.38,"craig",104.85],["watson",94.36,"pico",84.25],["kody",142.19,"marcus",70.91],["jeff",165.31,"dave",112.06]]]];
+const ORDER=Object.keys(T).sort((a,b)=>T[a].s-T[b].s);
+const table=()=>`<div class="card" style="padding:4px 10px 10px"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th><th class="hide">Status</th></tr></thead><tbody>${ORDER.map(k=>{const t=T[k];const cls=t.s<=6?'in':'';const line=t.s===6?' line':'';const c=t.s===1?'y':t.s===2?'y':t.s<=6?'p':'';return `<tr class="${cls}${line}"><td class="rk">${t.s}</td><td class="tm"><div>${logo(k,32)}<span><b>${t.n}</b><small>${t.o}</small></span></div></td><td><b>${t.r}</b></td><td>${f2(t.pf)}</td><td class="hide"><span class="cl ${c}">${t.st}</span></td></tr>`}).join('')}</tbody></table></div><p class="note">Final regular-season standings. Ties broken by points scored. Gold line marks the playoff cutoff.</p>`;
+
+const V={};
+V.home=()=>{const e=ED[0];return `
+<section class="hero"><div class="wrap"><div><span class="kick">Rumble Report · Week ${e.w}</span><h1>${e.t}</h1><p>${e.d}</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#week-${e.w}">Read Week ${e.w} ›</a><a class="btn ghost" href="#rumble-report">All editions</a></div></div>
+<div class="bug" aria-label="Game of the week score"><div class="tag">GAME OF THE YEAR · FINAL</div><div class="row"><div class="t">${logo('joe',112)}<div class="n">${T.joe.n}</div><div class="o">${T.joe.o}</div><div class="s">208.44</div></div><div class="vs">VS</div><div class="t l">${logo('kevin',112)}<div class="n">${T.kevin.n}</div><div class="o">${T.kevin.o}</div><div class="s">178.92</div></div></div></div></div></section>
+<div class="wrap">
+<section class="blk"><div class="sh"><h2>Playoffs · Quarterfinals</h2><a href="#playoffs">Bracket ›</a></div><div class="grid2">${mu('#4 vs #5','joe','josh','The league’s highest-scoring team against its hottest. Josh beat Joe by 58 in Week 1.')}${mu('#3 vs #6','kevin','watson','Kevin crushed Watson in Week 5. Watson won last week with 94 points.')}</div>${byes}</section>
+<section class="blk"><div class="sh"><h2>Rumble Report</h2><a href="#rumble-report">All editions ›</a></div><div class="ed one">${card(ED[0],0)}</div></section>
+<section class="blk"><div class="sh"><h2>Monday Night Sweat</h2><a href="#monday-night-sweat">All editions ›</a></div><div class="ed one">${card(MNS[0],0,0,'sweat')}</div></section>
+<section class="blk"><div class="sh"><h2>Standings</h2><a href="#standings">Full table ›</a></div>${table()}</section>
+</div>`};
+V.news=()=>`<div class="ph"><div class="wrap"><h1>News</h1><p>The latest from around the Rumble Pit.</p></div></div><div class="wrap"><section class="blk"><div class="sh"><h2>Latest Rumble Report</h2><a href="#rumble-report">All editions ›</a></div><div class="ed one">${card(ED[0],0)}</div></section><section class="blk"><div class="sh"><h2>Latest Monday Night Sweat</h2><a href="#monday-night-sweat">All editions ›</a></div><div class="ed one">${card(MNS[0],0,0,'sweat')}</div></section></div>`;
+V['monday-night-sweat']=()=>`<div class="ph sw"><div class="wrap"><h1>Monday Night Sweat</h1><p>Who still has a pulse going into Monday night. ${MNS.length} editions this season.</p></div></div><div class="wrap"><section class="blk"><div class="sh"><h2>2026 Season</h2><a href="#sweat-${MNS[0].w}">Latest ›</a></div><div class="ed">${MNS.map((e,i)=>card(e,i,0,'sweat')).join('')}</div></section></div>`;
+V['rumble-report']=()=>`<div class="rrm"><div class="wrap"><img src="img/rumblereport.png" alt="The Rumble Report" width="720" height="265"><p>The weekly recap of the Rumble Pit. ${ED.length} editions this season.</p></div></div><div class="wrap"><section class="blk"><div class="sh"><h2>2026 Season</h2><a href="#week-${ED[0].w}">Latest ›</a></div><div class="ed">${ED.map(card).join('')}</div></section></div>`;
+const stats=()=>{const S={};for(const k in T)S[k]={w:0,l:0,pf:0,pa:0,hi:-1,lo:1e9,res:[]};
+ for(const [wk,gs] of GAMES)for(const [a,x,b,y] of gs){for(const [k,p,q] of [[a,x,y],[b,y,x]]){const r=S[k];r.pf+=p;r.pa+=q;r.hi=Math.max(r.hi,p);r.lo=Math.min(r.lo,p);const W=p>q;W?r.w++:r.l++;r.res.push(W?'W':'L')}}
+ const top=Math.max(...Object.values(S).map(r=>r.w));
+ for(const k in S){const r=S[k],n=r.res.length;let st=1;while(st<n&&r.res[n-1-st]===r.res[n-1])st++;r.strk=r.res[n-1]+st;const l5=r.res.slice(-5);r.l5=l5.filter(x=>x==='W').length+'-'+l5.filter(x=>x==='L').length;r.gb=top-r.w;r.avg=r.pf/n;r.diff=r.pf-r.pa}
+ const pfr=Object.keys(S).sort((a,b)=>S[b].pf-S[a].pf);pfr.forEach((k,i)=>S[k].pfr=i+1);return S};
+const fullTable=()=>{const S=stats();const sg=v=>(v>0?'+':v<0?'−':'')+f2(Math.abs(v));
+ return `<div class="card stdc"><div class="scroll fs"><table class="st full"><thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PCT</th><th>GB</th><th>PF</th><th>PA</th><th>DIFF</th><th>AVG</th><th>HIGH</th><th>LOW</th><th>STRK</th><th>LAST 5</th><th>PF RK</th><th>STATUS</th></tr></thead><tbody>${ORDER.map(k=>{const t=T[k],r=S[k];const c=t.s<=2?'y':t.s<=6?'p':'';return `<tr class="${t.s<=6?'in':''}${t.s===6?' line':''}"><td class="rk">${t.s}</td><td class="tm"><div><span class="rn">${t.s}</span>${logo(k,28)}<span><b>${t.n}</b><small>${t.o}</small></span></div></td><td><b>${r.w}-${r.l}</b></td><td>${(r.w/(r.w+r.l)).toFixed(3).replace(/^0/,'')}</td><td>${r.gb?r.gb:'—'}</td><td>${f2(r.pf)}</td><td>${f2(r.pa)}</td><td class="${r.diff>=0?'pos':'neg'}">${sg(r.diff)}</td><td>${f2(r.avg)}</td><td>${f2(r.hi)}</td><td>${f2(r.lo)}</td><td class="${r.strk[0]==='W'?'pos':'neg'}">${r.strk}</td><td>${r.l5}</td><td>${r.pfr}</td><td><span class="cl ${c}">${t.st}</span></td></tr>`}).join('')}</tbody></table></div></div><p class="note">Final regular season. Ties broken by points scored. GB = games behind the leader; PF RK = rank in points for. Gold line marks the playoff cutoff. Swipe the table sideways for every column.</p>`};
+V.standings=()=>`<div class="ph"><div class="wrap"><h1>Standings</h1><p>2026 regular season · final</p></div></div><div class="wrap"><section class="blk">${fullTable()}</section></div>`;
+const slot=(k)=>`<div class="slot"><span class="sd">${T[k].s}</span>${logo(k,32)}<b>${T[k].n}</b></div>`;
+V.playoffs=()=>`<div class="ph"><div class="wrap"><h1>Playoffs</h1><p>Six teams. Three rounds. One champion.</p></div></div><div class="wrap"><section class="blk"><div class="sh"><h2>Bracket</h2></div><div class="bracket">
+<div class="rd"><h3>Quarterfinals</h3><div class="card" style="margin-bottom:12px">${slot('joe')}${slot('josh')}</div><div class="card">${slot('kevin')}${slot('watson')}</div></div>
+<div class="rd"><h3>Semifinals</h3><div class="card" style="margin-bottom:12px">${slot('kody')}<div class="slot tbd">Quarterfinal winner</div></div><div class="card">${slot('darren')}<div class="slot tbd">Quarterfinal winner</div></div></div>
+<div class="rd"><h3>Championship</h3><div class="card"><div class="slot tbd">Semifinal winner</div><div class="slot tbd">Semifinal winner</div></div></div>
+</div><p class="note">Semifinals reseed: the 1-seed plays the worst remaining seed, and the 2-seed plays the best remaining seed.</p></section>
+<section class="blk"><div class="sh"><h2>Consolation bracket</h2></div><div class="grid2 cons">${[['jeff','brian'],['dave','marcus'],['pico','craig']].map(([a,b])=>`<div class="card">${slot(a)}${slot(b)}</div>`).join('')}</div></section></div>`;
+
+/* League history, from the "League History Data" tab of Rumble Pit - Rosters:
+   [owner, year, reg_w, reg_l, reg_stndg, plyf(0 none,1 lost quarters,2 lost semis,3 lost Rumble Bowl,4 won), sb_app, sb_w, plyf_app, p_w, p_l] */
+const HIST=[["Kody",2014,4,9,9,0,0,0,0,0,0],["Kody",2015,4,9,8,0,0,0,0,0,0],["Kody",2016,5,8,7,0,0,0,0,0,0],["Kody",2017,4,9,10,0,0,0,0,0,0],["Kody",2018,10,3,2,4,1,1,1,2,0],["Kody",2019,10,3,1,2,0,0,1,0,1],["Kody",2020,8,5,4,1,0,0,1,0,1],["Kody",2021,9,5,2,4,1,1,1,2,0],["Craig",2012,5,8,7,0,0,0,0,0,0],["Craig",2013,4,9,9,0,0,0,0,0,0],["Craig",2014,5,8,7,0,0,0,0,0,0],["Craig",2015,4,9,9,0,0,0,0,0,0],["Craig",2016,10,3,2,2,0,0,1,0,1],["Craig",2017,8,5,4,1,0,0,1,0,1],["Craig",2018,1,12,12,0,0,0,0,0,0],["Craig",2019,7,6,7,0,0,0,0,0,0],["Craig",2020,3,10,11,0,0,0,0,0,0],["Craig",2021,8,6,5,2,0,0,1,1,1],["Kevin",2010,6,7,5,2,0,0,1,1,1],["Kevin",2011,8,5,3,4,1,1,1,3,0],["Kevin",2012,8,5,3,3,1,0,1,2,1],["Kevin",2013,2,11,10,0,0,0,0,0,0],["Kevin",2014,7,6,5,1,0,0,1,0,1],["Kevin",2015,9,4,1,2,0,0,1,0,1],["Kevin",2016,11,2,1,2,0,0,1,0,1],["Kevin",2017,4,9,11,0,0,0,0,0,0],["Kevin",2018,2,11,11,0,0,0,0,0,0],["Kevin",2019,9,4,2,4,1,1,1,2,0],["Kevin",2020,6,7,8,0,0,0,0,0,0],["Kevin",2021,8,6,6,1,0,0,1,0,1],["Mike",2004,10,4,1,4,1,1,1,2,0],["Mike",2005,10,4,1,2,0,0,1,0,1],["Mike",2006,11,2,1,4,1,1,1,2,0],["Mike",2007,9,4,1,4,1,1,1,2,0],["Mike",2008,10,3,1,4,1,1,1,2,0],["Mike",2009,3,8,8,0,0,0,0,0,0],["Mike",2010,8,5,5,4,1,1,1,3,0],["Mike",2011,9,4,2,2,0,0,1,0,1],["Mike",2012,8,5,4,1,0,0,1,0,1],["Mike",2013,9,4,2,4,1,1,1,2,0],["Mike",2015,8,5,3,3,1,0,1,2,1],["Mike",2016,9,4,3,1,0,0,1,0,1],["Mike",2017,9,4,3,2,0,0,1,1,1],["Mike",2018,8,5,5,3,1,0,1,2,1],["Mike",2019,7,6,6,3,1,0,1,2,1],["Mike",2020,11,2,1,2,0,0,1,0,1],["Mike",2021,9,5,3,2,0,0,1,1,1],["Munson",2004,7,6,4,2,0,0,1,0,1],["Munson",2005,7,7,4,1,0,0,1,0,1],["Munson",2006,9,4,3,2,0,0,1,1,1],["Munson",2007,6,7,6,1,0,0,1,0,1],["Munson",2008,8,5,3,1,0,0,1,0,1],["Munson",2009,9,2,2,4,1,1,1,2,0],["Munson",2010,8,5,2,2,0,0,1,0,1],["Munson",2011,7,6,4,1,0,0,1,0,1],["Munson",2012,4,9,8,0,0,0,0,0,0],["Munson",2013,7,6,6,2,0,0,1,1,1],["Munson",2014,9,4,2,4,1,1,1,2,0],["Munson",2015,8,5,4,1,0,0,1,0,1],["Munson",2016,5,8,8,0,0,0,0,0,0],["Munson",2017,10,3,2,4,1,1,1,2,0],["Munson",2018,2,11,10,0,0,0,0,0,0],["Munson",2019,8,5,3,1,0,0,1,0,1],["Munson",2020,11,2,2,4,1,1,1,2,0],["Munson",2021,8,6,7,0,0,0,0,0,0],["Pico",2004,9,5,3,3,1,0,1,1,1],["Pico",2005,8,6,2,2,0,0,1,0,1],["Pico",2006,6,7,5,1,0,0,1,0,1],["Pico",2007,4,9,10,0,0,0,0,0,0],["Pico",2008,8,5,4,2,0,0,1,1,1],["Pico",2009,9,2,1,2,0,0,1,0,1],["Pico",2010,11,2,1,3,1,0,1,1,1],["Pico",2011,6,7,7,0,0,0,0,0,0],["Pico",2012,7,6,5,2,0,0,1,1,1],["Pico",2013,7,6,5,1,0,0,1,0,1],["Pico",2014,7,6,4,2,0,0,1,1,1],["Pico",2015,7,6,5,4,1,1,1,3,0],["Pico",2016,2,11,10,0,0,0,0,0,0],["Pico",2017,11,2,1,3,1,0,1,1,1],["Pico",2018,10,3,1,2,0,0,1,0,1],["Pico",2019,6,7,8,0,0,0,0,0,0],["Pico",2020,8,5,3,2,0,0,1,1,1],["Pico",2021,1,13,12,0,0,0,0,0,0],["Marcus",2018,5,8,9,0,0,0,0,0,0],["Marcus",2019,8,5,4,1,0,0,1,0,1],["Marcus",2020,1,12,12,0,0,0,0,0,0],["Marcus",2021,7,7,8,0,0,0,0,0,0],["Joe",2018,7,6,8,0,0,0,0,0,0],["Joe",2019,5,8,10,0,0,0,0,0,0],["Joe",2020,8,5,5,3,1,0,1,2,1],["Joe",2021,9,5,4,1,0,0,1,0,1],["Brian",2011,7,6,5,2,0,0,1,1,1],["Brian",2012,3,10,9,0,0,0,0,0,0],["Brian",2013,8,5,3,1,0,0,1,0,1],["Brian",2014,10,3,1,3,1,0,1,1,1],["Brian",2015,7,6,6,1,0,0,1,0,1],["Brian",2016,6,7,6,3,1,0,1,2,1],["Brian",2017,6,7,7,0,0,0,0,0,0],["Brian",2018,7,6,6,1,0,0,1,0,1],["Brian",2019,3,10,12,0,0,0,0,0,0],["Brian",2020,5,8,9,0,0,0,0,0,0],["Brian",2021,6,8,9,0,0,0,0,0,0],["Josh",2020,4,9,10,0,0,0,0,0,0],["Josh",2021,11,3,1,3,1,0,1,1,1],["Aaron",2017,7,6,5,2,0,0,1,1,1],["Aaron",2018,9,4,4,1,0,0,1,0,1],["Aaron",2019,3,10,11,0,0,0,0,0,0],["Aaron",2020,6,7,7,0,0,0,0,0,0],["Aaron",2021,3,11,11,0,0,0,0,0,0],["Joe",2017,5,8,8,0,0,0,0,0,0],["Brian",2022,12,2,1,2,0,0,1,0,1],["Darren",2022,10,4,2,4,1,1,1,2,0],["Craig",2022,10,4,3,1,0,0,1,0,1],["Joe",2022,9,5,4,2,0,0,1,1,1],["Marcus",2022,8,6,5,1,0,0,1,0,1],["Jeff",2022,7,7,6,3,1,0,1,2,1],["Munson",2022,7,7,7,0,0,0,0,0,0],["Kody",2022,6,8,8,0,0,0,0,0,0],["Kevin",2022,5,9,9,0,0,0,0,0,0],["Mike",2022,5,9,10,0,0,0,0,0,0],["Josh",2022,4,10,11,0,0,0,0,0,0],["Pico",2022,1,13,12,0,0,0,0,0,0],["Jeff",2017,4,9,12,0,0,0,0,0,0],["Jeff",2018,7,6,7,0,0,0,0,0,0],["Jeff",2019,5,8,12,0,0,0,0,0,0],["Mike",2023,10,4,1,4,1,1,1,2,0],["Munson",2023,10,4,2,2,0,0,1,0,1],["Kody",2023,9,5,3,3,1,0,1,2,1],["Darren",2023,9,5,4,1,0,0,1,0,1],["Brian",2023,9,5,5,2,0,0,1,1,1],["Jeff",2023,9,5,6,1,0,0,1,0,1],["Pico",2023,7,7,7,0,0,0,0,0,0],["Kevin",2023,6,8,8,0,0,0,0,0,0],["Josh",2023,6,8,9,0,0,0,0,0,0],["Joe",2023,4,10,10,0,0,0,0,0,0],["Craig",2023,3,11,11,0,0,0,0,0,0],["Marcus",2023,2,12,12,0,0,0,0,0,0],["Brian",2024,10,4,2,4,1,1,1,2,0],["Jeff",2024,11,3,1,3,1,0,1,1,1],["Kevin",2024,8,6,5,2,0,0,1,1,1],["Kody",2024,8,6,6,2,0,0,1,1,1],["Josh",2024,10,4,4,1,0,0,1,0,1],["Joe",2024,10,4,3,1,0,0,1,0,1],["Marcus",2024,5,9,8,0,0,0,0,0,0],["Pico",2024,6,8,7,0,0,0,0,0,0],["Munson",2024,4,10,11,0,0,0,0,0,0],["Craig",2024,3,11,12,0,0,0,0,0,0],["Mike",2024,5,9,9,0,0,0,0,0,0],["Darren",2024,4,10,10,0,0,0,0,0,0],["Kevin",2025,10,4,1,3,1,0,1,1,1],["Craig",2025,10,4,2,4,1,1,1,2,0],["Munson",2025,10,4,3,2,0,0,1,1,1],["Kody",2025,9,5,4,2,0,0,1,1,1],["Darren",2025,7,7,5,1,0,0,1,0,1],["Joe",2025,7,7,6,1,0,0,1,0,1],["Jeff",2025,7,7,7,0,0,0,0,0,0],["Marcus",2025,7,7,8,0,0,0,0,0,0],["Josh",2025,5,9,9,0,0,0,0,0,0],["Brian",2025,5,9,10,0,0,0,0,0,0],["Mike",2025,4,10,11,0,0,0,0,0,0],["Pico",2025,3,11,12,0,0,0,0,0,0]];
+const ONAME={Mike:'Watson'};const nm=o=>ONAME[o]||o;
+const OTEAM={Kody:'kody',Darren:'darren',Kevin:'kevin',Joe:'joe',Josh:'josh',Mike:'watson',Jeff:'jeff',Brian:'brian',Munson:'dave',Marcus:'marcus',Pico:'pico',Craig:'craig'};
+const oimg=(o,z)=>OTEAM[o]?logo(OTEAM[o],z):`<span class="av">${nm(o)[0]}</span>`;
+const FIN=['—','Quarters','Semis','Runner-up','Champion'];
+const fin=p=>`<span class="fin${p===4?' c':p===3?' r':''}">${FIN[p]}</span>`;
+const pct=(w,l)=>w+l?(w/(w+l)).toFixed(3).replace(/^0/,''):'—';
+const H=HIST.map(([o,y,w,l,st,pf,sa,sw,pa,pw,pl])=>{const tw=w+pw,tl=l+pl;return {o,y,w,l,st,pf,sa,sw,pa,pw,pl,tw,tl,sc:tw+sa+2*sw+(12-st)/24+tw/(tw+l+pl)}});
+{const sc=H.map(r=>r.sc);for(const r of H){const gt=sc.filter(v=>v>r.sc).length,eq=sc.filter(v=>v===r.sc).length;r.rk=gt+(eq+1)/2;r.wr=H.filter(x=>x.w<r.w).length+1}}
+const cmp=(...f)=>(a,b)=>{for(const g of f){const d=g(a,b);if(d)return d}return 0};
+const YEARS=[...new Set(H.map(r=>r.y))].sort((a,b)=>b-a);
+const sd=r=>r.st?`<sub>${r.st}</sub>`:'';
+/* Champions from owners who aren't in the League History Data tab (from Kody, Dec 2026) */
+const XCH={2016:{o:'Sean',st:5,tw:8,tl:7,x:1},2012:{o:'Jerod',x:1},2005:{o:'Jeff',x:1}}; /* x: former owner, not today's owner of that name */
+/* Championship stickers, from RumblePit_PrideStickers deck: [name lines, name size in pt]. 2024 and 2025 follow the same style. */
+const STK={"2004":[["MONEYMAKERS"],14.0],"2010":[["MONEYMAKERS"],14.0],"2016":[["A TEAM HAS","NO NAME"],17.0],"2022":[["YAKKUM"],22.0],"2005":[["TROJANS"],22.0],"2011":[["PURPLE","DRANK"],22.0],"2017":[["MUNSON"],22.0],"2006":[["MONEYMAKERS"],14.0],"2012":[["PUNISHER"],21.0],"2018":[["ROOSTERS"],20.0],"2007":[["MONEYMAKERS"],14.0],"2013":[["MONEYMAKERS"],14.0],"2019":[["PURPLE","DRANK"],22.0],"2008":[["MONEYMAKERS"],14.0],"2014":[["MUNSON"],22.0],"2020":[["MUNSON"],22.0],"2009":[["MUNSON"],22.0],"2015":[["WHO DIS"],22.0],"2021":[["ROOSTERS"],20.0],"2023":[["MONEYMAKERS"],14.0],"2024":[["GINGER","SNAPS"],22.0],"2025":[["GOD BLESS","CHARLIE","KIRK"],16.0]};
+const sticker=y=>{const k=STK[y];return `<div class="stk" role="img" aria-label="${y} champion sticker"><b>${String(y).slice(-2)}</b>${k?`<span style="font-size:calc(${k[1]}pt*var(--s))">${k[0].join('<br>')}</span>`:''}</div>`};
+const champs=()=>`<div class="champs">${YEARS.map(y=>{const c=H.find(r=>r.y===y&&r.pf===4)||XCH[y],u=H.find(r=>r.y===y&&r.pf===3);
+ return `<div class="card ch">${sticker(y)}<div><div class="w">${c?`<span>${nm(c.o)}${sd(c)}</span>`:'<span class="none">Champion not in the league records</span>'}</div>
+ ${u?`<div class="l"><span class="tag2">Runner-up</span><span>${nm(u.o)}${sd(u)}</span></div>`:''}</div>${c&&c.tw!=null?`<span class="rec">${c.tw}-${c.tl}</span>`:''}</div>`}).join('')}</div>
+ <p class="note">Small numbers are each team's regular-season seed. The record is the champion's overall record that season, playoffs included. Missing details are seasons that aren't in the League History Data tab.</p>`;
+const seasonTable=(rows,cols)=>`<div class="card"><div class="scroll fs"><table class="st hx otab num sea"><thead><tr><th class="o">Owner</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td class="o tm"><div>${oimg(r.o,26)}<b>${nm(r.o)}</b></div></td>${cols.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+const BEST=()=>H.filter(r=>r.rk<6).sort(cmp((a,b)=>a.rk-b.rk,(a,b)=>b.w-a.w,(a,b)=>a.st-b.st,(a,b)=>b.y-a.y)).slice(0,7);
+const NONCH=()=>H.filter(r=>r.pf<4&&r.st<4).sort(cmp((a,b)=>b.w-a.w,(a,b)=>a.st-b.st,(a,b)=>a.l-b.l,(a,b)=>b.pf-a.pf,(a,b)=>b.y-a.y)).slice(0,5);
+const WORST=()=>H.filter(r=>r.wr<6).sort(cmp((a,b)=>a.wr-b.wr,(a,b)=>b.l-a.l,(a,b)=>b.st-a.st,(a,b)=>b.y-a.y)).slice(0,5);
+const subhead=(t,d)=>`<div class="sh"><h2>${t}</h2></div>${d?`<p class="note" style="margin:-6px 2px 12px">${d}</p>`:''}`;
+V.history=()=>`<div class="ph"><div class="wrap phh"><img class="chh" src="img/champ-helmet.png?v=2" alt="Rumble Pit Champions helmet" width="400" height="312"><div><h1>Rumble Bowl Champions</h1><p>Every Rumble Bowl since ${YEARS[YEARS.length-1]}.</p></div></div></div><div class="wrap">
+<section class="blk">${champs()}</section>
+<p class="note">Source: League History Data tab, Rumble Pit - Rosters, through the 2025 season.</p></div>`;
+V['best-worst']=()=>`<div class="ph"><div class="wrap"><h1>Best &amp; Worst</h1><p>The seasons we still talk about, for better or worse.</p></div></div><div class="wrap">
+<section class="blk">${subhead('Best seasons of all-time','Ranked on wins, Rumble Bowl trips and titles, seed and win percentage.')}${seasonTable(BEST(),[['Year',r=>r.y],['OVR W-L',r=>`<b>${r.tw}-${r.tl}</b>`],['OVR %',r=>pct(r.tw,r.tl)],['Seed',r=>r.st],['Finish',r=>fin(r.pf)],['Reg W-L',r=>`${r.w}-${r.l}`],['Reg %',r=>pct(r.w,r.l)],['PLYF W-L',r=>`${r.pw}-${r.pl}`]])}</section>
+<section class="blk">${subhead('Best teams to not win the title','Top teams that came up short.')}${seasonTable(NONCH(),[['Year',r=>r.y],['W-L',r=>`<b>${r.w}-${r.l}</b>`],['Win %',r=>pct(r.w,r.l)],['Seed',r=>r.st],['Finish',r=>fin(r.pf)]])}</section>
+<section class="blk">${subhead('Worst seasons of all-time','Fewest regular-season wins.')}${seasonTable(WORST(),[['Year',r=>r.y],['W-L',r=>`<b>${r.w}-${r.l}</b>`],['Win %',r=>pct(r.w,r.l)],['Standing',r=>r.st]])}</section>
+<p class="note">Source: League History Data tab, Rumble Pit - Rosters, through the 2025 season.</p></div>`;
+const OWN=[...new Set(H.map(r=>r.o))];
+const LCOL=[['o','Owner',1],['n','Seasons'],['tw','W'],['tl','L'],['tp','Pct'],['w','W'],['l','L'],['rp','Pct'],['st','Avg Std',1],['pa','Apps'],['pw','W'],['pl','L'],['pp','Pct'],['sa','Apps'],['sw','Titles']];
+let LS={k:'tp',d:-1};
+const PCT=(w,l)=>w+l?w/(w+l):-1;
+const leadRows=()=>{const L=OWN.map(o=>{const s=H.filter(r=>r.o===o),S=k=>s.reduce((a,r)=>a+r[k],0);const r={o,n:s.length,tw:S('tw'),tl:S('tl'),w:S('w'),l:S('l'),st:S('st')/s.length,pa:S('pa'),pw:S('pw'),pl:S('pl'),sa:S('sa'),sw:S('sw')};r.tp=PCT(r.tw,r.tl);r.rp=PCT(r.w,r.l);r.pp=PCT(r.pw,r.pl);return r});
+ const k=LS.k,d=LS.d;return L.sort((a,b)=>k==='o'?d*nm(a.o).localeCompare(nm(b.o)):(d*(a[k]-b[k])||b.tp-a.tp))};
+const lth=(c,attr='')=>`<th${attr} aria-sort="${LS.k===c[0]?(LS.d>0?'ascending':'descending'):'none'}"${c[0]==='o'?' class="o"':''}><button type="button" class="srt" data-k="${c[0]}">${c[1]}<i aria-hidden="true">${LS.k===c[0]?(LS.d>0?'▲':'▼'):''}</i></button></th>`;
+const leadTable=()=>{const L=leadRows();return `<table class="st hx otab num lb"><thead><tr>${lth(LCOL[0],' rowspan="2"').replace(' class="o"','').replace('<th rowspan','<th class="o" rowspan')}${lth(LCOL[1],' rowspan="2"')}<th class="grp" colspan="3">All-Time</th><th class="grp" colspan="4">Regular Season</th><th class="grp" colspan="4">Playoffs</th><th class="grp" colspan="2">Rumble Bowl</th></tr><tr>${LCOL.slice(2).map(c=>lth(c)).join('')}</tr></thead><tbody>${L.map((r,i)=>`<tr><td class="o tm"><div>${oimg(r.o,26)}<b>${nm(r.o)}</b></div></td><td>${r.n}</td><td><b>${r.tw}</b></td><td>${r.tl}</td><td><b>${pct(r.tw,r.tl)}</b></td><td>${r.w}</td><td>${r.l}</td><td>${pct(r.w,r.l)}</td><td>${r.st.toFixed(1)}</td><td>${r.pa}</td><td>${r.pw}</td><td>${r.pl}</td><td>${pct(r.pw,r.pl)}</td><td>${r.sa}</td><td><b>${r.sw}</b></td></tr>`).join('')}</tbody></table>`};
+const lead=()=>`<div class="card"><div class="scroll fs" id="lbw">${leadTable()}</div></div><p class="note">Tap any column header to sort; tap again to flip the order. Starts sorted by all-time win percentage, playoffs included. Swipe sideways for every column.</p>`;
+document.addEventListener('click',e=>{const t=e.target.closest('.srt');if(!t)return;const k=t.dataset.k,c=LCOL.find(x=>x[0]===k);LS=LS.k===k?{k,d:-LS.d}:{k,d:c[2]?1:-1};const w=$('#lbw'),x=w.scrollLeft;w.innerHTML=leadTable();w.scrollLeft=x;w.querySelector(`.srt[data-k="${k}"]`).focus({preventScroll:true})});
+let OSEL=(()=>{try{return localStorage.getItem('rp-owner')}catch(e){return null}})();
+if(!OWN.includes(OSEL))OSEL='Kody';
+const ownerView=o=>{const yrs=H.filter(r=>r.o===o).map(r=>r.y),y0=Math.min(...yrs),y1=Math.max(...yrs);
+ const rows=[];for(let y=y0;y<=y1;y++)rows.push(H.find(r=>r.o===o&&r.y===y)||{y,dnp:1});
+ const pwo=r=>r.pf===0?null:(r.y===2004||r.st<3?r.pf-2:r.pf-1), plo=r=>r.pf===0?null:(r.pf<4?1:0);
+ const s=rows.filter(r=>!r.dnp),S=f=>s.reduce((a,r)=>a+(f(r)||0),0);
+ const rw=S(r=>r.w),rl=S(r=>r.l),pw=S(pwo),pl=S(plo),rbw=s.filter(r=>r.pf===4).length,rbl=s.filter(r=>r.pf===3).length;
+ const titles=s.filter(r=>r.pf===4).map(r=>r.y);
+ const tr=(a,w,l)=>`<tr><td class="tm"><b>${a}</b></td><td>${w}</td><td>${l}</td><td><b>${pct(w,l)}</b></td></tr>`;
+ return `<div class="oh"><div><div class="card ohh">${oimg(o,64)}<div><h3>${nm(o)}</h3><div class="rings">${titles.length?`<b>${titles.length}× Rumble Pit champion</b>`:'No Rumble Pit titles yet'}</div></div>${titles.length?`<div class="case"><span class="tag2">Championship<br>Pride Stickers</span><div class="row">${titles.slice().sort((a,b)=>a-b).map(sticker).join('')}</div></div>`:''}</div>
+ <div class="kp" style="margin-top:10px"><div><b>${s.length}</b><span>Seasons</span></div><div><b>${s.filter(r=>r.pf>0).length}</b><span>Playoff apps</span></div><div><b>${(S(r=>r.st)/s.length).toFixed(2)}</b><span>Avg standing</span></div></div>
+ <div class="card" style="margin-top:10px;padding:4px 10px 6px"><table class="st num"><thead><tr><th>Record</th><th>W</th><th>L</th><th>Win Pct</th></tr></thead><tbody>${tr('All-Time',rw+pw,rl+pl)}${tr('Regular Season',rw,rl)}${tr('Playoffs',pw,pl)}${tr('Rumble Bowl',rbw,rbl)}</tbody></table></div></div>
+ <div class="card"><div class="scroll fs yby"><table class="st hx num"><thead><tr><th>Year</th><th>W</th><th>L</th><th>Pct</th><th>Std</th><th>Finish</th><th>PLYF W</th><th>PLYF L</th></tr></thead><tbody>${rows.map(r=>r.dnp?`<tr class="dnp"><td class="rk">${r.y}</td><td colspan="7" style="text-align:left">Did not play</td></tr>`:`<tr><td class="rk">${r.y}</td><td><b>${r.w}</b></td><td>${r.l}</td><td>${pct(r.w,r.l)}</td><td>${r.st}</td><td>${r.pf?fin(r.pf):'—'}</td><td>${pwo(r)??'—'}</td><td>${plo(r)??'—'}</td></tr>`).join('')}</tbody></table></div></div></div>`};
+V.records=()=>`<div class="ph"><div class="wrap"><h1>All-Time Records</h1><p>Career records for every Rumble Pit owner.</p></div></div><div class="wrap">
+<section class="blk">${lead()}</section>
+<p class="note">Source: League History Data tab, Rumble Pit - Rosters, through the 2025 season.</p></div>`;
+V.owners=()=>`<div class="ph"><div class="wrap"><h1>Owner Stats</h1><p>Pick an owner for their season-by-season history.</p></div></div><div class="wrap">
+<section class="blk"><div class="pick"><label for="osel">Owner</label><select id="osel">${OWN.slice().sort((a,b)=>nm(a).localeCompare(nm(b))).map(o=>`<option value="${o}"${o===OSEL?' selected':''}>${nm(o)}</option>`).join('')}</select></div><div id="ohv">${ownerView(OSEL)}</div></section>
+<p class="note">Source: League History Data tab, Rumble Pit - Rosters, through the 2025 season.</p></div>`;
+V.stats=V.records;
+const ROS=[["pico","DK Metcalf","WR",3,3,2026,0,"D",0,"pico","9/8/26","9/8/26"],["pico","Jordan Mason","RB",6,6,2026,0,"D",0,"pico","9/8/26","9/8/26"],["pico","Woody Marks","RB",5,5,2026,1,"FT",0,"dave","9/27/26","9/30/26"],["pico","Will Reichard","K",6,6,2026,0,"W",6,"pico","10/8/26","10/8/26"],["pico","Will Shipley","RB",5,5,2026,1,"WT",0,"darren","10/7/26","10/10/26"],["pico","Bears D/ST","D/ST",5,5,2026,0,"W",2,"pico","10/15/26","10/15/26"],["pico","Kirk Cousins","QB",1,1,2026,1,"DT",0,"jeff","9/8/26","10/20/26"],["pico","Christian Watson","WR",5,5,2026,1,"DT",0,"darren","9/8/26","10/20/26"],["pico","Jacoby Brissett","QB",12,12,2026,1,"DT",0,"darren","9/8/26","10/20/26"],["pico","Keon Coleman","WR",6,6,2026,0,"W",6,"pico","10/22/26","10/22/26"],["pico","Kayshon Boutte","WR",11,11,2026,0,"W",11,"pico","11/12/26","11/12/26"],["pico","Packers D/ST","D/ST",6,6,2026,0,"W",6,"pico","11/12/26","11/12/26"],["pico","Darren Waller","TE",5,5,2026,0,"F",0,"pico","11/13/26","11/13/26"],["pico","Xavier Hutchinson","WR",5,5,2026,1,"FT",0,"joe","11/8/26","11/24/26"],["pico","Tyler Shough","QB",42,42,2026,1,"DT",0,"watson","9/8/26","12/1/26"],["kody","Bijan Robinson","RB",21,21,2023,1,"K",0,"kody","9/8/26","9/8/26"],["kody","DeVonta Smith","WR",8,8,2025,0,"K",0,"kody","9/8/26","9/8/26"],["kody","Amon-Ra St. Brown","WR",72,72,2026,0,"D",0,"kody","9/8/26","9/8/26"],["kody","Trevor Lawrence","QB",84,84,2026,0,"D",0,"kody","9/8/26","9/8/26"],["kody","Jared Goff","QB",75,75,2026,0,"D",0,"kody","9/8/26","9/8/26"],["kody","Tucker Kraft","TE",10,10,2026,0,"D",0,"kody","9/8/26","9/8/26"],["kody","Jaylen Warren","RB",3,3,2026,0,"D",0,"kody","9/8/26","9/8/26"],["kody","Tony Pollard","RB",6,6,2026,0,"D",0,"kody","9/8/26","9/8/26"],["kody","Matthew Golden","WR",1,1,2026,0,"D",0,"kody","9/8/26","9/8/26"],["kody","Alec Pierce","WR",5,5,2026,0,"F",0,"kody","10/1/26","10/1/26"],["kody","Brian Robinson Jr.","RB",5,5,2026,0,"F",0,"kody","10/1/26","10/1/26"],["kody","Javonte Williams","RB",40,40,2026,1,"DT",0,"dave","9/8/26","11/4/26"],["kody","Ka'imi Fairbairn","K",5,5,2026,0,"F",0,"kody","11/5/26","11/5/26"],["kody","Chig Okonkwo","TE",5,5,2026,0,"W",0,"kody","11/19/26","11/19/26"],["kody","Zach Charbonnet","RB",15,15,2026,0,"W",15,"kody","11/26/26","11/26/26"],["kody","Jakobi Meyers","WR",5,5,2026,0,"W",0,"kody","11/26/26","11/26/26"],["kody","Browns D/ST","D/ST",5,5,2026,0,"W",0,"kody","12/10/26","12/10/26"],["marcus","Omarion Hampton","RB",20,20,2025,0,"K",0,"marcus","9/8/26","9/8/26"],["marcus","Jordyn Tyson","WR",16,16,2026,0,"K",0,"marcus","9/8/26","9/8/26"],["marcus","Lamar Jackson","QB",112,112,2024,1,"K",0,"marcus","9/8/26","9/8/26"],["marcus","Braelon Allen","RB",1,1,2026,0,"D",0,"marcus","9/8/26","9/8/26"],["marcus","Geno Smith","QB",3,3,2026,0,"D",0,"marcus","9/8/26","9/8/26"],["marcus","Dalton Kincaid","TE",3,3,2026,0,"D",0,"marcus","9/8/26","9/8/26"],["marcus","Breece Hall","RB",36,36,2026,1,"DT",0,"dave","9/8/26","9/29/26"],["marcus","Malik Nabers","WR",15,15,2024,1,"KT",0,"dave","9/8/26","9/29/26"],["marcus","Rhamondre Stevenson","RB",13,13,2026,1,"DT",0,"pico","9/8/26","10/30/26"],["marcus","Corey Kiner","RB",11,11,2026,0,"W",11,"marcus","11/12/26","11/12/26"],["marcus","Dylan Sampson","RB",5,5,2026,1,"FT",0,"darren","11/12/26","11/12/26"],["marcus","Drake Maye","QB",14,14,2024,1,"KT",0,"craig","9/8/26","11/17/26"],["marcus","Seth McGowan","RB",12,12,2026,0,"W",12,"marcus","11/19/26","11/19/26"],["marcus","Jake Elliott","K",5,5,2026,0,"W",0,"marcus","11/26/26","11/26/26"],["marcus","Eagles D/ST","D/ST",5,5,2026,0,"W",0,"marcus","11/26/26","11/26/26"],["marcus","Tommy DeVito","QB",5,5,2026,0,"W",0,"marcus","12/3/26","12/3/26"],["marcus","Jalen Coker","WR",5,5,2026,0,"F",0,"marcus","12/4/26","12/4/26"],["dave","Fernando Mendoza","QB",25,25,2026,0,"K",0,"dave","9/8/26","9/8/26"],["dave","Jayden Daniels","QB",19,19,2024,1,"K",0,"dave","9/8/26","9/8/26"],["dave","Colston Loveland","TE",26,26,2026,0,"D",0,"dave","9/8/26","9/8/26"],["dave","C.J. Stroud","QB",29,29,2026,0,"D",0,"dave","9/8/26","9/8/26"],["dave","Tetairoa McMillan","WR",14,14,2026,0,"D",0,"dave","9/8/26","9/8/26"],["dave","Blake Corum","RB",7,7,2026,0,"D",0,"dave","9/8/26","9/8/26"],["dave","TreVeyon Henderson","RB",21,21,2026,0,"D",0,"dave","9/8/26","9/8/26"],["dave","Ladd McConkey","WR",16,16,2026,1,"DT",0,"marcus","9/8/26","9/29/26"],["dave","Bucky Irving","RB",26,26,2026,1,"DT",0,"marcus","9/8/26","9/29/26"],["dave","Cam Skattebo","RB",42,42,2026,1,"DT",0,"pico","9/8/26","9/30/26"],["dave","George Pickens","WR",18,18,2025,1,"KT",0,"pico","9/8/26","9/30/26"],["dave","Bengals D/ST","D/ST",5,5,2026,0,"F",0,"dave","10/24/26","10/24/26"],["dave","Cam Little","K",5,5,2026,0,"F",0,"dave","10/29/26","10/29/26"],["dave","Makai Lemon","WR",5,5,2026,0,"W",2,"dave","11/19/26","11/19/26"],["dave","Hunter Henry","TE",5,5,2026,0,"F",0,"dave","12/4/26","12/4/26"],["kevin","Justin Herbert","QB",61,61,2025,0,"K",0,"kevin","9/8/26","9/8/26"],["kevin","Jahmyr Gibbs","RB",87,19,2023,0,"K",0,"kevin","9/8/26","9/8/26"],["kevin","Josh Allen","QB",124,124,2024,0,"K",0,"kevin","9/8/26","9/8/26"],["kevin","Brock Bowers","TE",47,47,2026,0,"D",0,"kevin","9/8/26","9/8/26"],["kevin","Jameson Williams","WR",10,10,2026,0,"D",0,"kevin","9/8/26","9/8/26"],["kevin","Aaron Jones Sr.","RB",1,1,2026,0,"D",0,"kevin","9/8/26","9/8/26"],["kevin","Jaylin Noel","WR",5,5,2026,0,"F",0,"kevin","9/20/26","9/20/26"],["kevin","Vikings D/ST","D/ST",6,6,2026,0,"W",6,"kevin","9/23/26","9/23/26"],["kevin","Malik Willis","QB",5,5,2025,1,"KT",0,"darren","9/8/26","10/21/26"],["kevin","DeMario Douglas","WR",5,5,2026,0,"W",0,"kevin","10/22/26","10/22/26"],["kevin","Jake Bates","K",5,5,2026,0,"W",0,"kevin","10/29/26","10/29/26"],["kevin","Rome Odunze","WR",5,5,2026,0,"W",2,"kevin","11/5/26","11/5/26"],["kevin","Kyle McCord","QB",13,13,2026,0,"W",13,"kevin","11/12/26","11/12/26"],["kevin","Konata Mumpfield","WR",5,5,2026,0,"F",0,"kevin","11/13/26","11/13/26"],["kevin","Sam LaPorta","TE",5,5,2026,0,"W",0,"kevin","11/22/26","11/22/26"],["kevin","Justice Hill","RB",5,5,2026,0,"F",0,"kevin","12/10/26","12/10/26"],["craig","Baker Mayfield","QB",8,8,2023,1,"K",0,"craig","9/8/26","9/8/26"],["craig","Bhayshul Tuten","RB",35,35,2026,0,"D",0,"craig","9/8/26","9/8/26"],["craig","Rams D/ST","D/ST",7,7,2026,0,"D",0,"craig","9/8/26","9/8/26"],["craig","Tyler Warren","TE",13,13,2026,0,"D",0,"craig","9/8/26","9/8/26"],["craig","De'Zhaun Stribling","WR",8,8,2026,0,"D",0,"craig","9/8/26","9/8/26"],["craig","Emeka Egbuka","WR",20,20,2026,0,"D",0,"craig","9/8/26","9/8/26"],["craig","Jonah Coleman","RB",1,1,2026,0,"D",0,"craig","9/8/26","9/8/26"],["craig","Michael Wilson","WR",1,1,2026,0,"D",0,"craig","9/8/26","9/8/26"],["craig","Tyler Allgeier","RB",5,5,2026,0,"W",3,"craig","9/9/26","9/9/26"],["craig","Ollie Gordon II","RB",6,6,2026,1,"WT",6,"darren","9/30/26","10/1/26"],["craig","Kaelon Black","RB",5,5,2026,1,"FT",0,"darren","10/1/26","10/1/26"],["craig","Jaylen Waddle","WR",19,19,2026,1,"DT",0,"darren","9/8/26","10/1/26"],["craig","Michael Penix Jr.","QB",1,1,2026,1,"DT",0,"darren","9/8/26","10/1/26"],["craig","De'Von Achane","RB",5,5,2026,1,"FT",0,"darren","10/11/26","10/13/26"],["craig","Xavier Worthy","WR",5,5,2026,0,"F",0,"craig","10/23/26","10/23/26"],["craig","Kyle Pitts Sr.","TE",6,6,2026,0,"W",6,"craig","10/24/26","10/24/26"],["craig","49ers D/ST","D/ST",5,5,2026,0,"F",0,"craig","11/19/26","11/19/26"],["craig","Drew Stevens","K",5,5,2026,0,"F",0,"craig","12/4/26","12/4/26"],["watson","Puka Nacua","WR",5,5,2023,1,"K",0,"watson","9/8/26","9/8/26"],["watson","Kyren Williams","RB",6,6,2023,1,"K",0,"watson","9/8/26","9/8/26"],["watson","Jeremiyah Love","RB",23,23,2026,0,"K",0,"watson","9/8/26","9/8/26"],["watson","Patrick Mahomes","QB",94,94,2025,1,"K",0,"watson","9/8/26","9/8/26"],["watson","DJ Moore","WR",17,17,2026,0,"D",0,"watson","9/8/26","9/8/26"],["watson","Denzel Boston","WR",16,16,2026,0,"W",16,"watson","9/23/26","9/23/26"],["watson","Carson Beck","QB",5,5,2026,0,"F",0,"watson","9/24/26","9/24/26"],["watson","Broncos D/ST","D/ST",5,5,2026,0,"W",3,"watson","10/22/26","10/22/26"],["watson","Josh Downs","WR",5,5,2026,0,"F",0,"watson","10/30/26","10/30/26"],["watson","Travis Kelce","TE",9,9,2026,1,"DT",0,"pico","9/8/26","11/4/26"],["watson","Derrick Henry","RB",77,77,2026,1,"DT",0,"pico","9/8/26","11/4/26"],["watson","Tyler Bass","K",5,5,2026,0,"W",2,"watson","11/5/26","11/5/26"],["watson","Davante Adams","WR",17,17,2026,1,"DT",0,"pico","9/8/26","11/17/26"],["watson","Travis Etienne Jr.","RB",8,8,2026,0,"W",8,"watson","11/21/26","11/21/26"],["watson","CeeDee Lamb","WR",83,83,2026,1,"DT",0,"jeff","9/8/26","11/24/26"],["watson","Matthew Stafford","QB",21,21,2025,1,"KT",0,"pico","9/8/26","12/1/26"],["watson","Kedon Slovis","QB",5,5,2026,0,"F",0,"watson","12/14/26","12/14/26"],["jeff","KC Concepcion","WR",16,16,2026,0,"K",0,"jeff","9/8/26","9/8/26"],["jeff","Sam Darnold","QB",10,10,2024,1,"K",0,"jeff","9/8/26","9/8/26"],["jeff","Nico Collins","WR",1,1,2023,1,"K",0,"jeff","9/8/26","9/8/26"],["jeff","Jalen Hurts","QB",85,85,2026,0,"D",0,"jeff","9/8/26","9/8/26"],["jeff","Brandon Aubrey","K",3,3,2026,0,"D",0,"jeff","9/8/26","9/8/26"],["jeff","Harold Fannin Jr.","TE",10,10,2026,0,"D",0,"jeff","9/8/26","9/8/26"],["jeff","Carnell Tate","WR",21,21,2026,1,"KT",0,"darren","9/8/26","10/1/26"],["jeff","Jonathan Taylor","RB",60,60,2025,1,"KT",0,"darren","9/8/26","10/13/26"],["jeff","Bo Nix","QB",9,9,2024,1,"KT",0,"pico","9/8/26","10/20/26"],["jeff","Kenny Gainwell","RB",8,8,2026,0,"W",8,"jeff","11/5/26","11/5/26"],["jeff","David Montgomery","RB",12,12,2026,0,"W",12,"jeff","11/19/26","11/19/26"],["jeff","Stefon Diggs","WR",1,1,2026,1,"DT",0,"watson","9/8/26","11/24/26"],["jeff","Mason Rudolph","QB",5,5,2026,0,"W",3,"jeff","11/26/26","11/26/26"],["jeff","Ameer Abdullah","RB",5,5,2026,0,"F",0,"jeff","12/3/26","12/3/26"],["jeff","Buccaneers D/ST","D/ST",5,5,2026,0,"W",0,"jeff","12/5/26","12/5/26"],["jeff","Jaylen Wright","RB",5,5,2026,0,"F",0,"jeff","12/11/26","12/11/26"],["jeff","Andre Szmyt","K",5,5,2026,0,"F",0,"jeff","12/11/26","12/11/26"],["jeff","Panthers D/ST","D/ST",5,5,2026,0,"F",0,"jeff","12/11/26","12/11/26"],["brian","Ashton Jeanty","RB",24,24,2025,1,"K",0,"brian","9/8/26","9/8/26"],["brian","Joe Burrow","QB",122,122,2025,0,"K",0,"brian","9/8/26","9/8/26"],["brian","Jaxson Dart","QB",15,15,2025,1,"K",0,"brian","9/8/26","9/8/26"],["brian","Kenyon Sadiq","TE",12,12,2026,0,"K",0,"brian","9/8/26","9/8/26"],["brian","Chase Brown","RB",79,79,2026,0,"D",0,"brian","9/8/26","9/8/26"],["brian","Justin Jefferson","WR",80,80,2026,0,"D",0,"brian","9/8/26","9/8/26"],["brian","Seahawks D/ST","D/ST",1,1,2026,0,"D",0,"brian","9/8/26","9/8/26"],["brian","Jacory Croskey-Merritt","RB",10,10,2026,0,"D",0,"brian","9/8/26","9/8/26"],["brian","George Kittle","TE",6,6,2026,0,"D",0,"brian","9/8/26","9/8/26"],["brian","Deebo Samuel Sr.","WR",1,1,2026,0,"D",0,"brian","9/8/26","9/8/26"],["brian","Evan McPherson","K",1,1,2026,0,"D",0,"brian","9/8/26","9/8/26"],["brian","Tre Tucker","WR",5,5,2026,0,"F",0,"brian","9/24/26","9/24/26"],["brian","Caleb Douglas","WR",5,5,2026,0,"W",0,"brian","10/29/26","10/29/26"],["brian","Mike Gesicki","TE",5,5,2026,0,"W",0,"brian","10/29/26","10/29/26"],["brian","Shedeur Sanders","QB",12,12,2026,0,"W",12,"brian","12/3/26","12/3/26"],["brian","Spencer Rattler","QB",10,10,2026,0,"W",10,"brian","12/3/26","12/3/26"],["josh","Quinshon Judkins","RB",11,11,2025,0,"K",0,"josh","9/8/26","9/8/26"],["josh","Chris Olave","WR",11,11,2025,0,"K",0,"josh","9/8/26","9/8/26"],["josh","Cam Ward","QB",22,22,2025,1,"K",0,"josh","9/8/26","9/8/26"],["josh","Jadarian Price","RB",18,18,2026,0,"K",0,"josh","9/8/26","9/8/26"],["josh","Brock Purdy","QB",53,53,2026,0,"D",0,"josh","9/8/26","9/8/26"],["josh","Saquon Barkley","RB",81,81,2026,0,"D",0,"josh","9/8/26","9/8/26"],["josh","Trey McBride","TE",45,45,2026,0,"D",0,"josh","9/8/26","9/8/26"],["josh","Rashee Rice","WR",35,35,2026,0,"D",0,"josh","9/8/26","9/8/26"],["josh","Daniel Jones","QB",36,36,2026,0,"D",0,"josh","9/8/26","9/8/26"],["josh","Garrett Wilson","WR",16,16,2026,0,"D",0,"josh","9/8/26","9/8/26"],["josh","Bryce Young","QB",14,14,2026,0,"D",0,"josh","9/8/26","9/8/26"],["josh","Marvin Harrison Jr.","WR",10,10,2026,0,"D",0,"josh","9/8/26","9/8/26"],["josh","RJ Harvey","RB",12,12,2026,0,"D",0,"josh","9/8/26","9/8/26"],["josh","Raiders D/ST","D/ST",5,5,2026,0,"W",0,"josh","11/26/26","11/26/26"],["josh","AJ Barner","TE",5,5,2026,0,"F",0,"josh","12/11/26","12/11/26"],["josh","Matt Gay","K",5,5,2026,0,"F",0,"josh","12/11/26","12/11/26"],["darren","Emmett Johnson","RB",15,15,2026,0,"W",15,"darren","9/16/26","9/16/26"],["darren","A.J. Brown","WR",59,59,2026,1,"DT",0,"craig","9/8/26","10/1/26"],["darren","Kenneth Walker III","RB",42,42,2025,1,"KT",0,"craig","9/8/26","10/1/26"],["darren","Tee Higgins","WR",26,26,2026,1,"DT",0,"kody","9/8/26","10/1/26"],["darren","James Cook III","RB",53,53,2025,1,"KT",0,"jeff","9/8/26","10/13/26"],["darren","Jonathon Brooks","RB",5,5,2026,0,"W",0,"darren","10/15/26","10/15/26"],["darren","Ja'Marr Chase","WR",100,100,2026,1,"DT",0,"pico","9/8/26","10/20/26"],["darren","Jordan Love","QB",58,58,2026,1,"DT",0,"dave","9/8/26","10/20/26"],["darren","Luther Burden III","WR",5,5,2025,1,"KT",0,"dave","9/8/26","10/20/26"],["darren","Joe Milton III","QB",15,15,2026,0,"W",15,"darren","10/25/26","10/25/26"],["darren","Kyle Monangai","RB",3,3,2026,1,"DT",0,"marcus","9/8/26","10/30/26"],["darren","Zay Flowers","WR",39,39,2026,1,"DT",0,"marcus","9/8/26","11/12/26"],["darren","Caleb Williams","QB",22,22,2024,1,"KT",0,"marcus","9/8/26","11/17/26"],["darren","T.J. Hockenson","TE",5,5,2026,0,"W",0,"darren","11/19/26","11/19/26"],["darren","Steelers D/ST","D/ST",5,5,2026,0,"W",0,"darren","12/3/26","12/3/26"],["darren","Cairo Santos","K",5,5,2026,0,"F",0,"darren","12/10/26","12/10/26"],["joe","Jaxon Smith-Njigba","WR",6,6,2024,1,"K",0,"joe","9/8/26","9/8/26"],["joe","Dak Prescott","QB",55,55,2025,0,"K",0,"joe","9/8/26","9/8/26"],["joe","Christian McCaffrey","RB",92,92,2026,0,"D",0,"joe","9/8/26","9/8/26"],["joe","Josh Jacobs","RB",31,31,2026,0,"D",0,"joe","9/8/26","9/8/26"],["joe","Drake London","WR",60,60,2026,0,"D",0,"joe","9/8/26","9/8/26"],["joe","D'Andre Swift","RB",26,26,2026,0,"D",0,"joe","9/8/26","9/8/26"],["joe","Chuba Hubbard","RB",5,5,2026,0,"D",0,"joe","9/8/26","9/8/26"],["joe","J.J. McCarthy","QB",1,1,2026,0,"D",0,"joe","9/8/26","9/8/26"],["joe","Deshaun Watson","QB",5,5,2026,0,"W",1,"joe","9/17/26","9/17/26"],["joe","Isaiah Likely","TE",21,21,2026,0,"W",21,"joe","10/1/26","10/1/26"],["joe","Parker Washington","WR",32,32,2026,1,"DT",0,"marcus","9/8/26","11/20/26"],["joe","Mike Evans","WR",4,4,2026,1,"DT",0,"darren","9/8/26","11/24/26"],["joe","Anthony Richardson Sr.","QB",7,7,2026,0,"W",7,"joe","11/26/26","11/26/26"],["joe","Ty Simpson","QB",5,5,2026,0,"W",2,"joe","12/10/26","12/10/26"],["joe","Jason Sanders","K",5,5,2026,0,"W",0,"joe","12/10/26","12/10/26"],["joe","Pat Bryant","WR",5,5,2026,0,"F",0,"joe","12/13/26","12/13/26"],["joe","Jaguars D/ST","D/ST",5,5,2026,0,"F",0,"joe","12/13/26","12/13/26"]];
+const DTX={"kevin":{"carry":10.0,"tx":[["10/4",10.0,"watson",["Mark Andrews"],["Juwan Johnson"]],["10/21",-12.0,"darren",["Malik Willis"],[]]]},"marcus":{"carry":9.0,"tx":[["11/12",25.0,"darren",["Dylan Sampson"],["Zay Flowers"]],["11/20",25.0,"joe",["Patriots D/ST"],["Parker Washington"]]]},"brian":{"carry":0,"tx":[]},"kody":{"carry":7.0,"tx":[["10/1",25.0,"darren",["Malik Washington"],["Tee Higgins"]],["11/4",-14.0,"pico",["Javonte Williams"],["Kendre Miller"]]]},"craig":{"carry":18.0,"tx":[["10/1",100.0,"darren",["Jaylen Waddle","Michael Penix Jr.","Ollie Gordon II","Kaelon Black"],["Chris Bell","Drake Maye","A.J. Brown","Kenneth Walker III"]],["10/13",-15.0,"darren",["De'Von Achane"],[]]]},"darren":{"carry":1.0,"tx":[["10/1",-100.0,"craig",["Chris Bell","Drake Maye","A.J. Brown","Kenneth Walker III"],["Jaylen Waddle","Michael Penix Jr.","Ollie Gordon II","Kaelon Black"]],["10/1",-10.0,"pico",["Josh Downs"],["Chris Bell"]],["10/1",10.0,"jeff",["Malik Washington"],["Carnell Tate"]],["10/1",-25.0,"kody",["Tee Higgins"],["Malik Washington"]],["10/10",7.0,"pico",["Ty Johnson"],["Will Shipley"]],["10/13",15.0,"craig",[],["De'Von Achane"]],["10/20",-20.0,"dave",["Jordan Love","Luther Burden III"],["David Montgomery"]],["10/20",5.0,"pico",["Rhamondre Stevenson","Ja'Marr Chase"],["Jacoby Brissett","Mike Evans","Christian Watson"]],["10/21",12.0,"kevin",[],["Malik Willis"]],["11/12",-25.0,"marcus",["Zay Flowers"],["Dylan Sampson"]]]},"dave":{"carry":0,"tx":[["10/20",20.0,"darren",["David Montgomery"],["Jordan Love","Luther Burden III"]]]},"watson":{"carry":1.0,"tx":[["10/4",-10.0,"kevin",["Juwan Johnson"],["Mark Andrews"]],["11/4",-40.0,"pico",["Derrick Henry","Travis Kelce"],["T.J. Hockenson"]],["11/17",-10.0,"pico",["Davante Adams"],["Devin Singletary"]],["11/24",-30.0,"jeff",["CeeDee Lamb"],["Stefon Diggs"]],["12/1",-30.0,"pico",["Matthew Stafford"],["Tyler Shough"]]]},"pico":{"carry":5.0,"tx":[["10/1",10.0,"darren",["Chris Bell"],["Josh Downs"]],["10/10",-7.0,"darren",["Will Shipley"],["Ty Johnson"]],["10/20",-10.0,"jeff",["Kirk Cousins"],["Bo Nix"]],["10/20",-5.0,"darren",["Jacoby Brissett","Mike Evans","Christian Watson"],["Rhamondre Stevenson","Ja'Marr Chase"]],["11/4",40.0,"watson",["T.J. Hockenson"],["Derrick Henry","Travis Kelce"]],["11/4",14.0,"kody",["Kendre Miller"],["Javonte Williams"]],["11/17",10.0,"watson",["Devin Singletary"],["Davante Adams"]],["11/24",15.0,"joe",["Xavier Hutchinson"],["Mike Evans"]],["12/1",30.0,"watson",["Tyler Shough"],["Matthew Stafford"]]]},"jeff":{"carry":0,"tx":[["10/1",-10.0,"darren",["Carnell Tate"],["Malik Washington"]],["10/20",10.0,"pico",["Bo Nix"],["Kirk Cousins"]],["11/24",30.0,"watson",["Stefon Diggs"],["CeeDee Lamb"]]]},"josh":{"carry":1.0,"tx":[]},"joe":{"carry":4.0,"tx":[["11/24",-15.0,"pico",["Mike Evans"],["Xavier Hutchinson"]],["11/20",-25.0,"marcus",["Parker Washington"],["Patriots D/ST"]]]}};
+const SEASON=2026,NEXT=2027,CAP=301,ROS_ASOF='Dec 16, 2026';
+const POSO=['QB','RB','WR','TE','K','D/ST'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const RP=ROS.map(([t,n,p,sal,base,start,tr,how,bid,st,sd,ad])=>({t,n,p,sal,base,start,tr:!!tr,how,bid,st,sd,ad,thru:start+2+(tr?1:0)}));
+const TAGS=(()=>{const o={};['QB','RB','WR','TE'].forEach(p=>{const s=RP.filter(x=>x.p===p&&x.thru>=NEXT).map(x=>x.base).sort((a,b)=>b-a).slice(0,3);const t1=s.reduce((a,b)=>a+b,0)/3;o[p]=[t1,t1*1.5]});return o})();
+RP.forEach(x=>{const g=TAGS[x.p];
+ if(x.thru>=NEXT){x.k=x.base;x.ks='Contract'}
+ else if(x.thru===SEASON){if(g){x.k=Math.round(x.base>=g[0]?x.base*1.2:g[0]);x.ks='Tag 1'}else{x.k=null;x.ks='Expires'}}
+ else if(x.thru===SEASON-1){if(g){x.k=Math.round(x.base>g[1]?x.base*1.5:g[1]);x.ks='Tag 2'}else{x.k=null;x.ks='Expires'}}
+ else{x.k=null;x.ks='To draft'}
+ x.now=x.thru>=SEASON?'':x.thru===SEASON-1?'Tag 1':'Tag 2';});
+const budget=k=>CAP+DTX[k].carry+DTX[k].tx.reduce((a,x)=>a+x[1],0);
+const sgn=v=>v>0?`<b class="p">+$${v}</b>`:v<0?`<b class="n">−$${-v}</b>`:'<b>$0</b>';
+const budgetRows=k=>{const D=DTX[k];return `<div><span>${NEXT} salary cap<small>Same for every team</small></span><b>$${CAP}</b></div>
+<div><span>Carryover from ${SEASON}<small>Unspent draft dollars</small></span>${sgn(D.carry)}</div>
+${D.tx.map(([d,a,w,got,sent])=>`<div>${T[w]?logo(w,26):''}<span>${a>0?'From':'To'} ${esc(T[w]?T[w].n:w)}<small>${got?`Trade on ${d}/26 · got ${got.length?got.map(esc).join(', '):'draft dollars only'}; sent ${sent.length?sent.map(esc).join(', '):'draft dollars only'}`:'Draft-dollar trade'}</small></span>${sgn(a)}</div>`).join('')}
+<div class="tot"><span>Budget before keepers</span><b>$${budget(k)}</b></div>`};
+const money=v=>(v<0?'−$':'$')+Math.abs(Math.round(v));
+const acq=x=>{const h=x.how[0],tr=x.how[1]==='T',by=x.st!==x.t&&T[x.st]?` by ${esc(T[x.st].n)}`:'';
+ const a=h==='K'?`Keeper · contract began in ${x.start}`:h==='D'?`Drafted${by} in ${SEASON}`:h==='W'?`Waiver claim${by} on ${x.sd}${x.bid>=5?` ($${x.bid} FAAB)`:''}`:`Free-agent pickup${by} on ${x.sd}`;
+ return tr?`${a}<br>Traded on ${x.ad}`:a};
+const keepCell=x=>x.k==null?`<span class="cv"><span class="bd dr">${x.ks}</span></span>`:`<span class="cv"><b>$${x.k}</b>${x.ks==='Contract'?'':`<span class="bd ${x.ks==='Tag 1'?'t1':'t2'}">${x.ks}</span>`}</span>`;
+const salCell=x=>`<span class="cv"><b>$${x.sal}</b>${x.now?`<span class="bd t1">${x.now}</span>`:''}</span>`;
+const thruCell=x=>x.thru>=SEASON?`${x.thru}${x.tr?' <span class="bd tr" title="Traded">T</span>':''}`:'—';
+const TKEYS=Object.keys(T).sort((a,b)=>T[a].n.localeCompare(T[b].n,undefined,{sensitivity:'base'}));
+let RSEL=(()=>{try{const v=localStorage.getItem('rp-team');return T[v]?v:null}catch(e){return null}})()||TKEYS[0];
+const teamView=k=>{const L=RP.filter(x=>x.t===k).sort((a,b)=>POSO.indexOf(a.p)-POSO.indexOf(b.p)||b.sal-a.sal||a.n.localeCompare(b.n));
+ const pay=L.reduce((a,x)=>a+x.sal,0),exp=L.filter(x=>x.thru<NEXT).length;
+ let rows='',g='';L.forEach(x=>{if(x.p!==g){g=x.p;rows+=`<tr class="grp"><td colspan="4">${g==='D/ST'?'Defense / ST':g==='K'?'Kickers':g+'s'}</td></tr>`}
+  rows+=`<tr><td class="pl"><b>${esc(x.n)}</b><small>${acq(x)}</small></td><td class="mo">${salCell(x)}</td><td>${thruCell(x)}</td><td>${keepCell(x)}</td></tr>`});
+ return `<div class="card"><div class="rteam">${logo(k,64)}<div><h2>${esc(T[k].n)}</h2><p>${esc(T[k].o)} · ${L.length} players</p></div></div>
+ <div class="kpis"><div><b>$${pay}</b><small>${SEASON} salaries</small></div><div><b>${money(budget(k))}</b><small>${NEXT} draft budget</small></div><div><b>${exp}</b><small>Contracts ending</small></div></div></div>
+ <div class="card" style="margin-top:12px;padding:2px 8px 8px"><table class="ro" id="rtab"><thead><tr><th class="l">Player</th><th>${SEASON}<br>salary</th><th>Signed<br>thru</th><th>${NEXT}<br>keeper</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <section class="blk"><div class="sh"><h2>${NEXT} draft budget</h2></div><div class="card bl">${budgetRows(k)}</div></section>`};
+V.rosters=()=>`<div class="ph"><div class="wrap"><h1>Team Rosters</h1><p>Every player's contract, team by team.</p></div></div><div class="wrap">
+<section class="blk"><div class="pick"><label for="rsel">Team</label><select id="rsel">${TKEYS.map(k=>`<option value="${k}"${k===RSEL?' selected':''}>${esc(T[k].n)} (${esc(T[k].o)})</option>`).join('')}</select></div><div id="rtv">${teamView(RSEL)}</div>
+<p class="note"><b>Signed thru</b> is the last season at his current salary. <span class="bd tr">T</span> means he has been traded, and his signed-thru year already includes the extra year from that trade. <b>${NEXT} keeper</b> is what he would cost as a keeper next season. <a href="#how-contracts-work">How contracts work ›</a></p>
+<p class="note">Source: Rumble Pit - Rosters sheet, updated with ESPN transactions through ${ROS_ASOF}.</p></section></div>`;
+let CF={q:'',p:'ALL',s:'sal',d:-1};
+const cfRows=()=>{const q=CF.q.trim().toLowerCase();let L=RP.filter(x=>(CF.p==='ALL'||x.p===CF.p)&&(!q||x.n.toLowerCase().includes(q)||T[x.t].n.toLowerCase().includes(q)||T[x.t].o.toLowerCase().includes(q)));
+ const v=x=>CF.s==='n'?x.n:CF.s==='t'?T[x.t].n.toLowerCase():CF.s==='k'?(x.k==null?-1:x.k):x[CF.s];
+ L.sort((a,b)=>{const A=v(a),B=v(b);return (A<B?-1:A>B?1:0)*CF.d||b.sal-a.sal});
+ return L.length?L.map(x=>`<tr><td class="pl"><b>${esc(x.n)}</b><small>${x.p} · ${esc(T[x.t].n)}</small></td><td class="tmc">${logo(x.t,24)}</td><td>${x.start}</td><td class="mo">${salCell(x)}</td><td>${thruCell(x)}</td><td>${keepCell(x)}</td></tr>`).join(''):`<tr><td colspan="6" class="pl"><small>No players match.</small></td></tr>`};
+const cfHead=()=>[['n','Player','l'],['t','Team','l tmh'],['start','Start',''],['sal',`${SEASON} $`,''],['thru','Thru',''],['k',`${NEXT} keep`,'']].map(([k,l,c])=>`<th class="${c}"${CF.s===k?` aria-sort="${CF.d<0?'descending':'ascending'}"`:''}><button class="srt" data-cs="${k}">${l}${CF.s===k?`<i>${CF.d<0?'▼':'▲'}</i>`:''}</button></th>`).join('');
+V.contracts=()=>`<div class="ph"><div class="wrap"><h1>All Contracts</h1><p>Search and sort every rostered player in the league.</p></div></div><div class="wrap">
+<section class="blk"><div class="flt"><input id="cfq" type="search" placeholder="Search player, team or owner" value="${esc(CF.q)}" aria-label="Search contracts"><div class="pchips">${['ALL',...POSO].map(p=>`<button data-cp="${p}" aria-pressed="${CF.p===p}">${p==='ALL'?'All':p}</button>`).join('')}</div></div>
+<div class="card" style="padding:2px 8px 8px"><table class="ro"><thead><tr id="cfh">${cfHead()}</tr></thead><tbody id="cfb">${cfRows()}</tbody></table></div>
+<p class="note">Tap a column to sort. Source: Rumble Pit - Rosters sheet, updated with ESPN transactions through ${ROS_ASOF}.</p></section></div>`;
+const trades=()=>{const out=[];Object.keys(DTX).forEach(k=>DTX[k].tx.forEach(([d,a,w])=>{if(a>0)out.push({to:k,from:w,a,d:(d.match(/^\d+\/\d+/)||[''])[0]})}));return out.sort((x,y)=>{const f=s=>{const[m,dd]=s.split('/').map(Number);return m*40+dd};return f(y.d)-f(x.d)||y.a-x.a})};
+V['draft-budget']=()=>{const ks=Object.keys(DTX).sort((a,b)=>budget(b)-budget(a));const tr=trades();
+return `<div class="ph"><div class="wrap"><h1>${NEXT} Draft Budget</h1><p>Every team starts at the $${CAP} cap, plus carryover and draft dollars traded.</p></div></div><div class="wrap">
+<section class="blk"><div class="sh"><h2>Budget before keepers</h2></div><div class="card" style="padding:2px 8px 8px"><table class="ro"><thead><tr><th class="l">Team</th><th>Carry-<br>over</th><th>Draft $<br>traded</th><th>Budget</th></tr></thead><tbody>${ks.map(k=>{const t=DTX[k].tx.reduce((a,x)=>a+x[1],0);return `<tr><td class="pl"><div style="display:flex;align-items:center;gap:8px">${logo(k,26)}<div><b>${esc(T[k].n)}</b><small>${esc(T[k].o)}</small></div></div></td><td class="mo">$${DTX[k].carry}</td><td class="mo">${t>0?'+':t<0?'−':''}$${Math.abs(t)}</td><td class="mo"><b>$${budget(k)}</b></td></tr>`}).join('')}</tbody></table></div>
+<p class="note">Keeper costs come out of this once keepers are set for ${NEXT}.</p></section>
+<section class="blk"><div class="sh"><h2>Draft-dollar trades</h2></div><div class="dtr">${tr.map(x=>`<div class="card">${logo(x.to,30)}<div><b>${esc(T[x.to].n)}</b> get from ${esc(T[x.from]?T[x.from].n:x.from)}</div><span class="amt">$${x.a}</span></div>`).join('')}</div>
+<p class="note">Source: Transactions blocks, Rumble Pit - Rosters sheet. ESPN doesn't track draft dollars, so trades that include them are logged here.</p></section></div>`};
+V['how-contracts-work']=()=>`<div class="ph"><div class="wrap"><h1>How Contracts Work</h1><p>The Rumble Pit contract rules, in plain English.</p></div></div><div class="wrap"><section class="blk"><div class="card rul">
+<h3>Every new contract is 3 seasons</h3><ul><li>The clock starts the season a player joins your team.</li><li>Price: what you paid in the auction draft or rookie draft, or your FAAB bid on a waiver claim ($5 minimum). A free-agent pickup with no bid costs $5.</li><li>Drop a player and he's a free agent again: whoever picks him up next, even you, starts a brand-new contract.</li></ul>
+<h3>Trades</h3><ul><li>The contract travels with the player.</li><li>The first time a player is traded, he gets one extra season at the same salary. Later trades don't add more.</li></ul><a class="btn tbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfobLU0g63R5P59h0xK6CkMAsirrg_6sA5MnKZ_QowT2pLt-A/viewform" target="_blank" rel="noopener">Submit a trade ↗</a>
+<h3>Keeping a player after his contract ends</h3><ul><li>Year after the contract: <b>Tag 1</b>. Year after that: <b>Tag 2</b>. After Tag 2 he goes back into the draft.</li><li>The position tag is the average of the 3 highest salaries at that position (players not on a tag). Tag 2 is 1.5× that.</li><li>Stars pay more: if a player's salary is at or above the position tag, Tag 1 is his salary × 120% and Tag 2 is his salary × 150%.</li><li>Kickers and D/STs can't be tagged.</li></ul>
+</div></section>
+<section class="blk"><div class="sh"><h2>${NEXT} tag prices</h2></div><div class="card" style="padding:2px 8px 8px"><table class="ro"><thead><tr><th class="l">Position</th><th>Tag 1</th><th>Tag 2</th></tr></thead><tbody>${['QB','RB','WR','TE'].map(p=>`<tr><td class="ps">${p}</td><td class="mo">$${Math.round(TAGS[p][0])}</td><td class="mo">$${Math.round(TAGS[p][1])}</td></tr>`).join('')}</tbody></table></div>
+<p class="note">Calculated from current rosters, so these move as players change teams.</p></section></div>`;
+document.addEventListener('change',e=>{if(e.target.id==='rsel'){RSEL=e.target.value;try{localStorage.setItem('rp-team',RSEL)}catch(_){}$('#rtv').innerHTML=teamView(RSEL)}});
+document.addEventListener('input',e=>{if(e.target.id==='cfq'){CF.q=e.target.value;$('#cfb').innerHTML=cfRows()}});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-cp]');if(p){CF.p=p.dataset.cp;document.querySelectorAll('[data-cp]').forEach(b=>b.setAttribute('aria-pressed',b===p));$('#cfb').innerHTML=cfRows();return}
+ const s=e.target.closest('[data-cs]');if(s){const k=s.dataset.cs;if(CF.s===k)CF.d*=-1;else{CF.s=k;CF.d=(k==='n'||k==='t')?1:-1}$('#cfh').innerHTML=cfHead();$('#cfb').innerHTML=cfRows()}});
+
+document.addEventListener('change',e=>{if(e.target.id==='osel'){OSEL=e.target.value;try{localStorage.setItem('rp-owner',OSEL)}catch(_){}$('#ohv').innerHTML=ownerView(OSEL)}});
+const fitCase=()=>document.querySelectorAll('.case .row').forEach(r=>{r.style.removeProperty('--cs');const w=r.clientWidth;if(w)r.style.setProperty('--cs',Math.min(64,Math.floor((w-21)/4)-.5)/114.24)});
+const fitY=()=>{fitCase();const y=document.querySelector('.yby');if(!y)return;const h=y.querySelector('thead').offsetHeight,r=y.querySelectorAll('tbody tr');if(r.length>15)y.style.setProperty('--yh',(h+[...r].slice(0,15).reduce((a,t)=>a+t.offsetHeight,0)+2)+'px');else y.style.removeProperty('--yh')};
+new MutationObserver(fitY).observe(document.getElementById('main'),{childList:true,subtree:true});addEventListener('resize',fitY);
+
+const doc=(k,w)=>{const P=PUB[k],L=P.list,i=L.findIndex(e=>e.w===w),e=L[i],nx=L[i-1],pv=L[i+1],r=P.route;
+return `<div class="wkh${k==='mns'?' sw':''}"><div class="wrap"><div class="crumb"><a href="#news">News</a> › <a href="#${P.slug}">${P.name}</a> › Week ${w}</div><div class="chips scroll" id="chips">${L.map(x=>x.w).reverse().map(x=>`<a href="#${r}-${x}"${x===w?' aria-current="true"':''} aria-label="Week ${x}">${x}</a>`).join('')}</div></div></div>
+<div class="doc" id="doc"><div class="load">Loading Week ${w}…</div></div>
+<div class="pager"><div class="wrap">${pv?`<a href="#${r}-${pv.w}">‹ Wk ${pv.w}</a>`:'<span>Start</span>'}<a class="all" href="#${P.slug}">All</a>${nx?`<a href="#${r}-${nx.w}">Wk ${nx.w} ›</a>`:'<span>Latest</span>'}</div></div>`};
+const cache={};
+const load=(k,w)=>{const f=`rr/${PUB[k].file}${w}.html`;const put=h=>{const d=$('#doc');if(d&&d.dataset.f===f)d.innerHTML=h};$('#doc').dataset.f=f;
+ if(cache[f])return put(cache[f]);
+ fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{cache[f]=h;put(h)}).catch(()=>put('<div class="load">This edition couldn’t load. Pull down to refresh.</div>'))};
+const render=()=>{let r=location.hash.slice(1)||'home';const m=r.match(/^(week|sweat)-(\d+)$/);let sec=r;const k=m&&(m[1]==='week'?'rr':'mns');
+ if(m&&PUB[k].list.some(e=>e.w===+m[2])){$('#main').innerHTML=doc(k,+m[2]);sec=PUB[k].slug;load(k,+m[2])}else{if(!V[r]){r='home';sec='home'}$('#main').innerHTML=V[r]()}
+ const top=['news','rumble-report','monday-night-sweat'].includes(sec)?'news':['history','best-worst','records','owners','stats'].includes(sec)?'history':['standings','playoffs'].includes(sec)?'season':['rosters','contracts','draft-budget','how-contracts-work'].includes(sec)?'rosters':sec;
+ document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===top));
+ $('#sub').hidden=top!=='news';
+ $('#sub2').hidden=top!=='history';
+ $('#sub3').hidden=top!=='season';$('#sub4').hidden=top!=='rosters';document.querySelectorAll('#sub4 a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===sec));document.querySelectorAll('#sub3 a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===sec));
+ document.querySelectorAll('#sub2 a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===(sec==='stats'?'records':sec)));
+ $('#tick').hidden=sec!=='home';if(sec==='home')fitTk();
+ document.querySelectorAll('#sub a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===sec));
+ const t=m?`Week ${m[2]} · ${PUB[k].name}`:({home:'',news:'News','rumble-report':'Rumble Report','monday-night-sweat':'Monday Night Sweat',standings:'Standings',playoffs:'Playoffs',history:'Champions','best-worst':'Best & Worst',records:'All-Time Records',owners:'Owner Stats',stats:'All-Time Records',rosters:'Team Rosters',contracts:'All Contracts','draft-budget':'Draft Budget','how-contracts-work':'How Contracts Work'})[r];
+ document.title=(t?t+' · ':'')+'Rumble Pit HQ';
+ window.scrollTo(0,0);
+ const c=document.querySelector('#chips [aria-current=true]');if(c)c.scrollIntoView({inline:'center',block:'nearest'});
+ const n=document.querySelector('#nav [aria-current=true]');if(n)n.scrollIntoView({inline:'nearest',block:'nearest'});
+ window.scrollTo(0,0);
+};
+addEventListener('hashchange',render);render();
+}
+</script>
+</body>
+</html>
