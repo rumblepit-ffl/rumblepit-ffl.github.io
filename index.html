@@ -128,11 +128,11 @@ nav.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3p
 footer{background:var(--navy);color:#cfd9e4;margin-top:40px;border-top:4px solid var(--gold)}
 footer .wrap{padding-block:26px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;font-size:14px}
 footer img{height:46px;width:auto;filter:drop-shadow(0 0 2px rgb(255 255 255/.85)) drop-shadow(0 0 7px rgb(255 255 255/.4))}
-@media(max-width:699px){footer nav{order:1;width:100%}footer img{order:2}footer .wrap>span{order:3;flex:1;text-align:right;font-size:13px}}
-footer nav{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:699px){footer .wrap{column-gap:12px}footer nav{order:1;width:100%;justify-content:center;gap:12px 18px}footer img{order:2;height:40px}footer .wrap>span{order:3;flex:1;text-align:right;font-size:13px}}
+footer nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 footer nav a{color:#fff;font-weight:600}
 </style>
-<footer><div class="wrap"><img src="img/league.png?v=2" alt="Rumble Pit" width="895" height="400"><nav aria-label="Footer"><a href="#home">Home</a><a href="#news">News</a><a href="#rosters">Rosters</a><a href="#standings">2026 Season</a><a href="#history">History</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfobLU0g63R5P59h0xK6CkMAsirrg_6sA5MnKZ_QowT2pLt-A/viewform" target="_blank" rel="noopener">Submit a Trade ↗</a></nav><span>© <span id="cyear">2026</span> Rumble Pit Media Enterprises LLC.</span><script>document.getElementById('cyear').textContent=new Date().getFullYear()</script></div></footer>
+<footer><div class="wrap"><img src="img/league.png?v=2" alt="Rumble Pit" width="895" height="400"><nav aria-label="Footer"><a href="#home">Home</a><a href="#news">News</a><a href="#rosters">Rosters</a><a href="#standings">2026 Season</a><a href="#history">History</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfobLU0g63R5P59h0xK6CkMAsirrg_6sA5MnKZ_QowT2pLt-A/viewform" target="_blank" rel="noopener">Submit a Trade ↗</a></nav><span>© <span id="cyear">2026</span> Rumble Pit Media <span style="white-space:nowrap">Enterprises LLC.</span></span><script>document.getElementById('cyear').textContent=new Date().getFullYear()</script></div></footer>
 
 <style>
 section.blk{margin-top:28px}
