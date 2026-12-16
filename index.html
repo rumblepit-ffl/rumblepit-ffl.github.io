@@ -76,9 +76,10 @@ table.ro{width:100%;border-collapse:collapse;font-size:15px}
 
 <style>
 nav.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgb(0 0 0/.25)}
-.bar::before{content:'';position:absolute;top:0;bottom:0;left:-100vw;width:calc(100vw + var(--lx) + 30px);background:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);pointer-events:none}
-.bar::after{content:'';position:absolute;top:0;bottom:0;left:calc(var(--lx) + 8px);width:32px;background:var(--gold);clip-path:polygon(22px 0,32px 0,10px 100%,0 100%);pointer-events:none}
+.bar::before{content:'';position:absolute;top:0;bottom:0;left:-16px;width:calc(var(--lx) + 46px);background:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);pointer-events:none}
+.bar::after{content:'';position:absolute;top:0;bottom:0;left:calc(var(--lx) + 5px);width:35px;background:var(--gold);clip-path:polygon(22px 0,35px 0,13px 100%,0 100%);pointer-events:none}
 .bar{position:relative;--lx:150px}
+@media(min-width:1272px){.bar::before{left:-38px;width:calc(var(--lx) + 68px);clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}}
 #nav{margin-left:22px}
 .bar{display:flex;align-items:center;gap:10px;padding-block:0}
 .bar .home{flex:none;display:flex;align-items:center;padding:6px 0}
