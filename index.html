@@ -495,7 +495,7 @@ const slot=(k)=>`<div class="slot"><span class="sd">${T[k].s}</span>${logo(k,32)
 V.playoffs=()=>`<div class="ph"><div class="wrap"><h1>Playoffs</h1><p>Six teams. Three rounds. One champion.</p></div></div><div class="wrap"><section class="blk"><div class="sh"><h2>Bracket</h2></div><div class="bracket">
 <div class="rd"><h3>Quarterfinals</h3><div class="card" style="margin-bottom:12px">${slot('joe')}${slot('josh')}</div><div class="card">${slot('kevin')}${slot('watson')}</div></div>
 <div class="rd"><h3>Semifinals</h3><div class="card" style="margin-bottom:12px">${slot('kody')}<div class="slot tbd">Quarterfinal winner</div></div><div class="card">${slot('darren')}<div class="slot tbd">Quarterfinal winner</div></div></div>
-<div class="rd"><h3><img class="tro" src="img/trophy.png" alt="" width="123" height="256">Championship</h3><div class="card"><div class="slot tbd">Semifinal winner</div><div class="slot tbd">Semifinal winner</div></div></div>
+<div class="rd"><h3><img class="tro" src="img/trophy.png" alt="" width="123" height="256">Rumble Bowl</h3><div class="card"><div class="slot tbd">Semifinal winner</div><div class="slot tbd">Semifinal winner</div></div></div>
 </div><p class="note">Semifinals reseed: the 1-seed plays the worst remaining seed, and the 2-seed plays the best remaining seed.</p></section>
 <section class="blk"><div class="sh"><h2>Consolation bracket</h2></div><div class="grid2 cons">${[['jeff','brian'],['dave','marcus'],['pico','craig']].map(([a,b])=>`<div class="card">${slot(a)}${slot(b)}</div>`).join('')}</div></section></div>`;
 
