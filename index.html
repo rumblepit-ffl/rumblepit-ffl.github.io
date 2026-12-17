@@ -227,11 +227,11 @@ table.full .cl{font-size:10.5px;padding:3px 5px}}
 @media(max-width:600px){.st.hx td,.st.hx th{padding:8px 5px;font-size:14px}.st.hx th{font-size:11.5px;letter-spacing:.03em}.st.hx td.o .lg{width:22px;height:22px}.st.hx td.o div{gap:6px}.st.hx .fin{font-size:11px;padding:3px 5px;letter-spacing:.02em}}
 .phh{display:flex;align-items:center;gap:14px}.phh h1{line-height:.95}
 .chh{height:clamp(64px,19vw,96px);width:auto;flex:none;filter:drop-shadow(0 0 1px rgb(255 255 255/.8)) drop-shadow(0 0 5px rgb(255 255 255/.32)) drop-shadow(0 2px 4px rgb(0 0 0/.18))}
-.stk{--s:.64;width:calc(1.19in*var(--s));height:calc(1.19in*var(--s));border-radius:50%;overflow:hidden;background:#00467A;border:.75pt solid #00467A;display:grid;place-items:center;text-align:center;flex:none}
-.stk>*{grid-area:1/1;font-family:"Bahnschrift SemiCondensed",Bahnschrift,"Barlow Condensed",sans-serif;font-stretch:semi-condensed;font-weight:700;white-space:nowrap}
-.stk b{font-size:calc(78pt*var(--s));line-height:1;color:#EDB000;transform:translateY(-.045em)}
-@supports (text-box:trim-both cap alphabetic){.stk b{text-box:trim-both cap alphabetic;transform:none}}
-.stk span{color:#FFFFFF;line-height:1.1;text-transform:uppercase}
+.psk{--s:.64;width:calc(1.19in*var(--s));height:calc(1.19in*var(--s));border-radius:50%;overflow:hidden;background:#00467A;border:.75pt solid #00467A;display:grid;place-items:center;text-align:center;flex:none}
+.psk>*{grid-area:1/1;font-family:"Bahnschrift SemiCondensed",Bahnschrift,"Barlow Condensed",sans-serif;font-stretch:semi-condensed;font-weight:700;white-space:nowrap}
+.psk b{font-size:calc(78pt*var(--s));line-height:1;color:#EDB000;transform:translateY(-.045em)}
+@supports (text-box:trim-both cap alphabetic){.psk b{text-box:trim-both cap alphabetic;transform:none}}
+.psk span{color:#FFFFFF;line-height:1.1;text-transform:uppercase}
 .champs{display:grid;gap:10px}
 @media(min-width:760px){.champs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ch{display:grid;grid-template-columns:calc(1.19in*.64) minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 14px 7px 10px}
@@ -267,7 +267,7 @@ table.full .cl{font-size:10.5px;padding:3px 5px}}
 .ohh h3{font:800 30px/1 "Barlow Condensed",sans-serif;margin:0}
 .ohh:has(.case){flex-wrap:wrap}.ohh .case{flex-basis:100%;border-top:1px solid var(--rule);padding-top:12px;margin-top:2px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}
 .ohh .case .tag2{display:block;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;line-height:1.2;text-transform:uppercase;color:var(--mut);text-align:left}
-.ohh .case .row{display:grid;grid-template-columns:repeat(auto-fill,calc(1.19in*var(--cs,.56)));gap:7px}.ohh .case .stk{--s:var(--cs,.56);box-shadow:0 2px 4px rgb(0 0 0/.2)}
+.ohh .case .row{display:grid;grid-template-columns:repeat(auto-fill,calc(1.19in*var(--cs,.56)));gap:7px}.ohh .case .psk{--s:var(--cs,.56);box-shadow:0 2px 4px rgb(0 0 0/.2)}
 .ohh .rings{margin-top:6px;font-size:15px;color:var(--mut)}
 .ohh .rings b{color:var(--ink)}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}
@@ -361,7 +361,8 @@ tr.dnp td{color:var(--mut);font-style:italic}
 .rr .row .r{display:flex;align-items:center;gap:8px;flex:none;text-align:right}
 .rr .row .lead{min-width:28px;display:inline-flex}
 .rr .row .lead .n{color:var(--link)}
-.rr .stk{display:flex;flex-direction:column;gap:2px}
+.rr .stk{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rr .row .l:has(>.stk){flex-wrap:nowrap}
 .rr .sl{font-size:13.5px}
 .rr .tm{display:flex;align-items:center;gap:12px;padding:10px 0}
 .rr .tm .lead{min-width:24px}.rr .tm .lead .n{color:var(--link);font-size:20px}
@@ -513,7 +514,7 @@ const sd=r=>r.st?`<sub>${r.st}</sub>`:'';
 const XCH={2016:{o:'Sean',st:5,tw:8,tl:7,x:1},2012:{o:'Jerod',x:1},2005:{o:'Jeff',x:1}}; /* x: former owner, not today's owner of that name */
 /* Championship stickers, from RumblePit_PrideStickers deck: [name lines, name size in pt]. 2024 and 2025 follow the same style. */
 const STK={"2004":[["MONEYMAKERS"],14.0],"2010":[["MONEYMAKERS"],14.0],"2016":[["A TEAM HAS","NO NAME"],17.0],"2022":[["YAKKUM"],22.0],"2005":[["TROJANS"],22.0],"2011":[["PURPLE","DRANK"],22.0],"2017":[["MUNSON"],22.0],"2006":[["MONEYMAKERS"],14.0],"2012":[["PUNISHER"],21.0],"2018":[["ROOSTERS"],20.0],"2007":[["MONEYMAKERS"],14.0],"2013":[["MONEYMAKERS"],14.0],"2019":[["PURPLE","DRANK"],22.0],"2008":[["MONEYMAKERS"],14.0],"2014":[["MUNSON"],22.0],"2020":[["MUNSON"],22.0],"2009":[["MUNSON"],22.0],"2015":[["WHO DIS"],22.0],"2021":[["ROOSTERS"],20.0],"2023":[["MONEYMAKERS"],14.0],"2024":[["GINGER","SNAPS"],22.0],"2025":[["GOD BLESS","CHARLIE","KIRK"],16.0]};
-const sticker=y=>{const k=STK[y];return `<div class="stk" role="img" aria-label="${y} champion sticker"><b>${String(y).slice(-2)}</b>${k?`<span style="font-size:calc(${k[1]}pt*var(--s))">${k[0].join('<br>')}</span>`:''}</div>`};
+const sticker=y=>{const k=STK[y];return `<div class="psk" role="img" aria-label="${y} champion sticker"><b>${String(y).slice(-2)}</b>${k?`<span style="font-size:calc(${k[1]}pt*var(--s))">${k[0].join('<br>')}</span>`:''}</div>`};
 const champs=()=>`<div class="champs">${YEARS.map(y=>{const c=H.find(r=>r.y===y&&r.pf===4)||XCH[y],u=H.find(r=>r.y===y&&r.pf===3);
  return `<div class="card ch">${sticker(y)}<div><div class="w">${c?`<span>${nm(c.o)}${sd(c)}</span>`:'<span class="none">Champion not in the league records</span>'}</div>
  ${u?`<div class="l"><span class="tag2">Runner-up</span><span>${nm(u.o)}${sd(u)}</span></div>`:''}</div>${c&&c.tw!=null?`<span class="rec">${c.tw}-${c.tl}</span>`:''}</div>`}).join('')}</div>
