@@ -34,8 +34,9 @@ It never guesses quietly. Anything uncertain lands under **Needs review**.
 ## Each run (what the scheduled Claude task follows)
 
 1. Clone the repo (`add_repo` rumblepit-ffl / rumblepit-ffl.github.io, push access).
-2. Download the "Rumble Pit - Rosters" sheet as .xlsx through Google Drive
-   (file id `1jY8jTNYyAqe-b6CqPzsZF80j3cG51LcYsDaYdbwba9g`), then
+2. Download the "Rumble Pit - Rosters" sheet as .xlsx through the Google Drive
+   connector (search Drive for it by name; the file id is kept in the scheduled
+   task's prompt, not here, because this repo is public), then
    `python3 sync/export_trade_log.py <xlsx> sync/trade_log.csv`.
    If Drive is unavailable, run without `--trade-log`: rosters still update and
    Draft Budget is left as it was (standings, scores and the timestamp still update).
