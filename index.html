@@ -88,17 +88,17 @@ window.goatcounter={no_onload:true};
 
 <style>
 nav.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgb(0 0 0/.25)}
-.bar::before{content:'';position:absolute;top:0;bottom:0;left:-16px;width:calc(var(--lx) + 46px);background:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);pointer-events:none}
-.bar::after{content:'';position:absolute;top:0;bottom:0;left:calc(var(--lx) + 5px);width:35px;background:var(--gold);clip-path:polygon(22px 0,35px 0,13px 100%,0 100%);pointer-events:none}
+.bar::before{content:'';position:absolute;top:0;bottom:0;left:-16px;width:calc(var(--lx) + 36px);background:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);pointer-events:none}
+.bar::after{content:'';position:absolute;top:0;bottom:0;left:calc(var(--lx) - 5px);width:35px;background:var(--gold);clip-path:polygon(22px 0,35px 0,13px 100%,0 100%);pointer-events:none}
 .bar{position:relative;--lx:150px}
-@media(min-width:1272px){.bar .home{margin-left:14px}.bar::before{left:-8px;width:calc(var(--lx) + 38px);clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}}
-.navw{position:relative;flex:1;min-width:0;align-self:stretch;display:flex;margin-left:22px;overflow:hidden}
+@media(min-width:1272px){.bar .home{margin-left:8px}.bar::before{left:-8px;width:calc(var(--lx) + 28px);clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}}
+.navw{position:relative;flex:1;min-width:0;align-self:stretch;display:flex;margin-left:12px;overflow:hidden}
 .nvh{position:absolute;top:0;bottom:3px;width:34px;border:0;margin:0;border-radius:0;-webkit-appearance:none;appearance:none;padding:0;display:flex;align-items:center;color:rgb(255 255 255/.7);font:400 26px/1 Barlow,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
 .nvh.l{left:-1px;justify-content:flex-start;padding-left:3px;background:linear-gradient(90deg,var(--navy) 60%,rgb(0 51 95/0))}
 .nvh.r{right:-1px;justify-content:flex-end;padding-right:3px;background:linear-gradient(270deg,var(--navy) 60%,rgb(0 51 95/0))}
 .navw.cl .nvh.l,.navw.cr .nvh.r{opacity:1;pointer-events:auto}
 .bar{display:flex;align-items:center;gap:10px;padding-block:0}
-.bar .home{flex:none;display:flex;align-items:center;padding:6px 0}
+.bar .home{flex:none;display:flex;align-items:center;padding:6px 0;margin-left:-6px}
 .bar .home{position:relative}
 .bar .home img{position:relative;height:40px;width:auto}
 @media(min-width:700px){.bar .home img{height:50px}}

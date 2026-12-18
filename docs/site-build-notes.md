@@ -178,7 +178,7 @@ the `document.title` map.
   desktop, 1272px+, it's a parallelogram aligned with the score ticker) and
   `.bar::after` (gold slash, overlapping the white by 3px). A small script sets
   `--lx` on `.bar` to the logo's right edge (on load and resize). `#nav` sits in
-  a `.navw` wrapper with `margin-left:22px` to clear the slant. `.navw` also
+  a `.navw` wrapper with `margin-left:12px` to clear the slant (logo padding tightened Dec 18 2026: panel `--lx + 36px`, slash at `--lx - 5px`, logo `margin-left:-6px`; desktop `margin-left:8px`, panel `--lx + 28px`). `.navw` also
   holds two scroll-hint buttons (`.nvh.l` / `.nvh.r`), shown via `.cl` / `.cr`
   only when the menu can scroll that way. Nav scrolls sideways. Sub-tabs are
   short pills on a blue bar.
