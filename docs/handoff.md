@@ -88,12 +88,12 @@ Each season, update `<YEAR>` in the prompt and `SEASON` in `sync/sync.py`
 
 Follow [rumble-report/instructions.md](rumble-report/instructions.md). In short:
 the operator gives Claude the week's ESPN screenshots (or Claude pulls the data
-from ESPN, see espn-api.md), Claude writes and renders the PDF, then converts it
-to `rr/w<N>.html` with `tools/converter`, adds it to the `ED` array in
-`index.html`, and pushes.
+from ESPN, see espn-api.md), and Claude writes the edition straight onto the
+site as `rr/w<N>.html` from `edition-template.html`, adds it to the `ED` array
+in `index.html`, previews it, and pushes.
 
-Past edition PDFs: the web versions are in `rr/`. The original PDFs were posted
-in the league's Google Chat and kept in Kody's Claude project.
+The 2026 Weeks 1–14 editions were PDFs (posted in the league's Google Chat and
+kept in Kody's Claude project); their web versions are in `rr/`.
 
 ## 5. What stays manual
 

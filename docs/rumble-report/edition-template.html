@@ -1,0 +1,171 @@
+<!--
+  Rumble Report edition template (web-native, since Dec 18 2026).
+
+  Copy to rr/w<N>.html and fill it in. The file is a fragment: one <article>, no <html>/<head>.
+  index.html loads it into the page and styles it, so use only the classes shown here.
+  Delete these comments in the published file. Write non-ASCII characters as HTML entities
+  (&#8217; ' , &#8220; &#8221; " " , &#183; · , &#8226; • , &#8212; —, &#8644; ⇄).
+
+  Logos: img/<key>.jpg  roosters tigersharks munson purpledrank striblingwarriors moneymakers
+  concepcion gingersnaps gronkypunch yakkum packers; Chase Me If You Cam = img/helmet.jpg.
+  Class "lg" = small round logo (28px), "lg big" = 44px.
+
+  The homepage reads two things from the newest edition (keep these structures exactly):
+   - Score bug: the game whose two final scores (e.g. 208.44 and 178.92) appear in the
+     Big Story section. Keep them in its stat grid.
+   - Preview cards: each <div class="bx hi"> in the "Next Week: On Deck" section holding a
+     <div class="mu"> with two <div class="sd"> (logo + <div class="nm"><b>Team</b></div>),
+     plus the first sentence of that box's own <p>. A "#N seed" in the .sd's <div class="m">
+     labels playoff games. A <div class="bx soft"> whose <div class="k"> mentions "bye"
+     lists bye teams the same way.
+-->
+<article class="rr rr">
+<header class="mast"><img src="img/rumblereport.png" alt="The Rumble Report" width="720" height="265"><p>Week N Recap &#8226; Week N+1 On Deck</p></header>
+
+<!-- 1. THE BIG STORY -->
+<section class="rs"><h2 class="rh">The Big Story</h2>
+<div class="k">CATEGORY TAG</div>
+<h2 class="t1">Headline Goes Here</h2>
+<p>First paragraph.</p>
+<p>Second paragraph.</p>
+<div class="bx panel">
+ <div class="grid" style="--n:2">
+  <div class="bx card"><p class="n">208.44</p><p class="m">What this number means</p></div>
+  <div class="bx card"><p class="n">178.92</p><p class="m">What this number means</p></div>
+ </div>
+ <div class="grid" style="--n:2">
+  <div class="bx card"><p class="n">0.00</p><p class="m">What this number means</p></div>
+  <div class="bx card"><p class="n">134.55</p><p class="m">What this number means</p></div>
+ </div>
+</div>
+</section>
+
+<!-- BREAKING NEWS (only when there was a trade; goes right after the Big Story) -->
+<section class="rs"><h2 class="rh">Trade Wire</h2>
+<div class="row"><div class="l"><span class="tag">BREAKING</span> <span class="k">WED NOV 4 &#183; 10:30 AM</span></div></div>
+<h3 class="t2">EVERYTHING MUST GO</h3>
+<div class="grid" style="--n:2">
+ <div class="bx soft"><div class="row"><div class="l"><img class="lg" src="img/roosters.jpg" alt=""> <span class="k">Roosters get</span></div></div>
+  <p>Javonte Williams</p></div>
+ <div class="bx soft"><div class="row"><div class="l"><img class="lg" src="img/helmet.jpg" alt=""> <span class="k">Chase Me If You Cam gets</span></div></div>
+  <p>$14 from Kody</p></div>
+</div>
+<p>One short, opinionated paragraph on the trade.</p>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="rs"><h2 class="rh">Leaderboard</h2>
+<h3 class="t2">Week N&#8217;s Top Five Scorers</h3>
+<div class="row"><div class="l"><span class="lead"><span class="n">1</span></span><span class="stk"><span><b>Player Name</b> <span class="m">WR &#183; SEA</span></span><span class="m sl">1-2-3 Packers &#183; Joe</span></span></div><div class="r"><span class="n">48.26</span></div></div>
+<div class="row"><div class="l"><span class="lead"><span class="n">2</span></span><span class="stk"><span><b>Player Name</b> <span class="m">QB &#183; BUF</span></span><span class="m sl">Purple Drank &#183; Kevin &#183; bench</span></span></div><div class="r"><span class="n">43.70</span></div></div>
+<!-- …through 5; use T4 etc. for ties -->
+</section>
+
+<!-- 2. WEEKLY HIGHLIGHTS & AWARDS -->
+<section class="rs"><h2 class="rh">Weekly Highlights &amp; Awards</h2>
+<div class="aw">
+ <span class="rk">1</span><div class="k">PLAYER OF THE WEEK</div>
+ <h3 class="t2">Player Name</h3>
+ <p class="m">WR &#183; SEA &#183; 1-2-3 Packers &#183; Joe</p>
+ <p>One short paragraph.</p>
+ <div class="stats" style="--n:4"><div><b class="n">48.26</b><span>PTS</span></div><div><b class="n">171</b><span>YDS</span></div><div><b class="n">3</b><span>TD</span></div><div><b class="n win">W</b><span>RESULT</span></div></div>
+</div>
+<div class="aw">
+ <span class="rk">2</span><div class="k">BUST OF THE WEEK</div>
+ <h3 class="t2">Player Name</h3>
+ <p class="m">QB &#183; MIN &#183; Chase Me If You Cam &#183; Pico</p>
+ <p>One short paragraph.</p>
+ <div class="stats" style="--n:4"><div><b class="n">3.20</b><span>PTS</span></div><div><b class="n">20.21</b><span>PROJ</span></div><div><b class="n">2</b><span>INT</span></div><div><b class="n loss">L</b><span>RESULT</span></div></div>
+</div>
+<div class="aw">
+ <span class="rk">3</span><div class="k">THE MIS-MANAGER OF THE WEEK</div>
+ <h3 class="t2">Owner</h3>
+ <p class="m">Team &#183; Owner</p>
+ <p>Paragraph one: the decision that cost the game ("X over Y nets +N").</p>
+ <p>Paragraph two.</p>
+ <div class="stats" style="--n:4"><div><b class="n">135.48</b><span>ACTUAL</span></div><div><b class="n">159.67</b><span>OPTIMAL</span></div><div><b class="n">24.19</b><span>LEFT</span></div><div><b class="n loss">L</b><span>RESULT</span></div></div>
+ <div class="bx soft"><p><b>Runner-up: Owner.</b> Why they finished second.</p></div>
+ <div class="bx card"><h4 class="sub-h">Bench Mob</h4><p class="m">The week's best scores that didn't count</p>
+  <div class="tm"><img class="lg" src="img/gingersnaps.jpg" alt=""><div class="tx"><p><b>Player Name</b> <span class="m">&#183; Brian</span></p><p class="m">One-line note.</p></div><div class="sc"><span class="n">34.15</span></div></div>
+  <!-- …more rows -->
+ </div>
+</div>
+<div class="bx hi">
+ <span class="rk">4</span><div class="k">THE BIG BRAIN STRATEGY AWARD</div>
+ <h3 class="t2">Owner</h3>
+ <p class="m">Team &#183; Owner &#183; started QB Player (TEAM)</p>
+ <p>Paragraph one.</p>
+ <p>Paragraph two.</p>
+ <div class="stats" style="--n:4"><div><b class="n">27.95</b><span>PTS</span></div><div><b class="n">75</b><span>RUSH YDS</span></div><div><b class="n">+11.75</b><span>VS. ALT</span></div><div><b class="n win">W</b><span>RESULT</span></div></div>
+</div>
+</section>
+
+<!-- 3. GAME SUMMARIES (winner on top; Photo Finish first when a game is decided by < ~2 pts) -->
+<section class="rs"><h2 class="rh">Game Summaries</h2>
+<div class="bx gold">
+ <div class="row"><div class="l"><span class="tag">PHOTO FINISH</span></div><div class="r"><span class="n">0.82</span></div></div>
+ <div class="k">MARGIN OF VICTORY</div>
+ <div class="tm"><img class="lg big" src="img/concepcion.jpg" alt=""><div class="tx"><p><b>Emmaculate Concepcion</b></p><p class="m">Jeff</p></div><div class="sc"><span class="n">119.07</span> <span class="wl w">W</span></div></div>
+ <div class="tm"><img class="lg big" src="img/packers.jpg" alt=""><div class="tx"><p class="m"><b>1-2-3 Packers</b></p><p class="m">Joe</p></div><div class="sc"><span class="n dim">118.25</span> <span class="wl l">L</span></div></div>
+ <p>Paragraph one.</p><p>Paragraph two.</p>
+ <div class="row"><div class="l"><span class="k">PLAYER OF THE GAME</span> <span><b>Player Name, 30.40</b></span></div></div>
+</div>
+<div class="bx card">
+ <div class="k">OPTIONAL TAG</div>
+ <div class="tm"><img class="lg big" src="img/yakkum.jpg" alt=""><div class="tx"><p><b>Yakkum</b></p><p class="m">Darren</p></div><div class="sc"><span class="n">152.38</span> <span class="wl w">W</span></div></div>
+ <div class="tm"><img class="lg big" src="img/striblingwarriors.jpg" alt=""><div class="tx"><p class="m"><b>Stribling Warriors</b></p><p class="m">Craig</p></div><div class="sc"><span class="n dim">104.85</span> <span class="wl l">L</span></div></div>
+ <p>One or two sentences.</p>
+ <div class="row"><div class="l"><span class="k">PLAYER OF THE GAME</span> <span><b>Jordan Love, 38.10</b></span></div></div>
+</div>
+<!-- …one card per game -->
+</section>
+
+<!-- 4. STANDINGS & OUTLOOK (Weeks 13-14: use the Playoff Race block below instead) -->
+<section class="rs"><h2 class="rh">Standings &amp; Outlook</h2>
+<p>Short outlook paragraph.</p>
+<div class="bx card">
+ <div class="tm"><span class="lead"><span class="n">1</span></span><img class="lg" src="img/roosters.jpg" alt=""><div class="tx"><p><b>Roosters</b> <span class="m">Kody</span></p></div><div class="sc"><span class="m">13-1</span> <span class="n">1,889.04</span></div></div>
+ <!-- …12 rows: rank, team, owner, W-L, PF -->
+</div>
+</section>
+
+<!-- 4. PLAYOFF RACE (Weeks 13-14) -->
+<section class="rs"><h2 class="rh">Playoff Race</h2>
+<h3 class="t2">Who&#8217;s In, Who&#8217;s Out</h3>
+<div class="bx card">
+ <div class="tm"><span class="lead"><span class="n">1</span></span><img class="lg" src="img/roosters.jpg" alt=""><div class="tx"><p><b>Roosters</b> <span class="m">12-1</span></p><p class="m">1751.08 PF</p></div><div class="sc"><span class="tag">CLINCHED 1 SEED</span></div></div>
+ <div class="tm"><span class="lead"><span class="n">6</span></span><img class="lg" src="img/moneymakers.jpg" alt=""><div class="tx"><p><b>MoneyMakers</b> <span class="m">8-5</span></p><p class="m">1531.43 PF</p></div><div class="sc"><span class="tag soft">CLINCHED PLAYOFFS</span></div></div>
+ <div class="bx panel"><div class="k">PLAYOFF LINE</div></div>
+ <div class="tm"><span class="lead"><span class="n">7</span></span><img class="lg" src="img/gingersnaps.jpg" alt=""><div class="tx"><p class="m"><span class="m">Ginger Snaps</span> <span class="m">6-7</span></p><p class="m">1615.81 PF</p></div><div class="sc"><span class="tag soft">ELIMINATED</span></div></div>
+ <!-- chips: <span class="tag">CLINCHED BYE</span>, <span class="tag soft">CLINCHED PLAYOFFS</span>, <span class="tag ghost">ALIVE</span>, <span class="tag soft">ELIMINATED</span> (mute eliminated names with class m) -->
+</div>
+<h4 class="sub-h">The Second Bye</h4><p>Storyline paragraph.</p>
+<div class="bx card"><div class="k">CIRCLE WEEK 14</div>
+ <div class="row"><div class="l"><img class="lg" src="img/purpledrank.jpg" alt=""> <span><b>Purple Drank</b></span> <span>vs</span> <span><b>1-2-3 Packers</b></span> <img class="lg" src="img/packers.jpg" alt=""></div></div>
+ <p class="m">One-line reason.</p>
+</div>
+</section>
+
+<!-- 5. NEXT WEEK: ON DECK (the homepage preview reads this section) -->
+<section class="rs"><h2 class="rh">Next Week: On Deck</h2>
+<h3 class="t2">Week N+1 &#183; Game of the Week</h3>
+<div class="bx hi">
+ <div class="k">&#9733; GAME OF THE WEEK</div>
+ <div class="mu">
+  <div class="sd"><img class="lg big" src="img/packers.jpg" alt=""><div class="nm"><b>1-2-3 Packers</b></div><div class="m">9-5</div></div>
+  <div class="vs">vs</div>
+  <div class="sd"><img class="lg big" src="img/gronkypunch.jpg" alt=""><div class="nm"><b>gronky punch</b></div><div class="m">9-5</div></div>
+ </div>
+ <p>One-line reason this is the game of the week.</p>
+</div>
+<div class="bx card">
+ <div class="mu">
+  <div class="sd"><img class="lg big" src="img/roosters.jpg" alt=""><div class="nm"><b>Roosters</b></div><div class="m">13-1</div></div>
+  <div class="vs">vs</div>
+  <div class="sd"><img class="lg big" src="img/helmet.jpg" alt=""><div class="nm"><b>Chase Me If You Cam</b></div><div class="m">3-11</div></div>
+ </div>
+</div>
+<!-- …one box per matchup. Playoff weeks: put "#4 seed &#183; 9-5" in the .m line, use bx hi for each
+     playoff game, and add <div class="bx soft"><div class="k">FIRST-ROUND BYES</div><div class="mu">…</div></div> -->
+</section>
+</article>

@@ -1,4 +1,8 @@
-# Edition converter (PDF → web page)
+# Edition converter (PDF → web page) — legacy
+
+Since Dec 18 2026 editions are written directly as web pages
+(`docs/rumble-report/edition-template.html`), so this is only needed to
+re-convert one of the old 2026 PDF editions.
 
 Turns a finished Rumble Report or Monday Night Sweat PDF into a native web page
 for the News section. It reads the text, styles, cards, chips and logos out of

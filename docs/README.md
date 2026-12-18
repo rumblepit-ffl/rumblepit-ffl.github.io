@@ -18,8 +18,8 @@ goes live to the whole league in a minute or two.
 | [data-sync.md](data-sync.md) | How rosters, standings and scores get from ESPN to the site, the season calendar and the offseason plan |
 | [espn-api.md](espn-api.md) | You need data from ESPN (box scores, rosters, transactions) |
 | [rumble-report/instructions.md](rumble-report/instructions.md) | Writing and publishing the weekly Rumble Report |
-| [rumble-report/](rumble-report/) | Tools for the newsletter: lineup math, PDF build template |
-| [../tools/converter/](../tools/converter/) | Turns a finished edition PDF into a web page for the News section |
+| [rumble-report/](rumble-report/) | Newsletter tools: the edition template, lineup math, and the old PDF build template |
+| [../tools/converter/](../tools/converter/) | Legacy: turned the 2026 Weeks 1–14 PDF editions into web pages |
 | [../sync/README.md](../sync/README.md) | The runbook the scheduled sync follows on every run |
 
 ## The short version
@@ -30,9 +30,9 @@ goes live to the whole league in a minute or two.
 - **Rosters, contracts, draft budgets, standings, playoffs and the score ticker
   update automatically** during the season: a Claude scheduled task runs
   `sync/sync.py` four times a day and pushes the result (see data-sync.md).
-- **News is manual:** each week's Rumble Report and Monday Night Sweat are
-  written as PDFs, converted to web pages and added to `rr/` (see
-  rumble-report/instructions.md, step 11).
+- **News is written each week:** the Rumble Report and Monday Night Sweat are
+  written directly as web pages in `rr/` from the edition template (see
+  rumble-report/instructions.md). No PDFs since Dec 18 2026.
 - **History** (champions, records, owner stats) is updated by hand once a
   season, after the Rumble Bowl.
 

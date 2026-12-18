@@ -12,8 +12,8 @@ How the league website is built, where everything lives, and how to change it.
 | Image assets (backup) | Kody's Google Drive › FFL › Rumble Pit HQ › Images › `Team Logos` and `Branding` (same file names the site uses) |
 | History dataset (copy) | Kody's Google Drive › FFL › Rumble Pit HQ › Data › "Rumble Pit HQ - League History Dataset" (a README tab explains every column) |
 | Original history source | Google Sheet "Rumble Pit - Rosters", **League History Data** tab ("Owner Stats" tab holds the pivots) |
-| Edition converter (PDF → web page) | `tools/converter/` |
-| Weekly publishing steps | `docs/rumble-report/instructions.md`, step 11 |
+| Edition template | `docs/rumble-report/edition-template.html` (editions are written as web pages since Dec 18 2026; `tools/converter/` only for old PDFs) |
+| Weekly publishing steps | `docs/rumble-report/instructions.md`, steps 8–11 |
 
 **The site reads nothing live.** All data is baked into `index.html` as
 JavaScript arrays. To change data, edit the arrays and push.
@@ -24,7 +24,7 @@ JavaScript arrays. To change data, edit the arrays and push.
 |---|---|---|---|
 | Scores, ticker, standings, playoff bracket | ESPN league 1428116297 (public) | Scheduled sync, `sync/sync.py` | `GAMES`, `LG` (merged into `T`), `TICK`, `PO`, `SYNC_AT` |
 | Home hero score bug and "On Deck" preview | The newest Rumble Report page `rr/w<N>.html` | Read in the browser at load: bug = the Big Story game (its final scores appear in the Big Story; else the week's top score); preview = featured On Deck matchups, first sentence of each write-up, plus byes. Optional overrides on the `ED` entry: `g`, `pv`, `pv:false` | `ED[0]` + `rr/` page |
-| News: Rumble Report, Monday Night Sweat | The finished edition PDFs | Converted with `tools/converter` | `rr/w*.html`, `rr/m*.html`; listed in `ED`, `MNS` |
+| News: Rumble Report, Monday Night Sweat | Written each week as web pages (Weeks 1–14 of 2026 were converted from PDFs) | Written by Claude from `edition-template.html` | `rr/w*.html`, `rr/m*.html`; listed in `ED`, `MNS` |
 | History (champions, records, owner stats) | "Rumble Pit - Rosters", League History Data tab (through 2025) | Copied once; updated by hand at season end | `HIST` |
 | History details missing from the sheet | Kody, plus the pride sticker deck | Hand-entered | `XCH`, `STK`, `ONAME`, `OTEAM` |
 | Rosters: who's on each team, how and when acquired | ESPN rosters and transactions | Scheduled sync (see data-sync.md) | `ROS` |
@@ -66,7 +66,7 @@ img/                  logos and branding (section 8)
 rr/w1.html … w<N>     Rumble Report editions (article HTML fragments)
 rr/m9.html … m<N>     Monday Night Sweat editions
 sync/                 scheduled data sync (see docs/data-sync.md)
-tools/converter/      edition PDF → web page converter
+tools/converter/      old-edition PDF → web page converter (legacy)
 docs/                 these docs
 ```
 
@@ -215,8 +215,9 @@ older editions).
 
 ## 9. Routine updates
 
-- **Each week (in season):** convert the edition PDFs to `rr/w<N>.html` /
-  `rr/m<N>.html`, add entries to the top of `ED` / `MNS`, commit and push.
+- **Each week (in season):** write the editions as `rr/w<N>.html` /
+  `rr/m<N>.html` from the template, add entries to the top of `ED` / `MNS`,
+  preview, commit and push.
   Scores, standings, ticker and bracket sync automatically; the home score bug
   and preview read from the new edition.
 - **After the Rumble Bowl:** add each owner's new row to `HIST` (and to the

@@ -3,13 +3,19 @@
 **The Rumble Report** is the weekly newsletter for the RumblePit fantasy
 football league (12 teams, ESPN). Each week the operator gives Claude ESPN
 screenshots (or Claude pulls the data from ESPN, see `docs/espn-api.md`), and
-Claude turns them into a funny, accurate recap PDF, then publishes it to the site.
+Claude turns them into a funny, accurate recap, written straight onto the league
+site as a web page.
+
+**Since Dec 18 2026, editions are written directly for the site. No more PDFs.**
+Each edition is an HTML fragment at `rr/w<N>.html` (Monday Night Sweat:
+`rr/m<N>.html`), built from `edition-template.html` in this folder. The PDF
+build template and `tools/converter` remain only for older PDF editions.
 
 The Week 3, 2026 edition is the reference for structure, voice and design
-(web version: `rr/w3.html`). Where this doc and Week 3 disagree on voice, this
-doc wins: the writing should be more narrative-driven than Week 3 (see
-"Narrative first" in section 5). The Week 7 build template
-(`build_template.py`) is the approved design.
+(`rr/w3.html`). Where this doc and Week 3 disagree on voice, this doc wins: the
+writing should be more narrative-driven than Week 3 (see "Narrative first" in
+section 5). For markup, `rr/w14.html` is the latest example and
+`edition-template.html` is the pattern to follow.
 
 **League format:** 14 regular-season weeks. The top 6 teams make the playoffs.
 Seeds 1 and 2 get a first-round bye; the first round is 3 vs. 6 and 4 vs. 5.
@@ -83,46 +89,51 @@ Claude project files or Drive), so they aren't re-uploaded each week.
 6. **Check claims against the screenshots.** If the request states something
    the data contradicts, write it the way the data says and flag it in the note.
 7. **Write the copy** (voice in section 5, then the editing pass in section 6).
-8. **Build the HTML and render it to PDF** (section 8; start from `build_template.py`).
-9. **Check the rendered page visually** before sending: layout, logos, no
-   overflow, all numbers correct.
-10. **Send the PDF** with a short note (section 9).
-11. **Publish the edition to Rumble Pit HQ** (https://rumblepit-ffl.github.io).
-    - Add and clone this repo (push access) so you work from the current files.
-    - Each edition is a native web page, not an image. Convert the finished PDF
-      with `tools/converter` (see its README): `python3 art.py w<N>` writes
-      `rr/w<N>.html`. The web page is a redesign in the site's style, not a copy
-      of the PDF layout. Check it in a phone-width screenshot, then run the
-      character check: every letter and number in the PDF must appear in the page.
+8. **Build the edition page.** Copy `edition-template.html` to
+   `rr/w<N>.html` and fill it in, section by section (section 8 below). Use only
+   the classes in the template; the site's styles depend on them. Write
+   non-ASCII characters as HTML entities.
+9. **Preview it on the site before publishing.** Serve the repo locally, add the
+   week to `ED` (below), open `index.html#week-<N>` at 390px and 360px wide in a
+   headless browser, and check layout, logos, no overflow and every number.
+   Also check the homepage: the score bug should show the Big Story game and the
+   preview cards the On Deck featured games.
+10. **Publish:**
     - In index.html, add the week to the top of the `ED` array:
       `{w:N, tag:'<Big Story tag, sentence case>', t:'<headline>', d:'<one-line dek>'}`.
-    - The homepage reads the rest from the newest edition page automatically:
-      the hero score bug is the Big Story game (the game whose final scores
-      appear in the Big Story, else the week's top score), and the preview cards
-      are the featured On Deck matchups (first sentence of each write-up) plus
-      any first-round byes. Only if the operator asks for something different,
-      add overrides to that week's `ED` entry: `g:{a:'joe',b:'kevin',tag:'Game of the year'}`,
+    - The homepage reads the rest from the edition automatically: the hero score
+      bug is the Big Story game (the game whose two final scores appear in the
+      Big Story, so keep them in its stat grid), and the preview cards are the
+      featured On Deck matchups (the `bx hi` boxes; first sentence of each
+      write-up) plus any first-round byes. Only if the operator asks for
+      something different, add overrides to that week's `ED` entry:
+      `g:{a:'joe',b:'kevin',tag:'Game of the year'}`,
       `pv:{h:'Heading',m:[['joe','josh','Text','#4 vs #5']],byes:['kody','darren']}`
       (replaces the whole preview), `pv:{t:{kevin:'New text'}}` (changes only the
       write-up for the game that team plays in; `h` changes the heading), or
-      `pv:false` to hide the preview. Keep the Big Story game's final scores in
-      its stat grid so the bug finds the right game.
-    - **Monday Night Sweat** (its own News section): convert the same way to
-      `rr/m<N>.html` and add `{w:N, tag:'<NFL game>', t:'<headline>', d:'<one-line dek>'}`
-      to the top of the `MNS` array.
+      `pv:false` to hide the preview.
     - Don't hand-edit scores, standings, the ticker or the playoff bracket: the
-      scheduled sync pulls them from ESPN (`docs/data-sync.md`). Team logos on the
-      site come from `img/`; `rr/logos/` crops are working files only.
-    - Commit the new `rr/` page(s) and index.html and push to `main`.
+      scheduled sync pulls them from ESPN (`docs/data-sync.md`).
+    - Commit `rr/w<N>.html` and index.html and push to `main`. It's live in a
+      minute or two.
+11. **Tell the operator it's live,** with a short note (section 9).
+
+**Monday Night Sweat** (its own News section): write it the same way as
+`rr/m<N>.html`, following the structure of `rr/m14.html` (header
+`<header class="mast mns">` with `img/mns.jpg`, a `bx panel mnsh` game line,
+then sections such as "Still In Play" and "Basically Over"), and add
+`{w:N, tag:'<NFL game>', t:'<headline>', d:'<one-line dek>'}` to the top of the
+`MNS` array.
 
 ---
 
 ## 3. Sections, in order
 
+Each section below maps to a block in `edition-template.html`.
+
 **Header**
-- A thin dark-blue top bar with the kicker "THE RUMBLEPIT · FANTASY FOOTBALL" and a yellow "WEEK N" chip
-- The Rumble Report masthead (`img/rumblereport.png`, transparent, about 340px wide, centered)
-- The subtitle "Week N Recap • Week N+1 On Deck"
+- The Rumble Report masthead (`img/rumblereport.png`) with the subtitle
+  "Week N Recap • Week N+1 On Deck" (the template's `<header class="mast">`)
 - No date line, no byline. (It used to say "By The Talented Mr. Roto"; that was removed. Never add it back.)
 
 **1. The Big Story**
@@ -136,9 +147,9 @@ Claude project files or Drive), so they aren't re-uploaded each week.
 - Hedge any record claims ("what may end up as...")
 
 **Breaking News (only when there was a trade)**
-- A bordered box right after the Big Story: a yellow "BREAKING" chip plus
-  "TRADE WIRE · [day time]", a headline, a two-column "X gets / Y gets" swap
-  panel with small team badges, then one short, entertaining paragraph.
+- A "Trade Wire" section right after the Big Story: a "BREAKING" chip with the
+  day and time, a headline, an "X gets / Y gets" panel per side with small team
+  logos, then one short, entertaining paragraph.
 - **Cover the trade only**, not the owners' other moves that week.
 - **Judge the trade on the rest of the season, not last week's points.** For
   each player: role and usage, injury status, QB and offensive situation,
@@ -198,7 +209,7 @@ paragraph each.
 - "★ Game of the Week" card first, framed in yellow, with a one-line reason.
   Pick it fresh every week; don't reuse last week's reasoning.
 
-**Footer** — a dark-blue bar: "THE RUMBLE REPORT" · "WEEK N · <year>"
+**Footer** — none; the site supplies its own.
 
 ---
 
@@ -379,52 +390,35 @@ Unbeaten," "Marcus Shops the Top Shelf"), never generic ("Five Players to Watch"
 
 ---
 
-## 8. Design spec
-- **Format:** a single-page, phone-width (393px) scrolling PDF, sized exactly
-  to the content height. Built as HTML and rendered with headless Chromium
-  (Playwright) with backgrounds printed. See `build_template.py`.
-- **Style:** an NFL.com news-article look. White page, bold condensed
-  headlines, clean sans body, thin gray rules, small uppercase blue labels. No ESPN styling.
-- **Fonts:** TeX Gyre Heros Cn for headlines and labels, TeX Gyre Heros for body
-  text (web fonts are blocked in Claude's build environment).
-- **Colors:**
+## 8. Design spec (web page)
 
-| Token | Hex | Used for |
-|---|---|---|
-| Blue | `#014A88` | Labels, table header, stat numbers, Breaking box border |
-| Dark blue | `#00335F` | Top bar, footer |
-| Gold | `#FCBA02` | Highlights, W chips, underline accents, Game of the Week and Photo Finish frames, BREAKING chip |
-| Pale gold | `#FFF6D9` | Big Brain card, undefeated rows |
-| Ink | `#16181D` | Headlines |
-| Body text | `#2B2F36` | Paragraphs |
-| Muted | `#6A717C` | Owners, captions |
-| Rules | `#E3E6EA` | Divider lines |
-| Panel | `#F5F7FA` | Card headers, zebra stripes, trade swap panels |
-| Win green | `#1B7F3B` | Green W in stat rows |
-| Loss red | `#B3261E` | Red L in stat rows |
-
-- **Team badges:** circular logo thumbnails, about 42px in game cards, 38px in
-  On Deck, 24px in the standings table, 18px in the trade swap panel.
-  Center-cropped squares. The losing team's badge is dimmed to about 60%.
-- **Breaking News box:** 1.5px blue border, blue header bar with a gold
-  "BREAKING" chip, condensed uppercase headline, two pale-gray swap panels with a ⇄ between.
-- **Photo Finish card:** 2.5px gold border on very pale gold, a gold "PHOTO
-  FINISH" tag top left, the margin in large blue condensed type top right with
-  a small "MARGIN OF VICTORY" caption.
-- **Logos:** use the square crops in `img/` (Chase Me If You Cam and any team
-  without a logo use the generic helmet below). Joe's current logo is the
-  cheesehead (`img/packers.jpg`); the Feelers logo is retired.
-
-**The generic helmet** (keep identical to earlier editions):
-
-```html
-<svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><g stroke="#00335F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 40 C3 22 15 8 33 8 C47 8 56 17 56 28 L55 33 C51 32 47 33 44 35 L39 40 L36 47 C35 49 33 50 31 50 L15 50 L10 52 L7 48 Z" fill="#FCBA02"/><path d="M17 15 C25 11 35 10 45 14" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="31" cy="41" r="3.2" fill="#00335F"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M46 32 L61 32 L61 52 C61 54 60 55 58 55 L47 55 C43 55 40 51 39 46 M37 42 L61 42 M48 32 L45 55" stroke="#00335F" stroke-width="5"/><path d="M46 32 L61 32 L61 52 C61 54 60 55 58 55 L47 55 C43 55 40 51 39 46 M37 42 L61 42 M48 32 L45 55" stroke="#fff" stroke-width="2.6"/><rect x="44" y="29" width="5" height="6" rx="1" fill="#fff" stroke="#00335F" stroke-width="1.5"/></g></svg>
-```
+- **Format:** an HTML fragment (`<article class="rr rr">…</article>`) at
+  `rr/w<N>.html`, loaded into the site, which supplies fonts, colors, light and
+  dark mode. Phone-first: most readers are at 360–430px wide.
+- **Markup:** follow `edition-template.html`. Key pieces: each section is
+  `<section class="rs">` with an `<h2 class="rh">` title; small labels are
+  `<div class="k">`; headlines `h2.t1` / `h3.t2`; small all-caps subheads
+  `<h4 class="sub-h">`; boxes `bx card` (plain), `bx soft` (gray), `bx hi`
+  (gold-edged: Big Brain card, featured On Deck games), `bx gold` (Photo
+  Finish), `bx panel` (navy: Big Story stat grid, Playoff Line); stat rows
+  `<div class="stats" style="--n:4">`; team rows `.tm`; leaderboard rows `.row`;
+  matchups `.mu`; chips `.tag` / `.tag soft` / `.tag ghost`; results
+  `<span class="wl w">W</span>` / `wl l`; numbers `.n` (`.dim` for the loser,
+  `.win` / `.loss` for W/L stats).
+- **Logos:** `img/<key>.jpg` (`lg` small, `lg big` 44px): roosters, tigersharks,
+  munson, purpledrank, striblingwarriors, moneymakers, concepcion, gingersnaps,
+  gronkypunch, yakkum, packers (Joe's cheesehead; the Feelers logo is retired).
+  Chase Me If You Cam and any team without a logo use `img/helmet.jpg`.
+- **Don't add new CSS classes or inline styles** beyond the template's
+  `--n` grid counts. If a new kind of block is needed, add its styles to
+  index.html's `.rr` rules and to the template in the same change.
+- Old PDF design (2026 Weeks 1–14) is kept for reference in `build_template.py`.
 
 ---
 
 ## 9. Deliverable
-- **File name:** `RumbleReport_wkNN.pdf` (two-digit week, e.g. `RumbleReport_wk13.pdf`)
+- **The edition live on the site** at `https://rumblepit-ffl.github.io/#week-<N>`
+  (Monday Night Sweat: `#sweat-<N>`). No PDF.
 - **With it, a short note covering:** who won each award and why in one line;
   any facts you couldn't verify; any data that was missing or hidden in the
   screenshots; anything in the request the data contradicted.

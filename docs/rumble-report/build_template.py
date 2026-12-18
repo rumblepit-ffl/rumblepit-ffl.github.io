@@ -1,4 +1,6 @@
-# Rumble Report PDF build template (Week 7, 2026 edition = the approved design)
+# LEGACY: Rumble Report PDF build template (Week 7, 2026 edition design).
+# Since Dec 18 2026 editions are written as web pages from edition-template.html instead.
+# Kept for reference and in case a PDF is ever wanted again.
 #
 # Each week: copy this file, replace the copy blocks (BIG, TRADE, TOP5, AWARDS, RUNNER,
 # BENCH, GAMES, STAND, OUTLOOK, ONDECK) and the week number in the HTML strings.
