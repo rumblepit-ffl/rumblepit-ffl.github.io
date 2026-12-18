@@ -287,7 +287,7 @@ tr.dnp td{color:var(--mut);font-style:italic}
 .ph .wrap{padding-block:22px 20px}
 .ph h1{font-size:clamp(36px,9vw,52px);text-transform:uppercase}
 .ph p{margin:6px 0 0;color:#c9d6e3}
-.ph p.upd{margin-top:8px;font-size:13px;color:#9fb3c8}
+.ph p.upd{margin-top:8px;font-size:13px;color:#9fb3c8;display:flex;align-items:center;gap:6px}.ph p.upd svg{flex:none;color:var(--gold)}
 .trh{position:relative;display:inline-block;white-space:nowrap;margin-left:22px}.trh .tro{position:absolute;right:100%;top:50%;transform:translateY(-50%);height:1.7em;margin:0 5px 0 0;vertical-align:0}
 .tro{display:inline-block;height:1.3em;width:auto;vertical-align:-.28em;margin-right:5px;filter:drop-shadow(0 1px 1px rgb(0 0 0/.25))}
 .rrm{background:#fff;border-bottom:4px solid var(--gold)}
@@ -443,7 +443,7 @@ const TICK=[["LIVE · QUARTERFINAL","josh",29.85,"joe",29.48],["LIVE · QUARTERF
 const PO={"r":[[["josh",29.85,"joe",29.48,"live",""],["kevin",29.35,"watson",0,"live",""]],[],[]],"c":[[15,[["brian",21.53,"jeff",0,"live",""],["dave",0,"marcus",0,"pre",""],["craig",17.1,"pico",0,"live",""]]]]};
 /* Rumble Report editions: page body lives in rr/w<N>.html. Monday Night Sweat: rr/m<N>.html. Add new weeks at the top. */
 const ED=[
- {w:14,tag:'Week 14 heartbreak',t:'Somebody Hand Kevin a Purple Drank',d:'Kevin plays a perfect lineup, scores 178.92, loses to Joe’s 208.44 and slides to the 3 seed.'},
+ {w:14,g:{tag:'Game of the year'},tag:'Week 14 heartbreak',t:'Somebody Hand Kevin a Purple Drank',d:'Kevin plays a perfect lineup, scores 178.92, loses to Joe’s 208.44 and slides to the 3 seed.'},
  {w:13,tag:'Last playoff spot secured',t:'Gronky Ticket Punched!',d:'gronky punch hangs 158.42 on Kevin, the week’s high score, and Josh clinches at 8-5.'},
  {w:12,tag:'Ice cream sandwiches for everyone',t:'1-2-3 Feelers!',d:'Joe buries Watson by 58 with three starters over 30 and locks up a playoff spot.'},
  {w:11,tag:'Monday night',t:'Gettin’ Chiggy With It',d:'A Thursday waiver tight end saves the first-place Roosters by 0.45 on Monday night.'},
@@ -470,7 +470,7 @@ const PUB={rr:{list:ED,name:'Rumble Report',slug:'rumble-report',route:'week',fi
 const $=s=>document.querySelector(s);
 const logo=(k,z)=>`<img class="lg" src="img/${T[k].l}.jpg" width="${z}" height="${z}" alt="" loading="lazy">`;
 const f2=n=>n.toFixed(2);
-const upd=()=>`<p class="upd">Updated ${SYNC_AT}</p>`;
+const upd=()=>`<p class="upd"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg>Updated ${SYNC_AT}</p>`;
 
 $('#ticker').innerHTML=TICK.map(([h,a,as,b,bs])=>`<div class="tk"><div class="h">${h}</div><div class="r">${logo(a,22)}<span class="tn">${T[a].n}</span><b>${f2(as)}</b></div><div class="r l">${logo(b,22)}<span class="tn">${T[b].n}</span><b>${f2(bs)}</b></div></div>`).join('');
 const fitTk=()=>document.querySelectorAll('#ticker .tn').forEach(e=>{let z=15;e.style.fontSize='';while(e.scrollWidth>e.clientWidth&&z>11){z-=.5;e.style.fontSize=z+'px'}});fitTk();document.fonts&&document.fonts.ready.then(fitTk);
@@ -478,7 +478,36 @@ const fitTk=()=>document.querySelectorAll('#ticker .tn').forEach(e=>{let z=15;e.
 const card=(e,i,_,r='week')=>`<a class="card ec${i===0?' new':''}${r==='sweat'?' sw':''}" href="#${r}-${e.w}"><div class="wk"><small>WEEK</small><b>${e.w}</b></div><div><div class="tg">${e.tag}</div><h3>${e.t}</h3><p>${e.d}</p></div></a>`;
 
 const mu=(lab,a,b,txt)=>`<div class="card mu"><div class="lab">${lab}</div>${[a,b].map(k=>`<div class="tr">${logo(k,44)}<div><div class="nm">${T[k].n}</div><div class="ow">${T[k].o} · ${T[k].r}</div></div><div class="sd">#${T[k].s}</div></div>`).join('')}${txt?`<p>${txt}</p>`:''}</div>`;
-const byes=`<div class="byes">${['kody','darren'].map(k=>`<div class="bye">${logo(k,40)}<div><b>#${T[k].s} ${T[k].n}</b><small>First-round bye · ${T[k].r}</small></div></div>`).join('')}</div>`;
+const byes=ks=>ks.length?`<div class="byes">${ks.map(k=>`<div class="bye">${logo(k,40)}<div><b>#${T[k].s} ${T[k].n}</b><small>First-round bye · ${T[k].r}</small></div></div>`).join('')}</div>`:'';
+/* Home hero score bug + "On Deck" preview: read from the latest Rumble Report page (rr/w<N>.html).
+   Bug = the Big Story game (the week's game whose final scores appear in the Big Story), else the week's top score.
+   Preview = the featured On Deck matchups (Game of the Week / playoff games), first sentence of each write-up, plus byes.
+   To override, add to that week's ED entry: g:{a:'joe',b:'kevin',tag:'Game of the year'} (any part),
+   pv:{h:'Heading',m:[['joe','josh','Text','#4 vs #5'],...],byes:['kody','darren']}, or pv:false to hide the preview. */
+const LKEY=Object.fromEntries(Object.keys(T).map(k=>[T[k].l,k]));LKEY.feelers='joe';
+const teamOf=sd=>{const m=((sd.querySelector('img')||{src:''}).getAttribute('src')||'').match(/([a-z0-9]+)\.(jpg|png)/i),nm=((sd.querySelector('.nm')||sd).textContent||'').trim().toLowerCase();return (m&&LKEY[m[1]])||Object.keys(T).find(k=>T[k].n.toLowerCase()===nm)};
+const sent1=t=>{t=t.replace(/\s+/g,' ').trim();if(t.length<=170)return t;const m=t.match(/^.{40,}?[.!?](?=\s+[A-Z"“'‘(]|$)/);return m?m[0]:t};
+const secBy=(D,re)=>[...D.querySelectorAll('section')].find(x=>{const h=x.querySelector('h2.rh');return h&&re.test(h.textContent)});
+const homeData=(e,D)=>{const out={g:null,pv:null},wk=(GAMES.find(g=>g[0]===e.w)||[0,[]])[1],o=e.g||{};
+ let gm=o.a&&o.b?wk.find(([a,,b])=>[a,b].includes(o.a)&&[a,b].includes(o.b)):null;
+ if(!gm&&D){const bs=secBy(D,/big story/i),nums=bs?(bs.textContent.match(/\d+\.\d\d/g)||[]):[];let best=0;wk.forEach(g=>{const n=nums.filter(v=>v===f2(g[1])||v===f2(g[3])).length;if(n>best){best=n;gm=g}})}
+ if(!gm&&wk.length)gm=wk.reduce((a,g)=>Math.max(g[1],g[3])>Math.max(a[1],a[3])?g:a);
+ if(gm){let [a,x,b,y]=gm;if(y>x)[a,x,b,y]=[b,y,a,x];out.g={a,x,b,y,tag:o.tag||`Week ${e.w}`}}
+ if(e.pv===false)return out;
+ if(e.pv){out.pv={h:e.pv.h||`Week ${e.w+1} · On Deck`,m:(e.pv.m||[]).map(([a,b,t,lab])=>({a,b,t,lab:lab||'Matchup'})),byes:e.pv.byes||[],po:!!(e.pv.byes||[]).length};return out}
+ const od=D&&secBy(D,/on deck/i);if(!od)return out;
+ const m=[...od.querySelectorAll('.bx.hi')].map(bx=>{const sd=[...bx.querySelectorAll('.mu .sd')],ks=sd.map(teamOf);if(ks.length!==2||!ks[0]||!ks[1])return null;
+  const sds=sd.map(x=>((x.querySelector('.m')||{}).textContent||'').match(/#(\d+)\s*seed/i)),p=bx.querySelector(':scope > p'),k=bx.querySelector('.k');
+  return {a:ks[0],b:ks[1],t:p?sent1(p.textContent):'',lab:sds[0]&&sds[1]?`#${sds[0][1]} vs #${sds[1][1]}`:k?k.textContent.trim():'Matchup',seeded:!!(sds[0]&&sds[1])}}).filter(Boolean);
+ const bb=[...od.querySelectorAll('.bx')].find(x=>/bye/i.test((x.querySelector('.k')||{}).textContent||''));
+ const by=bb?[...bb.querySelectorAll('.mu .sd')].map(teamOf).filter(Boolean):[];
+ const h3=od.querySelector('h3');
+ if(m.length)out.pv={h:h3?h3.textContent.trim().replace(/\s+-\s+/g,' · '):`Week ${e.w+1} · Game of the week`,m,byes:by,po:by.length>0||m.some(x=>x.seeded)};
+ return out};
+const homeFill=e=>{const f=`rr/w${e.w}.html`;const put=h=>{const D=h?new DOMParser().parseFromString(h,'text/html'):null,H=homeData(e,D),b=$('#hbug'),pv=$('#hprev');if(!b||!pv)return;
+  if(H.g){const {a,x,b:c,y,tag}=H.g;b.outerHTML=`<div class="bug" aria-label="Big Story score"><div class="tag">${esc(tag.toUpperCase())} · FINAL</div><div class="row"><div class="t">${logo(a,112)}<div class="n">${T[a].n}</div><div class="o">${T[a].o}</div><div class="s">${f2(x)}</div></div><div class="vs">VS</div><div class="t l">${logo(c,112)}<div class="n">${T[c].n}</div><div class="o">${T[c].o}</div><div class="s">${f2(y)}</div></div></div></div>`}
+  if(H.pv){const P=H.pv;pv.outerHTML=`<section class="blk"><div class="sh"><h2>${esc(P.h)}</h2>${P.po?'<a href="#playoffs">Bracket ›</a>':`<a href="#week-${e.w}">Full preview ›</a>`}</div><div class="grid2">${P.m.map(x=>mu(esc(x.lab),x.a,x.b,esc(x.t))).join('')}</div>${byes(P.byes)}</section>`}};
+ (cache[f]?Promise.resolve(cache[f]):fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>cache[f]=h)).then(put,()=>put(null))};
 
 /* GAMES: [week, [[team, pts, team, pts], ...]], leader first. */
 const GAMES=[[1,[["marcus",203.04,"watson",140.72],["kody",150.35,"craig",90.44],["kevin",125.58,"dave",120.73],["josh",163.21,"joe",104.9],["darren",123.27,"pico",96.26],["brian",163.89,"jeff",119.28]]],[2,[["kody",133.64,"brian",91.65],["joe",161.43,"marcus",118.94],["josh",140.56,"dave",72.43],["pico",145.29,"kevin",121.84],["watson",111.8,"craig",97.11],["jeff",135.87,"darren",122.34]]],[3,[["brian",147.2,"marcus",112.45],["kevin",140.5,"kody",131.89],["watson",124.15,"darren",100.21],["josh",145.62,"jeff",107.51],["joe",143.48,"pico",142.51],["craig",103.19,"dave",89.86]]],[4,[["watson",127.54,"josh",114.03],["kevin",118.46,"marcus",99.9],["darren",168.65,"dave",140.35],["jeff",127.49,"craig",96.96],["kody",136.02,"joe",115.57],["brian",143.17,"pico",92.96]]],[5,[["brian",111.95,"craig",106.59],["kevin",149.1,"watson",104.48],["marcus",114.09,"jeff",76.17],["kody",183.2,"josh",84.12],["darren",188.92,"joe",158.35],["dave",159.18,"pico",132.12]]],[6,[["kody",125.93,"craig",90.06],["joe",137.73,"jeff",96.15],["kevin",116.47,"dave",113.76],["darren",121.93,"marcus",118.77],["josh",132.3,"pico",99.59],["watson",98.22,"brian",91.54]]],[7,[["kevin",115.81,"craig",88.33],["kody",123.47,"dave",116.53],["darren",116.09,"josh",107.76],["marcus",140.96,"pico",107.71],["joe",150.31,"brian",140.8],["jeff",126.67,"watson",88.73]]],[8,[["darren",183.03,"joe",135.46],["jeff",117.32,"marcus",102.93],["josh",94.57,"craig",72.79],["watson",125.45,"dave",92.82],["kevin",165.39,"brian",100.67],["kody",121.46,"pico",102.44]]],[9,[["pico",93.16,"brian",87.68],["watson",134.78,"josh",117.02],["joe",106.74,"marcus",77.83],["darren",191.44,"jeff",138.88],["kody",140.08,"kevin",107.32],["dave",147.14,"craig",89.04]]],[10,[["watson",133.72,"pico",87.84],["brian",154.12,"josh",124.22],["kody",142.6,"darren",138.94],["kevin",128.22,"jeff",119.1],["joe",249.22,"craig",69.98],["dave",124.12,"marcus",79.42]]],[11,[["josh",92.58,"pico",79.86],["watson",157.64,"brian",133.12],["kevin",127.58,"darren",101.78],["craig",102.38,"marcus",95.92],["kody",116.41,"jeff",115.96],["joe",139.59,"dave",135.98]]],[12,[["joe",155.46,"watson",97.34],["darren",133.41,"brian",115.38],["jeff",102.86,"pico",72.9],["josh",133.45,"marcus",85.98],["kody",148.35,"dave",118.77],["kevin",129.54,"craig",96.41]]],[13,[["kody",97.68,"watson",86.86],["darren",141.81,"marcus",97.95],["josh",158.42,"kevin",124.92],["brian",134.64,"dave",91.06],["jeff",119.07,"joe",118.25],["pico",126.45,"craig",99.12]]],[14,[["kody",142.19,"marcus",70.91],["darren",152.38,"craig",104.85],["jeff",165.31,"dave",112.06],["joe",208.44,"kevin",178.92],["watson",94.36,"pico",84.25],["josh",139.81,"brian",135.48]]]];
@@ -486,11 +515,11 @@ const ORDER=Object.keys(T).sort((a,b)=>T[a].s-T[b].s);
 const table=()=>`<div class="card" style="padding:4px 10px 10px"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th><th class="hide">Status</th></tr></thead><tbody>${ORDER.map(k=>{const t=T[k];const cls=t.s<=6?'in':'';const line=t.s===6?' line':'';const c=t.s===1?'y':t.s===2?'y':t.s<=6?'p':'';return `<tr class="${cls}${line}"><td class="rk">${t.s}</td><td class="tm"><div>${logo(k,32)}<span><b>${t.n}</b><small>${t.o}</small></span></div></td><td><b>${t.r}</b></td><td>${f2(t.pf)}</td><td class="hide"><span class="cl ${c}">${t.st}</span></td></tr>`}).join('')}</tbody></table></div><p class="note">${LG.done?'Final regular-season standings':'Standings through Week '+LG.wk}. Ties broken by points scored. Gold line marks the playoff cutoff.</p>`;
 
 const V={};
-V.home=()=>{const e=ED[0];return `
+V.home=()=>{const e=ED[0];homeFill(e);return `
 <section class="hero"><div class="wrap"><div><span class="kick">Rumble Report · Week ${e.w}</span><h1>${e.t}</h1><p>${e.d}</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#week-${e.w}">Read Week ${e.w} ›</a><a class="btn ghost" href="#rumble-report">All editions</a></div></div>
-<div class="bug" aria-label="Game of the week score"><div class="tag">GAME OF THE YEAR · FINAL</div><div class="row"><div class="t">${logo('joe',112)}<div class="n">${T.joe.n}</div><div class="o">${T.joe.o}</div><div class="s">208.44</div></div><div class="vs">VS</div><div class="t l">${logo('kevin',112)}<div class="n">${T.kevin.n}</div><div class="o">${T.kevin.o}</div><div class="s">178.92</div></div></div></div></div></section>
+<div id="hbug"></div></div></section>
 <div class="wrap">
-<section class="blk"><div class="sh"><h2>Playoffs · Quarterfinals</h2><a href="#playoffs">Bracket ›</a></div><div class="grid2">${mu('#4 vs #5','joe','josh','The league’s highest-scoring team against its hottest. Josh beat Joe by 58 in Week 1.')}${mu('#3 vs #6','kevin','watson','Kevin crushed Watson in Week 5. Watson won last week with 94 points.')}</div>${byes}</section>
+<div id="hprev"></div>
 <section class="blk"><div class="sh"><h2>Rumble Report</h2><a href="#rumble-report">All editions ›</a></div><div class="ed one">${card(ED[0],0)}</div></section>
 <section class="blk"><div class="sh"><h2>Monday Night Sweat</h2><a href="#monday-night-sweat">All editions ›</a></div><div class="ed one">${card(MNS[0],0,0,'sweat')}</div></section>
 <section class="blk"><div class="sh"><h2>Standings</h2><a href="#standings">Full table ›</a></div>${table()}</section>
