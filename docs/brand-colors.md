@@ -1,4 +1,4 @@
-# Rumble Pit official league colors (LOCKED)
+# Rumble Pit official league colors and logo (LOCKED)
 
 Set by Kody on Dec 18 2026. These are the league's official colors. Use them
 for every logo, edition and site element. Do not change or "adjust" them unless
@@ -12,7 +12,20 @@ project (`claude/rumble-pit-brand-colors.md`), and the comment above `:root` in
 | **League Gold** | `#FCBA02` | 252, 186, 2 | Logo outline, site accent (`--gold`) |
 | **White** | `#FFFFFF` | 255, 255, 255 | HQ letter fill, logo backgrounds |
 
-## Logos in these colors
+## Official league logo (LOCKED)
+
+The Rumble Pit script logo, Kody's Dec 18 2026 redraw recolored to League Blue
+and League Gold. Do not edit, recolor, crop or replace these files unless Kody
+says so.
+
+| Copy | Where | SHA-256 |
+|---|---|---|
+| Master, full size (1920×687) | repo `brand/league-logo-master.png`; Drive › FFL › Rumble Pit HQ › Images › Branding › `league-2026-12-18-full-size.png` (Drive lock on) | `387ed3b2…822ce2d` |
+| Web copy (1000×358), site header and footer | repo `img/league.png` (`?v=4`); Drive › Branding › `league.png` (Drive lock on) | `a8ece372…a968ec78` |
+
+To check a copy, compare its SHA-256 with the table. To restore one, copy it
+from the other location.
+
 
 - Rumble Pit script logo: `img/league.png` (site header and footer). Full size in
   Drive › FFL › Rumble Pit HQ › Images › Branding › `league-2026-12-18-full-size.png`.
