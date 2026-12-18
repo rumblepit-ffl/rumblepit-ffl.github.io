@@ -48,6 +48,13 @@ ticker update automatically in season, and those five tabs show an
 manual. The "Rumble Pit - Rosters" sheet is owned by Pico and read-only to the
 operator; the plan is to turn it into an archive and keep the data elsewhere.
 
+### Analytics
+
+GoatCounter (free, cookie-free): dashboard at https://rumblepit-ffl.goatcounter.com
+(account owned by Kody). The script sits at the end of `<head>` in index.html and
+counts every hash page (`/#week-14`, `/#rosters`, …) as its own page view, on
+load and on each navigation. Visits from localhost aren't counted.
+
 ## 2. Publishing rules
 
 - Publish by committing and pushing `main`. Every push goes live to the league.

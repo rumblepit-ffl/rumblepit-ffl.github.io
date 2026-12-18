@@ -13,6 +13,7 @@ Kody set this up in December 2026; everything below is what his setup uses.
 | **Google Drive connector** in Claude | The sync reads the Trade Log tab of the league sheet | claude.ai › Settings › Connectors › Google Drive |
 | **View access to the "Rumble Pit - Rosters" Google Sheet** | Trade Log tab (draft-dollar trades), Team Rosters tab (keepers), League History Data tab | Ask the sheet's owner (Pico) to share it with the new person's Google account |
 | **ESPN's API host allowed in Claude** | The sync calls ESPN from Claude's workspace | claude.ai › Settings › Capabilities › allowed domains: add `lm-api-reads.fantasy.espn.com` |
+| **GoatCounter analytics login** | Site usage dashboard (rumblepit-ffl.goatcounter.com) | The current owner adds them as a user in GoatCounter's settings |
 | **The ESPN league is publicly viewable** | The sync reads ESPN with no login | A league manager sets it in ESPN league settings (it is public as of Dec 2026) |
 
 ## 2. Set up a Claude Project
