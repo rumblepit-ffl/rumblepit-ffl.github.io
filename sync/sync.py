@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Rumble Pit HQ roster / contract / draft-budget sync.
+"""Rumble Pit HQ sync: rosters, contracts, draft budget, standings, playoffs, scores.
 
 Pulls the public ESPN league, applies the league's contract rules, ties each
 Trade Log row (Watson's Trade Submissions form) to its ESPN trade, and rewrites
-the ROS, NFL, DTX and ROS_ASOF data lines in index.html.
+the ROS, NFL, DTX, LG, GAMES, TICK, PO and SYNC_AT data lines in index.html
+(rosters, contracts, draft budget, standings, results, score ticker, playoff bracket).
 
 It never guesses quietly: anything it can't settle with confidence goes into
 sync/report.md under "Needs review", for Claude (or a person) to judge and fix
@@ -22,7 +23,7 @@ Files:
                        exported fresh before each run (not committed).
   sync/report.md       what changed and what needs review (committed each run).
 """
-import argparse, csv, difflib, json, re, sys, unicodedata, urllib.request
+import argparse, csv, difflib, http.client, json, re, sys, time, unicodedata, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -50,8 +51,14 @@ def get(url, filt=None):
     req = urllib.request.Request(url, headers={"User-Agent": "rumblepit-hq-sync"})
     if filt:
         req.add_header("x-fantasy-filter", json.dumps(filt))
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    for attempt in range(3):      # ESPN / proxy occasionally drops a large response mid-stream
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except (OSError, ValueError, http.client.HTTPException):
+            if attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def norm(s):
@@ -90,7 +97,9 @@ def load_json(p, default):
 # ---------------------------------------------------------------- ESPN
 def fetch_espn():
     data = {"league": get(f"{BASE}?view=mTeam&view=mRoster&view=mSettings"),
-            "draft": get(f"{BASE}?view=mDraftDetail"), "tx": []}
+            "draft": get(f"{BASE}?view=mDraftDetail"), "tx": [],
+            # records, seeds and every matchup (live points too) for standings, playoffs and the ticker
+            "sched": get(f"{BASE}?view=mTeam&view=mMatchupScore&view=mScoreboard&view=mStatus&view=mSettings")}
     seen = set()
     for n in range(0, 19):
         for t in get(f"{BASE}?view=mTransactions2&scoringPeriodId={n}").get("transactions", []):
@@ -388,6 +397,131 @@ def build_dtx(matched, base, prev_dtx, log_available, P_names):
     return D
 
 
+# ---------------------------------------------------------------- standings, playoffs, ticker
+ROUNDS = ["Quarterfinals", "Semifinals", "Rumble Bowl"]
+TICK_ROUND = ["QUARTERFINAL", "SEMIFINAL", "RUMBLE BOWL"]
+
+
+def build_league(espn):
+    """Standings (LG), regular-season results (GAMES), score ticker (TICK) and
+    playoff bracket (PO) from ESPN. Returns (lg, games, tick, po, fails)."""
+    s = espn["sched"]
+    nreg = s["settings"]["scheduleSettings"]["matchupPeriodCount"]
+    cur = s["status"]["currentMatchupPeriod"]
+    fails = []
+
+    def side(m, k):
+        x = m.get(k)
+        if not x:
+            return None, 0.0
+        final = m["winner"] != "UNDECIDED"
+        pts = x.get("totalPoints", 0) if final else (x.get("totalPointsLive") or x.get("totalPoints") or 0)
+        return TEAM_KEY[x["teamId"]], round(pts, 2)
+
+    def game(m):
+        """[a, a_pts, b, b_pts, state, winner]; a is the leader (or higher seed before kickoff)."""
+        (a, x), (b, y) = side(m, "home"), side(m, "away")
+        final = m["winner"] != "UNDECIDED"
+        state = "final" if final else ("live" if x or y else "pre")
+        w = (a if m["winner"] == "HOME" else b) if m["winner"] in ("HOME", "AWAY") else ""
+        if (state == "pre" and seed.get(b, 99) < seed.get(a, 99)) or (state != "pre" and (y > x or w == b)):
+            a, x, b, y = b, y, a, x
+        return [a, x, b, y, state, w]
+
+    # standings
+    seed = {}
+    lg_t = {}
+    reg = [m for m in s["schedule"] if m["matchupPeriodId"] <= nreg]
+    done_wks = sorted({m["matchupPeriodId"] for m in reg}
+                      - {m["matchupPeriodId"] for m in reg if m["winner"] == "UNDECIDED"})
+    reg_done = len(done_wks) == nreg
+    for t in s["teams"]:
+        k = TEAM_KEY[t["id"]]
+        r = t["record"]["overall"]
+        sd = t.get("playoffSeed") or t.get("currentProjectedRank") or 0
+        seed[k] = sd
+        rec = f"{r['wins']}-{r['losses']}" + (f"-{r['ties']}" if r["ties"] else "")
+        if reg_done:
+            st = "Clinched 1 seed" if sd == 1 else "Clinched bye" if sd == 2 else "Clinched playoffs" if sd <= 6 else "Eliminated"
+        else:
+            st = "Playoff spot" if sd <= 6 else "—"
+        lg_t[k] = {"r": rec, "pf": round(r["pointsFor"], 2), "s": sd, "st": st}
+    lg = {"t": lg_t, "wk": done_wks[-1] if done_wks else 0, "done": reg_done}
+
+    # regular-season results, completed weeks only
+    games = []
+    for wk in done_wks:
+        games.append([wk, [game(m)[:4] for m in reg if m["matchupPeriodId"] == wk]])
+
+    # playoffs: winners bracket by round, consolation by week
+    po = {"r": [], "c": []}
+    for i in range(len(ROUNDS)):
+        mp = nreg + 1 + i
+        ms = [m for m in s["schedule"] if m["matchupPeriodId"] == mp]
+        po["r"].append([game(m) for m in ms if m.get("playoffTierType") == "WINNERS_BRACKET" and m.get("away")])
+        cg = [game(m) for m in ms if m.get("playoffTierType") not in ("WINNERS_BRACKET", "NONE") and m.get("away")]
+        if cg:
+            po["c"].append([mp, cg])
+
+    # ticker: this week if anything has kicked off, otherwise last week's finals
+    def tick_for(mp):
+        out = []
+        for m in s["schedule"]:
+            if m["matchupPeriodId"] != mp or not m.get("away"):
+                continue
+            g = game(m)
+            if mp <= nreg:
+                lab = f"WEEK {mp}"
+            elif m.get("playoffTierType") == "WINNERS_BRACKET":
+                lab = TICK_ROUND[min(mp - nreg - 1, 2)]
+            else:
+                lab = "CONSOLATION"
+            out.append((g, lab))
+        out.sort(key=lambda x: (x[1] == "CONSOLATION",))
+        return out
+    t = tick_for(cur)
+    if not any(g[4] != "pre" for g, _ in t) and cur > 1:
+        t = tick_for(cur - 1)
+    tick = [[("FINAL · " if g[4] == "final" else "LIVE · " if g[4] == "live" else "UPCOMING · ") + lab,
+             g[0], g[1], g[2], g[3]] for g, lab in t]
+
+    # sanity
+    if sorted(lg_t) != sorted(TEAM_KEY.values()):
+        fails.append(f"ESPN standings list {len(lg_t)} teams, not the league's 12")
+    tw = sum(t["record"]["overall"]["wins"] for t in s["teams"])
+    tl = sum(t["record"]["overall"]["losses"] for t in s["teams"])
+    if tw != tl or tw != 6 * len(done_wks):
+        fails.append(f"standings don't add up: {tw} wins, {tl} losses over {len(done_wks)} finished weeks")
+    if sorted(seed.values()) != list(range(1, 13)):
+        fails.append(f"seeds aren't 1-12: {sorted(seed.values())}")
+    if any(len(gs) != 6 for _, gs in games):
+        fails.append("a finished regular-season week doesn't have 6 games")
+    if not tick:
+        fails.append("no games found for the score ticker")
+    return lg, games, tick, po, fails
+
+
+def diff_league(html, lg, games, tick, po):
+    """Plain-language list of what changed in standings, results, ticker and bracket."""
+    out = []
+    old_lg = read_const(html, "LG")
+    old_t = (old_lg or {}).get("t", {})
+    for k, v in lg["t"].items():
+        o = old_t.get(k)
+        if o != v:
+            out.append(f"~ {k}: " + (", ".join(f"{f} {o.get(f)}→{v[f]}" for f in v if o.get(f) != v[f]) if o else "new"))
+    old_g = read_const(html, "GAMES") or []
+    if len(games) != len(old_g):
+        out.append(f"regular-season results: {len(old_g)} → {len(games)} weeks")
+    elif games != old_g:
+        out.append("regular-season scores changed for a finished week (check ESPN stat corrections)")
+    if read_const(html, "TICK") != tick:
+        out.append(f"score ticker: {tick[0][0] if tick else 'empty'}")
+    if read_const(html, "PO") != po:
+        out.append("playoff bracket updated")
+    return out
+
+
 # ---------------------------------------------------------------- index.html
 def js_line(name, value):
     return f"const {name}={json.dumps(value, ensure_ascii=False, separators=(',', ':'))};"
@@ -461,7 +595,9 @@ def main():
     changes = diff_rosters(old_ros, ros)
     dtx_changed = json.dumps(dtx, sort_keys=True) != json.dumps(old_dtx, sort_keys=True)
     now = datetime.now(CT)
-    asof = f"{now.strftime('%b')} {now.day}, {now.year}"
+    sync_at = f"{now.strftime('%b')} {now.day}, {now.year} · {now.strftime('%I:%M %p').lstrip('0')} CT"
+    lg, games, tick, po, lfails = build_league(espn)
+    lchanges = diff_league(html, lg, games, tick, po)
 
     rep = [f"# Roster sync report — {now.strftime('%Y-%m-%d %H:%M')} CT", "",
            f"ESPN: {len(ros)} rostered players, {len(trades)} trades. "
@@ -469,11 +605,14 @@ def main():
            f"## Needs review ({len(warn)})", ""] + ([f"- {w}" for w in warn] or ["- Nothing. All clear."]) + \
           ["", f"## Notes ({len(notes)})", ""] + ([f"- {n}" for n in notes] or ["- None."]) + \
           ["", f"## Roster changes vs. the site ({len(changes)})", ""] + ([f"    {c}" for c in changes] or ["- None."]) + \
-          ["", f"## Draft Budget changed: {'yes' if dtx_changed else 'no'}", ""]
+          ["", f"## Draft Budget changed: {'yes' if dtx_changed else 'no'}", ""] + \
+          [f"## Standings, playoffs and scores ({len(lchanges)})", "",
+           f"Regular season: {lg['wk']} of {espn['sched']['settings']['scheduleSettings']['matchupPeriodCount']} weeks final. Ticker: {tick[0][0] if tick else 'empty'}.", ""] + \
+          ([f"- {c}" for c in lchanges] or ["- No change."]) + [""]
     (SYNC / "report.md").write_text("\n".join(rep) + "\n")
 
     # Hard sanity checks: refuse to write if the data looks broken.
-    fails = []
+    fails = list(lfails)
     counts = {}
     for r in ros:
         counts[r[0]] = counts.get(r[0], 0) + 1
@@ -490,14 +629,21 @@ def main():
     if args.write and fails and not args.force:
         print("\n".join(rep))
         raise SystemExit("sanity checks failed; not writing. Review, then rerun with --force if it's right.")
-    if args.write and (changes or dtx_changed):
+    if args.write:
+        # always written: the "Updated" line on the site shows when the sync last ran
         html = replace_const(html, "ROS", ros)
         html = replace_const(html, "NFL", nfl)
         html = replace_const(html, "DTX", dtx)
-        html = re.sub(r"ROS_ASOF='[^']*'", f"ROS_ASOF='{asof}'", html, count=1)
+        html = replace_const(html, "LG", lg)
+        html = replace_const(html, "GAMES", games)
+        html = replace_const(html, "TICK", tick)
+        html = replace_const(html, "PO", po)
+        html, n = re.subn(r"SYNC_AT='[^']*'", f"SYNC_AT='{sync_at}'", html, count=1)
+        if n != 1:
+            raise SystemExit("could not find SYNC_AT in index.html")
         (ROOT / "index.html").write_text(html)
     print("\n".join(rep))
-    print(f"\nRESULT changes={len(changes)} dtx_changed={dtx_changed} warnings={len(warn)} wrote={bool(args.write and (changes or dtx_changed))}")
+    print(f"\nRESULT changes={len(changes)} dtx_changed={dtx_changed} league_changes={len(lchanges)} warnings={len(warn)} wrote={bool(args.write)}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Daily roster sync (Rosters, All Contracts, Draft Budget)
+# Daily sync (Rosters, All Contracts, Draft Budget, Standings, Playoffs, score ticker)
 
 A Claude scheduled task runs this once a day. The **script** does the repeatable
 work the same way every time; **Claude** handles the judgment calls and decides
@@ -17,8 +17,15 @@ whether the result is safe to publish. Every push to `main` goes live to the lea
 4. Ties each **Applied** Trade Log row to its ESPN trade by the players that
    moved (fuzzy names, so "Malik Wahsington" works) and builds Draft Budget from
    the draft $ in those rows. Track draft $ only, never FAAB.
-5. Writes `ROS`, `NFL`, `DTX` and `ROS_ASOF` in `index.html` (with `--write`)
-   and a report at `sync/report.md`.
+5. Pulls standings and every matchup from ESPN: records, points for, seeds and
+   status (`LG`), every finished regular-season week (`GAMES`), the homepage
+   score ticker (`TICK`: this week's games once any have kicked off, otherwise
+   last week's finals) and the playoff and consolation brackets (`PO`, with
+   scores; rounds ESPN hasn't set yet show as "Quarterfinal winner" etc.).
+6. With `--write`, rewrites `ROS`, `NFL`, `DTX`, `LG`, `GAMES`, `TICK`, `PO` and
+   `SYNC_AT` in `index.html` on **every** run, and writes `sync/report.md`.
+   `SYNC_AT` is the "Updated …" line at the top of Rosters, All Contracts,
+   Draft Budget, Standings and Playoffs, so it always shows when the sync last ran.
 
 It never guesses quietly. Anything uncertain lands under **Needs review**.
 
@@ -29,7 +36,7 @@ It never guesses quietly. Anything uncertain lands under **Needs review**.
    (file id `1jY8jTNYyAqe-b6CqPzsZF80j3cG51LcYsDaYdbwba9g`), then
    `python3 sync/export_trade_log.py <xlsx> sync/trade_log.csv`.
    If Drive is unavailable, run without `--trade-log`: rosters still update and
-   Draft Budget is left as it was.
+   Draft Budget is left as it was (standings, scores and the timestamp still update).
 3. Dry run: `python3 sync/sync.py --trade-log sync/trade_log.csv`. Read `sync/report.md`.
 4. For each **Needs review** item, decide:
    - **Clear fix** (misspelled team name, form left off a throw-in player, wrong
@@ -41,11 +48,18 @@ It never guesses quietly. Anything uncertain lands under **Needs review**.
    - every team has 14–20 players and the total is 180–240;
    - no team's Draft Budget total moved without an Applied Trade Log row explaining it;
    - no contract changed for a player who didn't move, unless an override explains it;
-   - more than 25 roster changes in one day (other than date-only) needs a look.
+   - more than 25 roster changes in one day (other than date-only) needs a look;
+   - standings: all 12 teams, seeds 1–12, wins equal losses and match the
+     finished weeks, 6 games in every finished week, and a non-empty ticker.
+   Also read the report's "Standings, playoffs and scores" section. "Scores
+   changed for a finished week" usually means an ESPN stat correction; mention
+   it to Kody if it changes a result.
 6. `python3 sync/sync.py --trade-log sync/trade_log.csv --write`, check the
-   Rosters pages at 390px in a headless browser, then commit `index.html`,
+   Rosters, All Contracts, Draft Budget, Standings and Playoffs pages and the
+   homepage ticker at 390px in a headless browser, then commit `index.html`,
    `sync/report.md` and any `sync/overrides.json` change, and push `main`.
-   Commit message: `Roster sync <date>: <n> changes`.
+   Push every day, even with no roster changes: the "Updated" time and the
+   scores change on every run. Commit message: `Sync <date>: <n> roster changes`.
 7. Message Kody only when something needs him (open review items, a failed
    check, a run that couldn't finish). Quiet days need no message.
 
