@@ -189,9 +189,8 @@ the `document.title` map.
   (1000×358, header and footer), recolored to the old blue #014B92 and gold #FCBA02 (`?v=4`). Full-size source in Drive › Branding
   (`league-2026-12-18-full-size.png`; Kody's uncorrected original is in Logo Archive). Old versions are in `img/archive/`
   and Drive › Branding › Logo Archive.
-- Header logo TRIAL (Dec 18 2026): `img/league-hq.png?v=1`, the Rumble Pit HQ logo
-  (solid-blue HQ). Footer still uses `league.png?v=4`. To revert, point the header
-  `<img>` back to `img/league.png?v=4` with width 1000 height 358.
+- Dec 18 2026: tried the Rumble Pit HQ logo in the header, then reverted at
+  Kody's request. The trial file stays at `img/league-hq.png` (unused).
 - Footer: navy; league logo with a white glow. On phones (<700px) the links
   come first, then the logo bottom-left with the copyright beside it.
 - News page subtitles: Latest "Read all about it. Then go yell in the group
