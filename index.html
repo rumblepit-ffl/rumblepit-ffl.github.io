@@ -443,7 +443,7 @@ const TICK=[["LIVE · QUARTERFINAL","josh",29.85,"joe",29.48],["LIVE · QUARTERF
 const PO={"r":[[["josh",29.85,"joe",29.48,"live",""],["kevin",29.35,"watson",0,"live",""]],[],[]],"c":[[15,[["brian",21.53,"jeff",0,"live",""],["dave",0,"marcus",0,"pre",""],["craig",17.1,"pico",0,"live",""]]]]};
 /* Rumble Report editions: page body lives in rr/w<N>.html. Monday Night Sweat: rr/m<N>.html. Add new weeks at the top. */
 const ED=[
- {w:14,g:{tag:'Game of the year'},tag:'Week 14 heartbreak',t:'Somebody Hand Kevin a Purple Drank',d:'Kevin plays a perfect lineup, scores 178.92, loses to Joe’s 208.44 and slides to the 3 seed.'},
+ {w:14,g:{tag:'Game of the year'},pv:{t:{kevin:'Kevin got the worst break of the week, and now has to avoid the upset vs a volatile MoneyMakers lineup.'}},tag:'Week 14 heartbreak',t:'Somebody Hand Kevin a Purple Drank',d:'Kevin plays a perfect lineup, scores 178.92, loses to Joe’s 208.44 and slides to the 3 seed.'},
  {w:13,tag:'Last playoff spot secured',t:'Gronky Ticket Punched!',d:'gronky punch hangs 158.42 on Kevin, the week’s high score, and Josh clinches at 8-5.'},
  {w:12,tag:'Ice cream sandwiches for everyone',t:'1-2-3 Feelers!',d:'Joe buries Watson by 58 with three starters over 30 and locks up a playoff spot.'},
  {w:11,tag:'Monday night',t:'Gettin’ Chiggy With It',d:'A Thursday waiver tight end saves the first-place Roosters by 0.45 on Monday night.'},
@@ -483,7 +483,8 @@ const byes=ks=>ks.length?`<div class="byes">${ks.map(k=>`<div class="bye">${logo
    Bug = the Big Story game (the week's game whose final scores appear in the Big Story), else the week's top score.
    Preview = the featured On Deck matchups (Game of the Week / playoff games), first sentence of each write-up, plus byes.
    To override, add to that week's ED entry: g:{a:'joe',b:'kevin',tag:'Game of the year'} (any part),
-   pv:{h:'Heading',m:[['joe','josh','Text','#4 vs #5'],...],byes:['kody','darren']}, or pv:false to hide the preview. */
+   pv:{h:'Heading',m:[['joe','josh','Text','#4 vs #5'],...],byes:['kody','darren']} (replaces the preview),
+   pv:{t:{kevin:'New text'},h:'Heading'} (keeps the report's matchups, changes the text for the game a listed team plays in / the heading), or pv:false to hide it. */
 const LKEY=Object.fromEntries(Object.keys(T).map(k=>[T[k].l,k]));LKEY.feelers='joe';
 const teamOf=sd=>{const m=((sd.querySelector('img')||{src:''}).getAttribute('src')||'').match(/([a-z0-9]+)\.(jpg|png)/i),nm=((sd.querySelector('.nm')||sd).textContent||'').trim().toLowerCase();return (m&&LKEY[m[1]])||Object.keys(T).find(k=>T[k].n.toLowerCase()===nm)};
 const sent1=t=>{t=t.replace(/\s+/g,' ').trim();if(t.length<=170)return t;const m=t.match(/^.{40,}?[.!?](?=\s+[A-Z"“'‘(]|$)/);return m?m[0]:t};
@@ -494,7 +495,7 @@ const homeData=(e,D)=>{const out={g:null,pv:null},wk=(GAMES.find(g=>g[0]===e.w)|
  if(!gm&&wk.length)gm=wk.reduce((a,g)=>Math.max(g[1],g[3])>Math.max(a[1],a[3])?g:a);
  if(gm){let [a,x,b,y]=gm;if(y>x)[a,x,b,y]=[b,y,a,x];out.g={a,x,b,y,tag:o.tag||`Week ${e.w}`}}
  if(e.pv===false)return out;
- if(e.pv){out.pv={h:e.pv.h||`Week ${e.w+1} · On Deck`,m:(e.pv.m||[]).map(([a,b,t,lab])=>({a,b,t,lab:lab||'Matchup'})),byes:e.pv.byes||[],po:!!(e.pv.byes||[]).length};return out}
+ if(e.pv&&e.pv.m){out.pv={h:e.pv.h||`Week ${e.w+1} · On Deck`,m:(e.pv.m||[]).map(([a,b,t,lab])=>({a,b,t,lab:lab||'Matchup'})),byes:e.pv.byes||[],po:!!(e.pv.byes||[]).length};return out}
  const od=D&&secBy(D,/on deck/i);if(!od)return out;
  const m=[...od.querySelectorAll('.bx.hi')].map(bx=>{const sd=[...bx.querySelectorAll('.mu .sd')],ks=sd.map(teamOf);if(ks.length!==2||!ks[0]||!ks[1])return null;
   const sds=sd.map(x=>((x.querySelector('.m')||{}).textContent||'').match(/#(\d+)\s*seed/i)),p=bx.querySelector(':scope > p'),k=bx.querySelector('.k');
@@ -502,7 +503,8 @@ const homeData=(e,D)=>{const out={g:null,pv:null},wk=(GAMES.find(g=>g[0]===e.w)|
  const bb=[...od.querySelectorAll('.bx')].find(x=>/bye/i.test((x.querySelector('.k')||{}).textContent||''));
  const by=bb?[...bb.querySelectorAll('.mu .sd')].map(teamOf).filter(Boolean):[];
  const h3=od.querySelector('h3');
- if(m.length)out.pv={h:h3?h3.textContent.trim().replace(/\s+-\s+/g,' · '):`Week ${e.w+1} · Game of the week`,m,byes:by,po:by.length>0||m.some(x=>x.seeded)};
+ const tx=(e.pv&&e.pv.t)||{};m.forEach(x=>{const t=tx[x.a]||tx[x.b];if(t)x.t=t});
+ if(m.length)out.pv={h:e.pv&&e.pv.h?e.pv.h:h3?h3.textContent.trim().replace(/\s+-\s+/g,' · '):`Week ${e.w+1} · Game of the week`,m,byes:by,po:by.length>0||m.some(x=>x.seeded)};
  return out};
 const homeFill=e=>{const f=`rr/w${e.w}.html`;const put=h=>{const D=h?new DOMParser().parseFromString(h,'text/html'):null,H=homeData(e,D),b=$('#hbug'),pv=$('#hprev');if(!b||!pv)return;
   if(H.g){const {a,x,b:c,y,tag}=H.g;b.outerHTML=`<div class="bug" aria-label="Big Story score"><div class="tag">${esc(tag.toUpperCase())} · FINAL</div><div class="row"><div class="t">${logo(a,112)}<div class="n">${T[a].n}</div><div class="o">${T[a].o}</div><div class="s">${f2(x)}</div></div><div class="vs">VS</div><div class="t l">${logo(c,112)}<div class="n">${T[c].n}</div><div class="o">${T[c].o}</div><div class="s">${f2(y)}</div></div></div></div>`}
