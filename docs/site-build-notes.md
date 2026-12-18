@@ -184,9 +184,10 @@ the `document.title` map.
   short pills on a blue bar.
 - League logo `img/league.png` uses the site gold #FCBA02 outline (referenced
   as `league.png?v=2`).
-- Header logo (Dec 18 2026) is `img/league-thick.png?v=1`: same logo with the
-  gold outline grown 5px (#FCBA02; blue fill #014B92), 909×414. Footer still
-  uses `league.png?v=2`.
+- League logo replaced Dec 18 2026 with Kody's new redraw: `img/league.png?v=3`
+  (1000×358, header and footer). Full-size source in Drive › Branding
+  (`league-2026-12-18-new-full-size.png`). Old versions are in `img/archive/`
+  and Drive › Branding › Logo Archive.
 - Footer: navy; league logo with a white glow. On phones (<700px) the links
   come first, then the logo bottom-left with the copyright beside it.
 - News page subtitles: Latest "Read all about it. Then go yell in the group
