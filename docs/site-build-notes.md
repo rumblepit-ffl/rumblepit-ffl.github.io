@@ -185,8 +185,8 @@ the `document.title` map.
 - League logo `img/league.png` uses the site gold #FCBA02 outline (referenced
   as `league.png?v=2`).
 - League logo replaced Dec 18 2026 with Kody's new redraw: `img/league.png?v=3`
-  (1000×358, header and footer). Full-size source in Drive › Branding
-  (`league-2026-12-18-new-full-size.png`). Old versions are in `img/archive/`
+  (1000×358, header and footer), recolored to the old blue #014B92 and gold #FCBA02 (`?v=4`). Full-size source in Drive › Branding
+  (`league-2026-12-18-full-size.png`; Kody's uncorrected original is in Logo Archive). Old versions are in `img/archive/`
   and Drive › Branding › Logo Archive.
 - Footer: navy; league logo with a white glow. On phones (<700px) the links
   come first, then the logo bottom-left with the copyright beside it.
