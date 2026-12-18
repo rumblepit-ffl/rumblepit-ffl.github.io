@@ -168,6 +168,7 @@ the `document.title` map.
 
 ## 7. Design system
 
+- **Official league colors are locked in `docs/brand-colors.md`** (League Blue #014B92, League Gold #FCBA02, White #FFFFFF).
 - Colors: `--navy #00335F`, `--blue #014A88`, `--gold #FCBA02`; light and dark
   mode via `light-dark()`.
 - Fonts (Google Fonts): Barlow (body), Barlow Condensed 600–800 (headings,
