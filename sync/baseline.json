@@ -1,0 +1,262 @@
+{
+ "_about": "Keeper contract history from the Rumble Pit - Rosters sheet (Team Rosters tab), as of the 2026 draft, keyed by ESPN player id. ESPN keeper prices are deliberately off, so these win. carry = each team's carryover draft $ into 2027 before trades. Update in the offseason.",
+ "season": 2026,
+ "keepers": {
+  "4426354": {
+   "name": "George Pickens",
+   "base": 18,
+   "start": 2025,
+   "traded": 1
+  },
+  "4426338": {
+   "name": "Bo Nix",
+   "base": 9,
+   "start": 2024,
+   "traded": 1
+  },
+  "12483": {
+   "name": "Matthew Stafford",
+   "base": 21,
+   "start": 2025,
+   "traded": 1
+  },
+  "4430807": {
+   "name": "Bijan Robinson",
+   "base": 21,
+   "start": 2023,
+   "traded": 1
+  },
+  "4241478": {
+   "name": "DeVonta Smith",
+   "base": 8,
+   "start": 2025,
+   "traded": 0
+  },
+  "4685382": {
+   "name": "Omarion Hampton",
+   "base": 20,
+   "start": 2025,
+   "traded": 0
+  },
+  "4880281": {
+   "name": "Jordyn Tyson",
+   "base": 16,
+   "start": 2026,
+   "traded": 0
+  },
+  "3916387": {
+   "name": "Lamar Jackson",
+   "base": 112,
+   "start": 2024,
+   "traded": 1
+  },
+  "4431611": {
+   "name": "Caleb Williams",
+   "base": 22,
+   "start": 2024,
+   "traded": 1
+  },
+  "4595348": {
+   "name": "Malik Nabers",
+   "base": 15,
+   "start": 2024,
+   "traded": 1
+  },
+  "4685278": {
+   "name": "Luther Burden III",
+   "base": 5,
+   "start": 2025,
+   "traded": 1
+  },
+  "4837248": {
+   "name": "Fernando Mendoza",
+   "base": 25,
+   "start": 2026,
+   "traded": 0
+  },
+  "4426348": {
+   "name": "Jayden Daniels",
+   "base": 19,
+   "start": 2024,
+   "traded": 1
+  },
+  "4038941": {
+   "name": "Justin Herbert",
+   "base": 61,
+   "start": 2025,
+   "traded": 0
+  },
+  "4429795": {
+   "name": "Jahmyr Gibbs",
+   "base": 19,
+   "start": 2023,
+   "traded": 0,
+   "sal": 87,
+   "why": "2026 tag salary"
+  },
+  "3918298": {
+   "name": "Josh Allen",
+   "base": 124,
+   "start": 2024,
+   "traded": 0
+  },
+  "3052587": {
+   "name": "Baker Mayfield",
+   "base": 8,
+   "start": 2023,
+   "traded": 1
+  },
+  "4567048": {
+   "name": "Kenneth Walker III",
+   "base": 42,
+   "start": 2025,
+   "traded": 1
+  },
+  "4431452": {
+   "name": "Drake Maye",
+   "base": 14,
+   "start": 2024,
+   "traded": 1
+  },
+  "4426515": {
+   "name": "Puka Nacua",
+   "base": 5,
+   "start": 2023,
+   "traded": 1
+  },
+  "4430737": {
+   "name": "Kyren Williams",
+   "base": 6,
+   "start": 2023,
+   "traded": 1
+  },
+  "4870808": {
+   "name": "Jeremiyah Love",
+   "base": 23,
+   "start": 2026,
+   "traded": 0
+  },
+  "3139477": {
+   "name": "Patrick Mahomes",
+   "base": 94,
+   "start": 2025,
+   "traded": 1
+  },
+  "4379399": {
+   "name": "James Cook III",
+   "base": 53,
+   "start": 2025,
+   "traded": 1
+  },
+  "4870653": {
+   "name": "KC Concepcion",
+   "base": 16,
+   "start": 2026,
+   "traded": 0
+  },
+  "3912547": {
+   "name": "Sam Darnold",
+   "base": 10,
+   "start": 2024,
+   "traded": 1
+  },
+  "4258173": {
+   "name": "Nico Collins",
+   "base": 1,
+   "start": 2023,
+   "traded": 1
+  },
+  "4890973": {
+   "name": "Ashton Jeanty",
+   "base": 24,
+   "start": 2025,
+   "traded": 1
+  },
+  "3915511": {
+   "name": "Joe Burrow",
+   "base": 122,
+   "start": 2025,
+   "traded": 0
+  },
+  "4689114": {
+   "name": "Jaxson Dart",
+   "base": 15,
+   "start": 2025,
+   "traded": 1
+  },
+  "5083315": {
+   "name": "Kenyon Sadiq",
+   "base": 12,
+   "start": 2026,
+   "traded": 0
+  },
+  "4685702": {
+   "name": "Quinshon Judkins",
+   "base": 11,
+   "start": 2025,
+   "traded": 0
+  },
+  "4361370": {
+   "name": "Chris Olave",
+   "base": 11,
+   "start": 2025,
+   "traded": 0
+  },
+  "4688380": {
+   "name": "Cam Ward",
+   "base": 22,
+   "start": 2025,
+   "traded": 1
+  },
+  "4685512": {
+   "name": "Jadarian Price",
+   "base": 18,
+   "start": 2026,
+   "traded": 0
+  },
+  "4242512": {
+   "name": "Malik Willis",
+   "base": 5,
+   "start": 2025,
+   "traded": 1
+  },
+  "4871023": {
+   "name": "Carnell Tate",
+   "base": 21,
+   "start": 2026,
+   "traded": 1
+  },
+  "4242335": {
+   "name": "Jonathan Taylor",
+   "base": 60,
+   "start": 2025,
+   "traded": 1
+  },
+  "4430878": {
+   "name": "Jaxon Smith-Njigba",
+   "base": 6,
+   "start": 2024,
+   "traded": 1
+  },
+  "2577417": {
+   "name": "Dak Prescott",
+   "base": 55,
+   "start": 2025,
+   "traded": 0
+  }
+ },
+ "carry": {
+  "kevin": 10.0,
+  "marcus": 9.0,
+  "brian": 0,
+  "kody": 7.0,
+  "craig": 18.0,
+  "darren": 1.0,
+  "dave": 0,
+  "watson": 1.0,
+  "pico": 5.0,
+  "jeff": 0,
+  "josh": 1.0,
+  "joe": 4.0
+ }
+}

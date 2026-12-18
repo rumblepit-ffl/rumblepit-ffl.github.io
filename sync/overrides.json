@@ -1,0 +1,33 @@
+{
+ "_about": "Judgment calls the sync script cannot make on its own. Every entry needs a why.",
+ "team_aliases": {
+  "Tittsburg Feelers": {
+   "team": 12,
+   "why": "Joe's old team name; Joe submitted both rows and Mike Evans and Parker Washington are on 1-2-3 Packers (Dec 17 2026)."
+  }
+ },
+ "trade_matches": {},
+ "ignore_log_rows": {},
+ "players": {},
+ "acknowledged": {
+  "11/19/2026 08:58:22": {
+   "why": "Mark Andrews to kevin. Throw-in player left off the form. ESPN confirms who moved, contracts follow ESPN, and the draft $ match the league's Transactions block. Reviewed Dec 17 2026."
+  },
+  "11/19/2026 09:19:19": {
+   "why": "Dylan Sampson to marcus. Throw-in player left off the form. ESPN confirms who moved, contracts follow ESPN, and the draft $ match the league's Transactions block. Reviewed Dec 17 2026."
+  },
+  "11/19/2026 10:37:32": {
+   "why": "Xavier Hutchinson to pico. Throw-in player left off the form. ESPN confirms who moved, contracts follow ESPN, and the draft $ match the league's Transactions block. Reviewed Dec 17 2026."
+  },
+  "11/24/2026 12:12:21": {
+   "why": "Stefon Diggs to jeff. Throw-in player left off the form. ESPN confirms who moved, contracts follow ESPN, and the draft $ match the league's Transactions block. Reviewed Dec 17 2026."
+  }
+ },
+ "_how": {
+  "team_aliases": "form team name -> {team: ESPN team id 1-12, why}",
+  "trade_matches": "Trade Log timestamp -> ESPN trade time in ms (from the report) when the script picks the wrong trade",
+  "ignore_log_rows": "Trade Log timestamp -> why (e.g. a duplicate submission)",
+  "players": "player name -> {base, sal, start, traded, why} to correct a contract",
+  "acknowledged": "Trade Log timestamp, or ESPN trade time in ms, -> {why}: a reviewed warning that needs no change, so it stops being flagged"
+ }
+}
