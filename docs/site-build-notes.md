@@ -95,7 +95,7 @@ Rosters, 2026 Season, History. Footer links use the same order, plus
 |---|---|---|
 | Home | `home` | — (score ticker shows only here) |
 | News | `news` | Latest `#news`, Rumble Report `#rumble-report`, Monday Night Sweat `#monday-night-sweat`. Editions: `#week-N`, `#sweat-N` |
-| Rosters | `rosters` | Team Rosters `#rosters`, All Contracts `#contracts`, Draft Budget `#draft-budget`, How Contracts Work `#how-contracts-work` (sub-bar `#sub4`). Team pages show no start-year column; All Contracts does. Trades show as a "T" badge next to the signed-thru year. |
+| Rosters | `rosters` | Team Rosters `#rosters`, All Contracts `#contracts`, Draft Budget `#draft-budget`, How Contracts Work `#how-contracts-work` (sub-bar `#sub4`). Team pages show no start-year column; All Contracts does. Trades show as a "T" badge next to the signed-thru year. `#rosters/<team key>` (e.g. `#rosters/kody`) opens Team Rosters on that team and remembers it; changing the dropdown updates the hash. Standings team names (logo + name) link there. |
 | 2026 Season | `season` (links to `#standings`) | Standings `#standings`, Playoffs `#playoffs` (sub-bar `#sub3`) |
 | History | `history` | Champions `#history`, Best & Worst `#best-worst`, All-Time Records `#records`, Owner Stats `#owners` (sub-bar `#sub2`). Old `#stats` = `#records`. |
 
