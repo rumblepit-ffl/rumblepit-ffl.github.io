@@ -116,7 +116,8 @@ Claude project files or Drive), so they aren't re-uploaded each week.
       scheduled sync pulls them from ESPN (`docs/data-sync.md`).
     - Commit `rr/w<N>.html` and index.html and push to `main`. It's live in a
       minute or two.
-11. **Tell the operator it's live,** with a short note (section 9).
+11. **Tell the operator it's live,** with a short note and three Google Chat
+    announcement options (section 9).
 
 **Monday Night Sweat** (its own News section): write it the same way as
 `rr/m<N>.html`, following the structure of `rr/m14.html` (header
@@ -422,3 +423,29 @@ Unbeaten," "Marcus Shops the Top Shelf"), never generic ("Five Players to Watch"
 - **With it, a short note covering:** who won each award and why in one line;
   any facts you couldn't verify; any data that was missing or hidden in the
   screenshots; anything in the request the data contradicted.
+- **Three Google Chat announcement options** the operator can paste into the
+  league chat when the edition goes live. Each one should:
+  - read like a breaking-news alert: open with an alert line such as
+    "🚨 BREAKING 🚨" or "📰 EXTRA! EXTRA! 📰", then a tabloid headline;
+  - be tabloid in tone (same voice rules as the report: punchy, dramatic,
+    phrases people actually say, no invented facts, first names, Pico and Watson);
+  - tease the edition's biggest storylines (the Big Story, a trade, the
+    Mis-Manager, a Photo Finish) without giving away every detail;
+  - use emojis freely but keep it scannable: 3–6 short lines;
+  - end with the direct link to the edition on its own line:
+    `https://rumblepit-ffl.github.io/#week-<N>` (Monday Night Sweat:
+    `#sweat-<N>`). A bare URL, because Google Chat turns it into a link;
+  - use Google Chat formatting only: `*bold*`, `_italic_`, `~strikethrough~`
+    (no Markdown headers or `**double asterisks**`).
+  Make the three options different in angle (e.g. lead with the Big Story,
+  lead with a roast, lead with the stakes for next week), each in its own code
+  block so it copies cleanly.
+
+  Example shape:
+  ```
+  🚨 *BREAKING: KEVIN DROPS 178 AND LOSES* 🚨
+  The Rumble Report has the full crime scene 🔍
+  🏈 Joe's 208-point rampage
+  🤦 A Mis-Manager for the ages
+  👉 https://rumblepit-ffl.github.io/#week-14
+  ```
