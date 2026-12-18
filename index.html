@@ -159,6 +159,7 @@ section.blk{margin-top:28px}
 .kick{display:inline-block;background:var(--gold);color:var(--navy);font:800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:6px 9px;border-radius:3px;text-transform:uppercase}
 .hero h1{font-size:clamp(38px,10vw,58px);margin:12px 0 10px;text-transform:uppercase}
 .hero p{margin:0 0 18px;color:#d6e1ec;font-size:17px;max-width:34em}
+.hero .hlk{color:var(--gold);font:800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap}.hero .hlk:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--gold);color:var(--navy);font:800 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em}
 .btn.ghost{background:transparent;color:#fff;border:2px solid rgb(255 255 255/.5)}
 .bug{background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.16);border-radius:14px;padding:16px}
@@ -464,7 +465,7 @@ const TICK=[["LIVE · QUARTERFINAL","josh",29.85,"joe",29.48],["LIVE · QUARTERF
 const PO={"r":[[["josh",29.85,"joe",29.48,"live",""],["kevin",29.35,"watson",0,"live",""]],[],[]],"c":[[15,[["brian",21.53,"jeff",0,"live",""],["dave",0,"marcus",0,"pre",""],["craig",17.1,"pico",0,"live",""]]]]};
 /* Rumble Report editions: page body lives in rr/w<N>.html. Monday Night Sweat: rr/m<N>.html. Add new weeks at the top. */
 const ED=[
- {w:14,g:{tag:'Game of the year'},pv:{t:{kevin:'Kevin got the worst break of the week, and now has to avoid the upset vs a volatile MoneyMakers lineup.'}},tag:'Week 14 heartbreak',t:'Somebody Hand Kevin a Purple Drank',d:'Kevin plays a perfect lineup, scores 178.92, loses to Joe’s 208.44 and slides to the 3 seed.'},
+ {w:14,hd:'Kevin plays the perfect lineup, still loses to Joe, and slides to the 3 seed.',g:{tag:'Game of the year'},pv:{t:{kevin:'Kevin got the worst break of the week, and now has to avoid the upset vs a volatile MoneyMakers lineup.'}},tag:'Week 14 heartbreak',t:'Somebody Hand Kevin a Purple Drank',d:'Kevin plays a perfect lineup, scores 178.92, loses to Joe’s 208.44 and slides to the 3 seed.'},
  {w:13,tag:'Last playoff spot secured',t:'Gronky Ticket Punched!',d:'gronky punch hangs 158.42 on Kevin, the week’s high score, and Josh clinches at 8-5.'},
  {w:12,tag:'Ice cream sandwiches for everyone',t:'1-2-3 Feelers!',d:'Joe buries Watson by 58 with three starters over 30 and locks up a playoff spot.'},
  {w:11,tag:'Monday night',t:'Gettin’ Chiggy With It',d:'A Thursday waiver tight end saves the first-place Roosters by 0.45 on Monday night.'},
@@ -539,7 +540,7 @@ const table=()=>`<div class="card" style="padding:4px 10px 10px"><table class="s
 
 const V={};
 V.home=()=>{const e=ED[0];homeFill(e);return `
-<section class="hero"><div class="wrap"><div><span class="kick">Rumble Report · Week ${e.w}</span><h1>${e.t}</h1><p>${e.d}</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#week-${e.w}">Read Week ${e.w} ›</a></div></div>
+<section class="hero"><div class="wrap"><div><span class="kick">Rumble Report · Week ${e.w}</span><h1>${e.t}</h1><p>${e.hd||e.d} <a class="hlk" href="#week-${e.w}">Read Week ${e.w}&nbsp;›</a></p></div>
 <div id="hbug"></div></div></section>
 <div class="wrap">
 <div id="hprev"></div>
