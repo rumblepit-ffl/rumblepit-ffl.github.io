@@ -1,6 +1,8 @@
 # Daily sync (Rosters, All Contracts, Draft Budget, Standings, Playoffs, score ticker)
 
-A Claude scheduled task runs this once a day. The **script** does the repeatable
+During the season a Claude scheduled task runs this four times a day (about
+5:37am, 11:37am, 5:37pm and 11:37pm Central, every day) and turns itself off
+once the Rumble Bowl is final. The offseason will use a different cadence and method. The **script** does the repeatable
 work the same way every time; **Claude** handles the judgment calls and decides
 whether the result is safe to publish. Every push to `main` goes live to the league.
 
@@ -29,7 +31,7 @@ whether the result is safe to publish. Every push to `main` goes live to the lea
 
 It never guesses quietly. Anything uncertain lands under **Needs review**.
 
-## Daily run (what the scheduled Claude task follows)
+## Each run (what the scheduled Claude task follows)
 
 1. Clone the repo (`add_repo` rumblepit-ffl / rumblepit-ffl.github.io, push access).
 2. Download the "Rumble Pit - Rosters" sheet as .xlsx through Google Drive
@@ -58,10 +60,15 @@ It never guesses quietly. Anything uncertain lands under **Needs review**.
    Rosters, All Contracts, Draft Budget, Standings and Playoffs pages and the
    homepage ticker at 390px in a headless browser, then commit `index.html`,
    `sync/report.md` and any `sync/overrides.json` change, and push `main`.
-   Push every day, even with no roster changes: the "Updated" time and the
+   Push on every run, even with no roster changes: the "Updated" time and the
    scores change on every run. Commit message: `Sync <date>: <n> roster changes`.
 7. Message Kody only when something needs him (open review items, a failed
-   check, a run that couldn't finish). Quiet days need no message.
+   check, a run that couldn't finish). Quiet runs need no message, and an open
+   item an earlier run already reported isn't repeated unless it changed.
+8. End of season: check the schedule entries with `matchupPeriodId` equal to
+   `status.finalScoringPeriod` (17 in 2026; `?view=mMatchupScore`). Once every
+   one has a winner other than `UNDECIDED`, the Rumble Bowl is over: that run is
+   the last in-season sync. Turn the scheduled task off and tell Kody.
 
 Never commit `sync/trade_log.csv` (it has email addresses; the repo is public).
 
