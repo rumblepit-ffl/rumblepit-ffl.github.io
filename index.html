@@ -33,7 +33,7 @@ html{scroll-padding-top:120px}
 .kpis b{display:block;font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
 .kpis small{display:block;margin-top:5px;font:700 11.5px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
 table.ro{width:100%;border-collapse:collapse;font-size:15px}
-.ro th{font:700 12.5px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);text-align:right;padding:10px 5px;border-bottom:2px solid var(--rule);white-space:normal;vertical-align:bottom}
+.ro th{font:700 12.5px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);text-align:right;padding:10px 6px;border-bottom:2px solid var(--rule);white-space:normal;vertical-align:bottom}
 .ro th.l,.ro td.l{text-align:left}
 .ro td{padding:9px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap;vertical-align:middle;font-variant-numeric:tabular-nums}
 .ro td.pl{text-align:left;white-space:normal;width:100%}
@@ -57,7 +57,8 @@ table.ro{width:100%;border-collapse:collapse;font-size:15px}
 .pchips button{all:unset;cursor:pointer;font:800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;padding:9px 11px;border-radius:999px;background:var(--card);border:1px solid var(--rule);color:var(--mut)}
 .pchips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pchips button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.ro .srt{all:unset;cursor:pointer}.ro th[aria-sort] .srt{color:var(--ink)}
+.ro .srt{all:unset;cursor:pointer;position:relative}.ro th:not(.l) .srt i{position:absolute;right:0;bottom:100%;margin-bottom:2px;font-size:9px;line-height:1}.ro th.l .srt i{font-size:9px;margin-left:2px}
+.ro td.thr,.ro th.thr{position:relative;padding-right:24px}.ro td.thr .bd.tr{position:absolute;right:4px;top:50%;transform:translateY(-50%)}.ro th[aria-sort] .srt{color:var(--ink)}
 .rul{padding:4px 18px 14px;line-height:1.55}
 .rul h3{font:800 20px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:18px 0 6px}
 .rul ul{margin:0;padding-left:20px}.rul li{margin:5px 0}
@@ -426,6 +427,13 @@ tr.dnp td{color:var(--mut);font-style:italic}
 .slot .ps{margin-left:auto;font:700 19px/1 "Barlow Condensed",sans-serif}
 .slot.won b,.slot.won .ps{font-weight:800}
 .slot.lost{color:var(--mut)}.slot.lost .lg{opacity:.55}
+:root{--live:light-dark(#D92D20,#FF5A4F)}
+.lv{color:var(--live);display:inline-flex;align-items:center;gap:5px;text-transform:uppercase}
+.ld{width:7px;height:7px;border-radius:50%;background:var(--live);position:relative;flex:none}
+.ld::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--live);animation:lvp 1.8s ease-out infinite}
+@keyframes lvp{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ld::after{animation:none;opacity:0}}
+.tk .h{padding:4px 0 4px 2px;margin:-4px 0 1px -2px}
 .gst{font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:9px 12px 0}
 .cwk{font-size:16px;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
 .cwk:first-child{margin-top:0}
@@ -450,6 +458,7 @@ const T={
 /* Synced daily from ESPN by sync/sync.py: records, seeds, status (LG); every finished regular-season week (GAMES); score ticker (TICK); playoff bracket (PO). */
 const LG={"t":{"pico":{"r":"3-11","pf":1463.34,"s":11,"st":"Eliminated"},"kody":{"r":"13-1","pf":1893.27,"s":1,"st":"Clinched 1 seed"},"marcus":{"r":"3-11","pf":1519.09,"s":10,"st":"Eliminated"},"dave":{"r":"3-11","pf":1634.79,"s":9,"st":"Eliminated"},"kevin":{"r":"10-4","pf":1849.65,"s":3,"st":"Clinched playoffs"},"craig":{"r":"2-12","pf":1307.25,"s":12,"st":"Eliminated"},"watson":{"r":"9-5","pf":1625.79,"s":6,"st":"Clinched playoffs"},"jeff":{"r":"7-7","pf":1667.64,"s":7,"st":"Eliminated"},"brian":{"r":"6-8","pf":1751.29,"s":8,"st":"Eliminated"},"josh":{"r":"9-5","pf":1747.67,"s":5,"st":"Clinched playoffs"},"darren":{"r":"10-4","pf":1984.2,"s":2,"st":"Clinched bye"},"joe":{"r":"9-5","pf":2084.93,"s":4,"st":"Clinched playoffs"}},"wk":14,"done":true};
 Object.keys(LG.t).forEach(k=>Object.assign(T[k],LG.t[k]));
+const LIVE='<span class="lv"><i class="ld" aria-hidden="true"></i>Live</span>';
 const TICK=[["LIVE · QUARTERFINAL","josh",29.85,"joe",29.48],["LIVE · QUARTERFINAL","kevin",29.35,"watson",0],["LIVE · CONSOLATION","brian",21.53,"jeff",0],["UPCOMING · CONSOLATION","dave",0,"marcus",0],["LIVE · CONSOLATION","craig",17.1,"pico",0]];
 const PO={"r":[[["josh",29.85,"joe",29.48,"live",""],["kevin",29.35,"watson",0,"live",""]],[],[]],"c":[[15,[["brian",21.53,"jeff",0,"live",""],["dave",0,"marcus",0,"pre",""],["craig",17.1,"pico",0,"live",""]]]]};
 /* Rumble Report editions: page body lives in rr/w<N>.html. Monday Night Sweat: rr/m<N>.html. Add new weeks at the top. */
@@ -483,7 +492,7 @@ const logo=(k,z)=>`<img class="lg" src="img/${T[k].l}.jpg" width="${z}" height="
 const f2=n=>n.toFixed(2);
 const upd=()=>`<p class="upd"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg>Updated ${SYNC_AT}</p>`;
 
-$('#ticker').innerHTML=TICK.map(([h,a,as,b,bs])=>`<div class="tk"><div class="h">${h}</div><div class="r">${logo(a,22)}<span class="tn">${T[a].n}</span><b>${f2(as)}</b></div><div class="r l">${logo(b,22)}<span class="tn">${T[b].n}</span><b>${f2(bs)}</b></div></div>`).join('');
+$('#ticker').innerHTML=TICK.map(([h,a,as,b,bs])=>`<div class="tk"><div class="h">${/^LIVE\b/.test(h)?LIVE+h.replace(/^LIVE\b/,''):h}</div><div class="r">${logo(a,22)}<span class="tn">${T[a].n}</span><b>${f2(as)}</b></div><div class="r l">${logo(b,22)}<span class="tn">${T[b].n}</span><b>${f2(bs)}</b></div></div>`).join('');
 const fitTk=()=>document.querySelectorAll('#ticker .tn').forEach(e=>{let z=15;e.style.fontSize='';while(e.scrollWidth>e.clientWidth&&z>11){z-=.5;e.style.fontSize=z+'px'}});fitTk();document.fonts&&document.fonts.ready.then(fitTk);
 
 const card=(e,i,_,r='week')=>`<a class="card ec${i===0?' new':''}${r==='sweat'?' sw':''}" href="#${r}-${e.w}"><div class="wk"><small>WEEK</small><b>${e.w}</b></div><div><div class="tg">${e.tag}</div><h3>${e.t}</h3><p>${e.d}</p></div></a>`;
@@ -552,7 +561,7 @@ const slot=(k,sc='',c='')=>`<div class="slot${c}"><span class="sd">${T[k].s}</sp
 const tbd=t=>`<div class="slot tbd">${t}</div>`;
 const bySeed=n=>ORDER.find(k=>T[k].s===n);
 const pgame=([a,x,b,y,st,w])=>{const sc=v=>st==='pre'?'':`<span class="ps">${f2(v)}</span>`,c=k=>st==='final'?(w===k?' won':' lost'):'';
- return `<div class="card">${st==='live'?'<div class="gst">In progress</div>':st==='final'?'<div class="gst">Final</div>':''}${slot(a,sc(x),c(a))}${slot(b,sc(y),c(b))}</div>`};
+ return `<div class="card">${st==='live'?`<div class="gst">${LIVE}</div>`:st==='final'?'<div class="gst">Final</div>':''}${slot(a,sc(x),c(a))}${slot(b,sc(y),c(b))}</div>`};
 const seeded=pairs=>pairs.map(([p,q])=>pgame([bySeed(p),0,bySeed(q),0,'pre','']));
 V.playoffs=()=>{const R=PO.r;
  const qf=R[0].length?R[0].map(pgame):seeded([[4,5],[3,6]]);
@@ -661,16 +670,16 @@ const acq=x=>{const h=x.how[0],tr=x.how[1]==='T',by=x.st!==x.t&&T[x.st]?` by ${e
  return tr?`${a}<br>Traded on ${x.ad}`:a};
 const keepCell=x=>x.k==null?`<span class="cv"><span class="bd dr">${x.ks}</span></span>`:`<span class="cv"><b>$${x.k}</b>${x.ks==='Contract'?'':`<span class="bd ${x.ks==='Tag 1'?'t1':'t2'}">${x.ks}</span>`}</span>`;
 const salCell=x=>`<span class="cv"><b>$${x.sal}</b>${x.now?`<span class="bd t1">${x.now}</span>`:''}</span>`;
-const thruCell=x=>x.thru>=SEASON?`${x.thru}${x.tr?' <span class="bd tr" title="Traded">T</span>':''}`:'—';
+const thruCell=x=>x.thru>=SEASON?`${x.thru}${x.tr?'<span class="bd tr" title="Traded">T</span>':''}`:'—';
 const TKEYS=Object.keys(T).sort((a,b)=>T[a].n.localeCompare(T[b].n,undefined,{sensitivity:'base'}));
 let RSEL=(()=>{try{const v=localStorage.getItem('rp-team');return T[v]?v:null}catch(e){return null}})()||TKEYS[0];
 const teamView=k=>{const L=RP.filter(x=>x.t===k).sort((a,b)=>POSO.indexOf(a.p)-POSO.indexOf(b.p)||b.sal-a.sal||a.n.localeCompare(b.n));
  const pay=L.reduce((a,x)=>a+x.sal,0),exp=L.filter(x=>x.thru<NEXT).length;
  let rows='',g='';L.forEach(x=>{if(x.p!==g){g=x.p;rows+=`<tr class="grp"><td colspan="4">${g==='D/ST'?'Defense / ST':g==='K'?'Kickers':g+'s'}</td></tr>`}
-  rows+=`<tr><td class="pl"><b>${esc(x.n)}${ptag(x.p,NFL[x.n])}</b><small>${acq(x)}</small></td><td class="mo">${salCell(x)}</td><td>${thruCell(x)}</td><td>${keepCell(x)}</td></tr>`});
+  rows+=`<tr><td class="pl"><b>${esc(x.n)}${ptag(x.p,NFL[x.n])}</b><small>${acq(x)}</small></td><td class="mo">${salCell(x)}</td><td class="thr">${thruCell(x)}</td><td>${keepCell(x)}</td></tr>`});
  return `<div class="card"><div class="rteam">${logo(k,64)}<div><h2>${esc(T[k].n)}</h2><p>${esc(T[k].o)} · ${L.length} players</p></div></div>
  <div class="kpis"><div><b>$${pay}</b><small>${SEASON} salaries</small></div><div><b>${money(budget(k))}</b><small>${NEXT} draft budget</small></div><div><b>${exp}</b><small>Contracts ending</small></div></div></div>
- <div class="card" style="margin-top:12px;padding:2px 8px 8px"><table class="ro" id="rtab"><thead><tr><th class="l">Player</th><th>${SEASON}<br>salary</th><th>Signed<br>thru</th><th>${NEXT}<br>keeper</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <div class="card" style="margin-top:12px;padding:2px 8px 8px"><table class="ro" id="rtab"><thead><tr><th class="l">Player</th><th>${SEASON}<br>salary</th><th class="thr">Signed<br>thru</th><th>${NEXT}<br>keeper</th></tr></thead><tbody>${rows}</tbody></table></div>
  <section class="blk"><div class="sh"><h2>${NEXT} draft budget</h2></div><div class="card bl">${budgetRows(k)}</div></section>`};
 V.rosters=()=>`<div class="ph"><div class="wrap"><h1>Team Rosters</h1><p>Every player's contract, team by team.</p>${upd()}</div></div><div class="wrap">
 <section class="blk"><div class="pick"><label for="rsel">Team</label><select id="rsel">${TKEYS.map(k=>`<option value="${k}"${k===RSEL?' selected':''}>${esc(T[k].n)} (${esc(T[k].o)})</option>`).join('')}</select></div><div id="rtv">${teamView(RSEL)}</div>
@@ -680,8 +689,8 @@ let CF={q:'',p:'ALL',s:'sal',d:-1};
 const cfRows=()=>{const q=CF.q.trim().toLowerCase();let L=RP.filter(x=>(CF.p==='ALL'||x.p===CF.p)&&(!q||x.n.toLowerCase().includes(q)||T[x.t].n.toLowerCase().includes(q)||T[x.t].o.toLowerCase().includes(q)));
  const v=x=>CF.s==='n'?x.n:CF.s==='t'?T[x.t].n.toLowerCase():CF.s==='k'?(x.k==null?-1:x.k):x[CF.s];
  L.sort((a,b)=>{const A=v(a),B=v(b);return (A<B?-1:A>B?1:0)*CF.d||b.sal-a.sal});
- return L.length?L.map(x=>`<tr><td class="pl"><b>${esc(x.n)}${ptag(x.p,NFL[x.n])}</b><small>${esc(T[x.t].n)}</small></td><td class="tmc">${logo(x.t,24)}</td><td>${x.start}</td><td class="mo">${salCell(x)}</td><td>${thruCell(x)}</td><td>${keepCell(x)}</td></tr>`).join(''):`<tr><td colspan="6" class="pl"><small>No players match.</small></td></tr>`};
-const cfHead=()=>[['n','Player','l'],['t','Team','l tmh'],['start','Start',''],['sal',`${SEASON} $`,''],['thru','Thru',''],['k',`${NEXT} keep`,'']].map(([k,l,c])=>`<th class="${c}"${CF.s===k?` aria-sort="${CF.d<0?'descending':'ascending'}"`:''}><button class="srt" data-cs="${k}">${l}${CF.s===k?`<i>${CF.d<0?'▼':'▲'}</i>`:''}</button></th>`).join('');
+ return L.length?L.map(x=>`<tr><td class="pl"><b>${esc(x.n)}${ptag(x.p,NFL[x.n])}</b><small>${esc(T[x.t].n)}</small></td><td class="tmc">${logo(x.t,24)}</td><td>${x.start}</td><td class="mo">${salCell(x)}</td><td class="thr">${thruCell(x)}</td><td>${keepCell(x)}</td></tr>`).join(''):`<tr><td colspan="6" class="pl"><small>No players match.</small></td></tr>`};
+const cfHead=()=>[['n','Player','l'],['t','Team','l tmh'],['start','Start',''],['sal',`${SEASON} $`,''],['thru','Thru','thr'],['k',`${NEXT} keep`,'']].map(([k,l,c])=>`<th class="${c}"${CF.s===k?` aria-sort="${CF.d<0?'descending':'ascending'}"`:''}><button class="srt" data-cs="${k}">${l}${CF.s===k?`<i aria-hidden="true">${CF.d<0?'▼':'▲'}</i>`:''}</button></th>`).join('');
 V.contracts=()=>`<div class="ph"><div class="wrap"><h1>All Contracts</h1><p>Search and sort every rostered player in the league.</p>${upd()}</div></div><div class="wrap">
 <section class="blk"><div class="flt"><input id="cfq" type="search" placeholder="Search player, team or owner" value="${esc(CF.q)}" aria-label="Search contracts"><div class="pchips">${['ALL',...POSO].map(p=>`<button data-cp="${p}" aria-pressed="${CF.p===p}">${p==='ALL'?'All':p}</button>`).join('')}</div></div>
 <div class="card" style="padding:2px 8px 8px"><table class="ro"><thead><tr id="cfh">${cfHead()}</tr></thead><tbody id="cfb">${cfRows()}</tbody></table></div>
