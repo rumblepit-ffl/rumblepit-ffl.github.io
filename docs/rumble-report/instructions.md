@@ -179,8 +179,8 @@ paragraph each.
    on the decision(s) that cost the game; smaller misses in a clause. Always
    describe swaps as net gains over the specific starter replaced ("Warren over
    Etienne nets +13.23"). Report actual score, optimal score, points left on
-   the table, and the result. A runner-up note follows the card (gold left
-   border), saying why they finished second.
+   the table, and the result. A runner-up note follows the card (a `bx soft`
+   box), saying why they finished second.
 4. **The Big Brain Strategy Award** — the owner who succeeded with an
    unconventional starter (a backup QB, a starter chosen over a bigger name on
    their own bench, a streamer, two QBs from the same game). Explain why it
@@ -199,8 +199,8 @@ paragraph each.
   in context, and the bench swaps that would have flipped it.
 
 **4. Standings & Outlook** (replaced by "4. Playoff Race" in Weeks 13–14)
-- A short outlook paragraph, then a table: rank, team + owner, W-L, PF
-- Blue header row; undefeated teams highlighted pale yellow
+- A short outlook paragraph, then all 12 teams in order: rank, logo, team +
+  owner, W-L, PF (the template's standings rows)
 - Two-part records only ("2-1"), never "2-1-0"
 - Use PF and PA to spot stories (e.g. a high-PF team with a bad record)
 
