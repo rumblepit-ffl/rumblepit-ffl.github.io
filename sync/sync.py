@@ -475,9 +475,8 @@ def build_league(espn):
             elif m.get("playoffTierType") == "WINNERS_BRACKET":
                 lab = TICK_ROUND[min(mp - nreg - 1, 2)]
             else:
-                lab = "CONSOLATION"
+                continue  # playoffs: the ticker shows the winners bracket only, no consolation games
             out.append((g, lab))
-        out.sort(key=lambda x: (x[1] == "CONSOLATION",))
         return out
     t = tick_for(cur)
     if not any(g[4] != "pre" for g, _ in t) and cur > 1:

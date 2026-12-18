@@ -22,7 +22,8 @@ whether the result is safe to publish. Every push to `main` goes live to the lea
 5. Pulls standings and every matchup from ESPN: records, points for, seeds and
    status (`LG`), every finished regular-season week (`GAMES`), the homepage
    score ticker (`TICK`: this week's games once any have kicked off, otherwise
-   last week's finals) and the playoff and consolation brackets (`PO`, with
+   last week's finals; in the playoffs, winners-bracket games only, no consolation
+   games) and the playoff and consolation brackets (`PO`, with
    scores; rounds ESPN hasn't set yet show as "Quarterfinal winner" etc.).
 6. With `--write`, rewrites `ROS`, `NFL`, `DTX`, `LG`, `GAMES`, `TICK`, `PO` and
    `SYNC_AT` in `index.html` on **every** run, and writes `sync/report.md`.
