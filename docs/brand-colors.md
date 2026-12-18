@@ -31,6 +31,10 @@ from the other location.
   Drive › FFL › Rumble Pit HQ › Images › Branding › `league-2026-12-18-full-size.png`.
 - Rumble Pit HQ logo (script over block "HQ"): Drive › Branding ›
   `rumble-pit-hq-logo-full-size.png` (Dec 18 2026).
+- Rumble Report masthead: `img/rumblereport.png` (1440×419, transparent; News ›
+  Rumble Report page, every edition, and the PDF build template). New logo from
+  Kody, recolored to League Blue and Gold on Dec 18 2026. Full size in Drive ›
+  Branding › `rumblereport-2026-12-18-full-size.png`.
 
 Older versions and the uncorrected originals are in `img/archive/` and
 Drive › Branding › Logo Archive.

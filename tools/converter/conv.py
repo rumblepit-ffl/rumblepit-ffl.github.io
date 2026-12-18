@@ -145,7 +145,7 @@ def convert(path, week, logos):
     if TREE_ONLY: return dict(root=root, W=W, mast=mast, sub=head_sub, bg=bg)
     body = render(root, W)
     sub = E(head_sub) if head_sub else ''
-    head = f'<header class="rm"><img src="img/rumblereport.png" alt="The Rumble Report" width="720" height="265">{f"<p>{sub}</p>" if sub else ""}</header>' if mast else ''
+    head = f'<header class="rm"><img src="img/rumblereport.png?v=2" alt="The Rumble Report" width="1440" height="419">{f"<p>{sub}</p>" if sub else ""}</header>' if mast else ''
     return f'<article class="art" style="background:{bg}">{head}{body}</article>'
 
 def role(it):

@@ -314,7 +314,7 @@ def build(name, logos):
     body = assemble(bl, kind)
     sub = clean(t['sub']) if t.get('sub') else ''
     if kind == 'rr':
-        head = f'<header class="mast"><img src="img/rumblereport.png" alt="The Rumble Report" width="720" height="265">{f"<p>{E(sub)}</p>" if sub else ""}</header>'
+        head = f'<header class="mast"><img src="img/rumblereport.png?v=2" alt="The Rumble Report" width="1440" height="419">{f"<p>{E(sub)}</p>" if sub else ""}</header>'
     else:
         head = '<header class="mast mns"><img src="img/mns.jpg" alt="The Monday Night Sweat" width="1040" height="328"></header>'
     body = subheads(body)
