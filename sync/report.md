@@ -1,4 +1,4 @@
-# Roster sync report — 2026-12-19 11:38 CT
+# Roster sync report — 2026-12-19 17:38 CT
 
 ESPN: 200 rostered players, 45 trades. Trade Log: 24 Applied rows matched.
 
@@ -20,9 +20,10 @@ ESPN: 200 rostered players, 45 trades. Trade Log: 24 Applied rows matched.
 
 ## Draft Budget changed: no
 
-## Standings, playoffs and scores (0)
+## Standings, playoffs and scores (2)
 
 Regular season: 14 of 14 weeks final. Ticker: LIVE · QUARTERFINAL.
 
-- No change.
+- score ticker: LIVE · QUARTERFINAL
+- playoff bracket updated
 
