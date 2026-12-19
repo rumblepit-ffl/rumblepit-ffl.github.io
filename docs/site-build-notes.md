@@ -229,6 +229,16 @@ masthead, new logo Dec 18 2026 in league colors, `?v=2`; old one in `img/archive
 helmet, `?v=2`), `feelers.jpg` (Joe's old Tittsburgh Feelers logo, used inside
 older editions).
 
+Favicon and phone icons (Dec 18 2026, Kody's pick: "RP" side by side, layout 1):
+the R of "Rumble" and the P of "Pit" traced from `brand/league-logo-master.png`,
+League Blue letters with a League Gold outline on site navy. The 16 px size uses
+solid gold letters so it reads in a browser tab. Files: `favicon.ico` (16/32/48,
+repo root), `img/icons/` (`favicon-16.png`, `favicon-32.png`,
+`apple-touch-icon.png` 180, `icon-192.png`, `icon-512.png`), `site.webmanifest`,
+master `brand/favicon-rp-master.png`. Rebuild all of them with
+`python3 tools/make-favicon.py`; after a change, bump the `?v=` on the icon
+`<link>` tags in `index.html` so browsers refetch.
+
 ## 9. Routine updates
 
 - **Each week (in season):** write the editions as `rr/w<N>.html` /

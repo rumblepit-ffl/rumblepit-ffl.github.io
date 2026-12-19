@@ -42,6 +42,10 @@ from the other location.
   - The previous masthead is `img/archive/rumblereport-2026-12-16-original.png`
     and Drive › Branding › Logo Archive.
 
+- Favicon / phone icon: "RP" from the script logo (Dec 18 2026), master
+  `brand/favicon-rp-master.png`, built by `tools/make-favicon.py`. See
+  `docs/site-build-notes.md` section 8.
+
 Older versions and the uncorrected originals are in `img/archive/` and
 Drive › Branding › Logo Archive.
 
