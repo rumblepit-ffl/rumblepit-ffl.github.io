@@ -113,7 +113,7 @@ the `document.title` map.
 | `ROS` | Synced rosters/contracts: `[team, name, pos, salary, base, start, traded, how, bid, srcTeam, srcDate, acqDate]`. `how`: D draft, K keeper, W waiver, F free agent, plus T if acquired by trade. |
 | `DTX` | Synced draft budgets: `{team: {carry, tx: [[date, amount received, partner, players received, players sent], …]}}` |
 | `NFL` | Synced: player name → NFL team abbreviation |
-| `IR` | Synced: names of rostered players on NFL injured reserve (ESPN `injuryStatus` = `INJURY_RESERVE`). Team Rosters shows a red "IR" badge (`.ir`) after the player tag. |
+| `IR` | Synced: names of rostered players in their team's fantasy IR slot (ESPN roster `lineupSlotId` 21; Kody's choice over NFL injury status, Dec 20 2026). Team Rosters and All Contracts show a red "IR" badge (`.ir`, built by `irb()`) after the player tag. |
 | `ED` | Rumble Report editions, newest first: `{w, tag, t: headline, d: dek}`, plus optional homepage overrides `hd` (hero subtitle text; falls back to `d`), `g:{a,b,tag}` and `pv:{h,m:[[a,b,text,label]],byes}` / `pv:{t:{team:'text'}}` / `pv:false` |
 | `MNS` | Monday Night Sweat editions, same shape |
 | `PUB` | Config tying `ED`/`MNS` to routes and `rr/` file prefixes |

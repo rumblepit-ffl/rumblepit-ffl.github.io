@@ -129,8 +129,8 @@ def build_players(espn):
             p = e["playerPoolEntry"]["player"]
             P[p["id"]] = {"name": p["fullName"], "pos": POS.get(p["defaultPositionId"], "?"),
                           "pro": PRO.get(p.get("proTeamId", 0), "FA"),
-                          # NFL injured reserve, as ESPN shows it (red "IR" on the league's rosters)
-                          "ir": p.get("injuryStatus") == "INJURY_RESERVE"}
+                          # sitting in the team's fantasy IR slot (lineupSlotId 21)
+                          "ir": e.get("lineupSlotId") == 21}
     return P
 
 
@@ -602,7 +602,7 @@ def main():
     lchanges = diff_league(html, lg, games, tick, po)
 
     rep = [f"# Roster sync report — {now.strftime('%Y-%m-%d %H:%M')} CT", "",
-           f"ESPN: {len(ros)} rostered players ({len(ir)} on NFL IR), {len(trades)} trades. "
+           f"ESPN: {len(ros)} rostered players ({len(ir)} in IR slots), {len(trades)} trades. "
            f"Trade Log: {'not provided' if log is None else f'{len(matched)} Applied rows matched'}.", "",
            f"## Needs review ({len(warn)})", ""] + ([f"- {w}" for w in warn] or ["- Nothing. All clear."]) + \
           ["", f"## Notes ({len(notes)})", ""] + ([f"- {n}" for n in notes] or ["- None."]) + \
