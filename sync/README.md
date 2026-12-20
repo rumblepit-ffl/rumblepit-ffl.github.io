@@ -25,7 +25,7 @@ whether the result is safe to publish. Every push to `main` goes live to the lea
    last week's finals; in the playoffs, winners-bracket games only, no consolation
    games) and the playoff and consolation brackets (`PO`, with
    scores; rounds ESPN hasn't set yet show as "Quarterfinal winner" etc.).
-6. With `--write`, rewrites `ROS`, `NFL`, `DTX`, `LG`, `GAMES`, `TICK`, `PO` and
+6. With `--write`, rewrites `ROS`, `NFL`, `IR`, `DTX`, `LG`, `GAMES`, `TICK`, `PO` and
    `SYNC_AT` in `index.html` on **every** run, and writes `sync/report.md`.
    `SYNC_AT` is the "Updated …" line at the top of Rosters, All Contracts,
    Draft Budget, Standings and Playoffs, so it always shows when the sync last ran.

@@ -3,7 +3,7 @@
 
 Pulls the public ESPN league, applies the league's contract rules, ties each
 Trade Log row (Watson's Trade Submissions form) to its ESPN trade, and rewrites
-the ROS, NFL, DTX, LG, GAMES, TICK, PO and SYNC_AT data lines in index.html
+the ROS, NFL, IR, DTX, LG, GAMES, TICK, PO and SYNC_AT data lines in index.html
 (rosters, contracts, draft budget, standings, results, score ticker, playoff bracket).
 
 It never guesses quietly: anything it can't settle with confidence goes into
@@ -128,7 +128,9 @@ def build_players(espn):
         for e in t["roster"]["entries"]:
             p = e["playerPoolEntry"]["player"]
             P[p["id"]] = {"name": p["fullName"], "pos": POS.get(p["defaultPositionId"], "?"),
-                          "pro": PRO.get(p.get("proTeamId", 0), "FA")}
+                          "pro": PRO.get(p.get("proTeamId", 0), "FA"),
+                          # NFL injured reserve, as ESPN shows it (red "IR" on the league's rosters)
+                          "ir": p.get("injuryStatus") == "INJURY_RESERVE"}
     return P
 
 
@@ -577,6 +579,7 @@ def main():
     warn, notes = [], []
     P = build_players(espn)
     ros = build_roster(espn, P, base, ov, warn)
+    ir = sorted({p["name"] for p in P.values() if p["ir"]})
     nfl = {r[1]: P_pro for r in ros for P_pro in [next((p["pro"] for p in P.values() if p["name"] == r[1]), "FA")]}
 
     html = (ROOT / "index.html").read_text()
@@ -599,7 +602,7 @@ def main():
     lchanges = diff_league(html, lg, games, tick, po)
 
     rep = [f"# Roster sync report — {now.strftime('%Y-%m-%d %H:%M')} CT", "",
-           f"ESPN: {len(ros)} rostered players, {len(trades)} trades. "
+           f"ESPN: {len(ros)} rostered players ({len(ir)} on NFL IR), {len(trades)} trades. "
            f"Trade Log: {'not provided' if log is None else f'{len(matched)} Applied rows matched'}.", "",
            f"## Needs review ({len(warn)})", ""] + ([f"- {w}" for w in warn] or ["- Nothing. All clear."]) + \
           ["", f"## Notes ({len(notes)})", ""] + ([f"- {n}" for n in notes] or ["- None."]) + \
@@ -632,6 +635,7 @@ def main():
         # always written: the "Updated" line on the site shows when the sync last ran
         html = replace_const(html, "ROS", ros)
         html = replace_const(html, "NFL", nfl)
+        html = replace_const(html, "IR", ir)
         html = replace_const(html, "DTX", dtx)
         html = replace_const(html, "LG", lg)
         html = replace_const(html, "GAMES", games)

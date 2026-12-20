@@ -74,7 +74,7 @@ runbook for each run is [../sync/README.md](../sync/README.md).
 
 | File | What |
 |---|---|
-| `sync.py` | ESPN pull, contract rules, trade matching, standings; writes `ROS`, `NFL`, `DTX`, `LG`, `GAMES`, `TICK`, `PO`, `SYNC_AT` into index.html |
+| `sync.py` | ESPN pull, contract rules, trade matching, standings; writes `ROS`, `NFL`, `IR`, `DTX`, `LG`, `GAMES`, `TICK`, `PO`, `SYNC_AT` into index.html |
 | `export_trade_log.py` | Pulls the Trade Log tab out of an .xlsx download of the sheet |
 | `baseline.json` | Keepers' base salary, start year, traded flag (keyed by ESPN player id) and each team's carryover |
 | `overrides.json` | Judgment calls, each with a `why`: `team_aliases`, `trade_matches`, `ignore_log_rows`, `players`, `acknowledged` |
