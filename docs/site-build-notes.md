@@ -254,3 +254,4 @@ master `brand/favicon-rp-master.png`. Rebuild all of them with
   `sync/sync.py`, and `sync/baseline.json`.
 
 - The "T" (traded) badge on Team Rosters and All Contracts opens a tooltip on tap/click: any `.tipt` element with `data-tip` uses the shared `#tip` popover (closes on outside tap, scroll, route change).
+- Team Rosters: a player with the traded flag but no 2026 trade on record (keepers traded in earlier seasons) shows "Previously traded" under his name; 2026 trades show "Traded on <date>".

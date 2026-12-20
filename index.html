@@ -683,7 +683,7 @@ ${D.tx.map(([d,a,w,got,sent])=>`<div>${T[w]?logo(w,26):''}<span>${a>0?'From':'To
 const money=v=>(v<0?'−$':'$')+Math.abs(Math.round(v));
 const acq=x=>{const h=x.how[0],tr=x.how[1]==='T',by=x.st!==x.t&&T[x.st]?` by ${esc(T[x.st].n)}`:'';
  const a=h==='K'?`Keeper · contract began in ${x.start}`:h==='D'?`Drafted${by} in ${SEASON}`:h==='W'?`Waiver claim${by} on ${x.sd}${x.bid>=5?` ($${x.bid} FAAB)`:''}`:`Free-agent pickup${by} on ${x.sd}`;
- return tr?`${a}<br>Traded on ${x.ad}`:a};
+ return tr?`${a}<br>Traded on ${x.ad}`:x.tr?`${a}<br>Previously traded`:a};
 const keepCell=x=>x.k==null?`<span class="cv"><span class="bd dr">${x.ks}</span></span>`:`<span class="cv"><b>$${x.k}</b>${x.ks==='Contract'?'':`<span class="bd ${x.ks==='Tag 1'?'t1':'t2'}">${x.ks}</span>`}</span>`;
 const salCell=x=>`<span class="cv"><b>$${x.sal}</b>${x.now?`<span class="bd t1">${x.now}</span>`:''}</span>`;
 const thruCell=x=>x.thru>=SEASON?`${x.thru}${x.tr?'<span class="bd tr tipt" role="button" tabindex="0" aria-label="Traded: what does T mean?" data-tip="Traded. This player has been traded since his contract began. His first trade added one extra year at the same salary, already counted in this year. Later trades don\'t add more.">T</span>':''}`:'—';
