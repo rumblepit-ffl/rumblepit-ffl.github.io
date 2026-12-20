@@ -65,7 +65,7 @@ table.ro{width:100%;border-collapse:collapse;font-size:15px}
 .pchips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pchips button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ro .srt{all:unset;cursor:pointer;position:relative}.ro th:not(.l) .srt i{position:absolute;right:0;bottom:100%;margin-bottom:2px;font-size:9px;line-height:1}.ro th.l .srt i{font-size:9px;margin-left:2px}
-.ro td.thr,.ro th.thr{position:relative;padding-right:24px}.ro td.thr .bd.tr{position:absolute;right:4px;top:50%;transform:translateY(-50%)}.ro th[aria-sort] .srt{color:var(--ink)}
+.ro td.thr,.ro th.thr{position:relative;padding-right:24px}.ro td.thr .bd.tr{position:absolute;right:4px;top:50%;transform:translateY(-50%)}.tipt{cursor:pointer}#tip{position:fixed;z-index:60;max-width:240px;padding:9px 11px;border-radius:8px;background:var(--navy);color:#fff;font:500 13px/1.35 Barlow,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.28);border-top:3px solid var(--gold)}#tip[hidden]{display:none}.ro th[aria-sort] .srt{color:var(--ink)}
 .rul{padding:4px 18px 14px;line-height:1.55}
 .rul h3{font:800 20px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:18px 0 6px}
 .rul ul{margin:0;padding-left:20px}.rul li{margin:5px 0}
@@ -628,6 +628,12 @@ const leadRows=()=>{const L=OWN.map(o=>{const s=H.filter(r=>r.o===o),S=k=>s.redu
 const lth=(c,attr='')=>`<th${attr} aria-sort="${LS.k===c[0]?(LS.d>0?'ascending':'descending'):'none'}"${c[0]==='o'?' class="o"':''}><button type="button" class="srt" data-k="${c[0]}">${c[1]}<i aria-hidden="true">${LS.k===c[0]?(LS.d>0?'▲':'▼'):''}</i></button></th>`;
 const leadTable=()=>{const L=leadRows();return `<table class="st hx otab num lb"><thead><tr>${lth(LCOL[0],' rowspan="2"').replace(' class="o"','').replace('<th rowspan','<th class="o" rowspan')}${lth(LCOL[1],' rowspan="2"')}<th class="grp" colspan="3">All-Time</th><th class="grp" colspan="4">Regular Season</th><th class="grp" colspan="4">Playoffs</th><th class="grp" colspan="2"><span class="trh"><img class="tro" src="img/trophy.png" alt="" width="123" height="256"><span>Rumble Bowl</span></span></th></tr><tr>${LCOL.slice(2).map(c=>lth(c)).join('')}</tr></thead><tbody>${L.map((r,i)=>`<tr><td class="o tm"><div>${oimg(r.o,26)}<b>${nm(r.o)}</b></div></td><td>${r.n}</td><td><b>${r.tw}</b></td><td>${r.tl}</td><td><b>${pct(r.tw,r.tl)}</b></td><td>${r.w}</td><td>${r.l}</td><td>${pct(r.w,r.l)}</td><td>${r.st.toFixed(1)}</td><td>${r.pa}</td><td>${r.pw}</td><td>${r.pl}</td><td>${pct(r.pw,r.pl)}</td><td>${r.sa}</td><td><b>${r.sw}</b></td></tr>`).join('')}</tbody></table>`};
 const lead=()=>`<div class="card"><div class="scroll fs" id="lbw">${leadTable()}</div></div><p class="note">Tap any column header to sort; tap again to flip the order. Starts sorted by all-time win percentage, playoffs included. Swipe sideways for every column.</p>`;
+{const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);let cur=null;
+const hide=()=>{tip.hidden=true;cur=null};
+const show=t=>{if(cur===t){hide();return}cur=t;tip.textContent=t.dataset.tip;tip.hidden=false;const r=t.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.top-hh-8;if(y<8)y=r.bottom+8;tip.style.left=x+'px';tip.style.top=y+'px'};
+document.addEventListener('click',e=>{const t=e.target.closest('.tipt');if(t){e.preventDefault();e.stopPropagation();show(t)}else if(!e.target.closest('#tip'))hide()},true);
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tipt');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(t)}else if(e.key==='Escape')hide()});
+addEventListener('scroll',hide,{passive:true,capture:true});addEventListener('resize',hide);addEventListener('hashchange',hide)}
 document.addEventListener('click',e=>{const t=e.target.closest('.srt');if(!t)return;const k=t.dataset.k,c=LCOL.find(x=>x[0]===k);LS=LS.k===k?{k,d:-LS.d}:{k,d:c[2]?1:-1};const w=$('#lbw'),x=w.scrollLeft;w.innerHTML=leadTable();w.scrollLeft=x;w.querySelector(`.srt[data-k="${k}"]`).focus({preventScroll:true})});
 let OSEL=(()=>{try{return localStorage.getItem('rp-owner')}catch(e){return null}})();
 if(!OWN.includes(OSEL))OSEL='Kody';
@@ -680,7 +686,7 @@ const acq=x=>{const h=x.how[0],tr=x.how[1]==='T',by=x.st!==x.t&&T[x.st]?` by ${e
  return tr?`${a}<br>Traded on ${x.ad}`:a};
 const keepCell=x=>x.k==null?`<span class="cv"><span class="bd dr">${x.ks}</span></span>`:`<span class="cv"><b>$${x.k}</b>${x.ks==='Contract'?'':`<span class="bd ${x.ks==='Tag 1'?'t1':'t2'}">${x.ks}</span>`}</span>`;
 const salCell=x=>`<span class="cv"><b>$${x.sal}</b>${x.now?`<span class="bd t1">${x.now}</span>`:''}</span>`;
-const thruCell=x=>x.thru>=SEASON?`${x.thru}${x.tr?'<span class="bd tr" title="Traded">T</span>':''}`:'—';
+const thruCell=x=>x.thru>=SEASON?`${x.thru}${x.tr?'<span class="bd tr tipt" role="button" tabindex="0" aria-label="Traded: what does T mean?" data-tip="Traded. This player has been traded since his contract began. His first trade added one extra year at the same salary, already counted in this year. Later trades don\'t add more.">T</span>':''}`:'—';
 const TKEYS=Object.keys(T).sort((a,b)=>T[a].n.localeCompare(T[b].n,undefined,{sensitivity:'base'}));
 let RSEL=(()=>{try{const v=localStorage.getItem('rp-team');return T[v]?v:null}catch(e){return null}})()||TKEYS[0];
 const teamView=k=>{const L=RP.filter(x=>x.t===k).sort((a,b)=>POSO.indexOf(a.p)-POSO.indexOf(b.p)||b.sal-a.sal||a.n.localeCompare(b.n));

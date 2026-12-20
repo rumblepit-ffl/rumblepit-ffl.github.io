@@ -252,3 +252,5 @@ master `brand/favicon-rp-master.png`. Rebuild all of them with
   footnote year. Switch the sync to offseason mode (docs/data-sync.md).
 - **Each new season:** update the "2026 Season" label, `SEASON` in
   `sync/sync.py`, and `sync/baseline.json`.
+
+- The "T" (traded) badge on Team Rosters and All Contracts opens a tooltip on tap/click: any `.tipt` element with `data-tip` uses the shared `#tip` popover (closes on outside tap, scroll, route change).
