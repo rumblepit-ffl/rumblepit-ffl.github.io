@@ -1,6 +1,6 @@
-# Roster sync report — 2026-12-19 17:38 CT
+# Roster sync report — 2026-12-19 23:38 CT
 
-ESPN: 200 rostered players, 45 trades. Trade Log: 24 Applied rows matched.
+ESPN: 201 rostered players, 45 trades. Trade Log: 24 Applied rows matched.
 
 ## Needs review (0)
 
@@ -14,9 +14,9 @@ ESPN: 200 rostered players, 45 trades. Trade Log: 24 Applied rows matched.
 - Trade Log row 23 (11/19/2026 10:37:32): ESPN also shows Xavier Hutchinson to pico (acknowledged: Xavier Hutchinson to pico. Throw-in player left off the form. ESPN confirms who moved, contracts follow ESPN, and the draft $ match the league's Transactions block. Reviewed Dec 17 2026.).
 - Trade Log row 25 (11/24/2026 12:12:21): ESPN also shows Stefon Diggs to jeff (acknowledged: Stefon Diggs to jeff. Throw-in player left off the form. ESPN confirms who moved, contracts follow ESPN, and the draft $ match the league's Transactions block. Reviewed Dec 17 2026.).
 
-## Roster changes vs. the site (0)
+## Roster changes vs. the site (1)
 
-- None.
+    + Josh Williams (RB) to watson, $5 thru 2028 [F]
 
 ## Draft Budget changed: no
 
