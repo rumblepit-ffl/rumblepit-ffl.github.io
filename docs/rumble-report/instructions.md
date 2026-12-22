@@ -420,7 +420,7 @@ Unbeaten," "Marcus Shops the Top Shelf"), never generic ("Five Players to Watch"
   `<div class="k">`; headlines `h2.t1` / `h3.t2`; small all-caps subheads
   `<h4 class="sub-h">`; boxes `bx card` (plain), `bx soft` (gray), `bx hi`
   (light blue with a gold border, navy in dark mode; no pale-yellow fills, they're hard to read: Big Brain card, featured On Deck games), `bx gold` (Photo
-  Finish), `bx panel` (navy: Big Story stat grid, Playoff Line); stat rows
+  Finish), `bx panel` (navy: Playoff Line; the Big Story stat grid shows navy boxes on a gold frame); stat rows
   `<div class="stats" style="--n:4">`; team rows `.tm`; leaderboard rows `.row`;
   matchups `.mu`; chips `.tag` / `.tag soft` / `.tag ghost`; results
   `<span class="wl w">W</span>` / `wl l`; numbers `.n` (`.dim` for the loser,
