@@ -46,6 +46,19 @@ from the other location.
   `brand/favicon-rp-master.png`, built by `tools/make-favicon.py`. See
   `docs/site-build-notes.md` section 8.
 
+- Champions helmet (Kody's new art, recolored to League Blue and Gold on
+  Dec 21 2026; transparent background):
+  - Master (1450×1138): repo `brand/champions-helmet-master.png`; Drive ›
+    Branding › `champions-helmet-2026-12-21-full-size.png`.
+  - Web copy: repo `img/champ-helmet.png` (`?v=3`), used on History ›
+    Champions; Drive › Branding › `champ-helmet.png`.
+  - Previous helmet: `img/archive/champ-helmet-2026-12-16-original.png`; Drive ›
+    Logo Archive.
+- Champions script logo ("CHAMPIONS" lettered in the swoosh, built from the
+  league logo master Dec 21 2026; 3862×1452, transparent; not used on the site
+  yet): repo `brand/champions-logo-master.png`; Drive › Branding ›
+  `rumble-pit-champions-logo-full-size.png`.
+
 Older versions and the uncorrected originals are in `img/archive/` and
 Drive › Branding › Logo Archive.
 

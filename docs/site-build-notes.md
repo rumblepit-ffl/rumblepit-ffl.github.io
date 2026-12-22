@@ -227,7 +227,8 @@ All-Time Records "Rumble Bowl" column group, Owner Stats champion line).
 
 Branding: `league.png` (script logo), `rumblereport.png` (Rumble Report
 masthead, new logo Dec 18 2026 in league colors, `?v=2`; old one in `img/archive/`), `mns.jpg` (Monday Night Sweat logo), `champ-helmet.png` (champions
-helmet, `?v=2`), `feelers.jpg` (Joe's old Tittsburgh Feelers logo, used inside
+helmet, new version Dec 21 2026 in league colors, `?v=3`; master
+`brand/champions-helmet-master.png`, old one in `img/archive/`), `feelers.jpg` (Joe's old Tittsburgh Feelers logo, used inside
 older editions).
 
 Favicon and phone icons (Dec 18 2026, Kody's pick: "RP" side by side, layout 1):

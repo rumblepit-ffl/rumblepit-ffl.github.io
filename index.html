@@ -620,7 +620,7 @@ const BEST=()=>H.filter(r=>r.rk<6).sort(cmp((a,b)=>a.rk-b.rk,(a,b)=>b.w-a.w,(a,b
 const NONCH=()=>H.filter(r=>r.pf<4&&r.st<4).sort(cmp((a,b)=>b.w-a.w,(a,b)=>a.st-b.st,(a,b)=>a.l-b.l,(a,b)=>b.pf-a.pf,(a,b)=>b.y-a.y)).slice(0,5);
 const WORST=()=>H.filter(r=>r.wr<6).sort(cmp((a,b)=>a.wr-b.wr,(a,b)=>b.l-a.l,(a,b)=>b.st-a.st,(a,b)=>b.y-a.y)).slice(0,5);
 const subhead=(t,d)=>`<div class="sh"><h2>${t}</h2></div>${d?`<p class="note" style="margin:-6px 2px 12px">${d}</p>`:''}`;
-V.history=()=>`<div class="ph"><div class="wrap phh"><img class="chh" src="img/champ-helmet.png?v=2" alt="Rumble Pit Champions helmet" width="400" height="312"><div><h1>Rumble Bowl Champions</h1><p>Every Rumble Bowl since ${YEARS[YEARS.length-1]}.</p></div></div></div><div class="wrap">
+V.history=()=>`<div class="ph"><div class="wrap phh"><img class="chh" src="img/champ-helmet.png?v=3" alt="Rumble Pit Champions helmet" width="640" height="502"><div><h1>Rumble Bowl Champions</h1><p>Every Rumble Bowl since ${YEARS[YEARS.length-1]}.</p></div></div></div><div class="wrap">
 <section class="blk">${champs()}</section>
 <p class="note">Source: League History Data tab, Rumble Pit - Rosters, through the 2025 season.</p></div>`;
 V['best-worst']=()=>`<div class="ph"><div class="wrap"><h1>Best &amp; Worst</h1><p>The seasons we still talk about, for better or worse.</p></div></div><div class="wrap">
