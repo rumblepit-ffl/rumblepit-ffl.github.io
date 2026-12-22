@@ -204,7 +204,7 @@ paragraph each.
    their own bench, a streamer, two QBs from the same game). Explain why it
    looked risky, how it paid off and whether it decided the matchup. Stat row:
    the starter's points, a key stat, the edge over the obvious alternative, the
-   result. Pale-yellow card.
+   result. Light-blue card with a gold border.
 
 **3. Game Summaries**
 - One card per matchup, winner on top: logo badge, team, owner, score, W/L chip
@@ -419,7 +419,7 @@ Unbeaten," "Marcus Shops the Top Shelf"), never generic ("Five Players to Watch"
   `<section class="rs">` with an `<h2 class="rh">` title; small labels are
   `<div class="k">`; headlines `h2.t1` / `h3.t2`; small all-caps subheads
   `<h4 class="sub-h">`; boxes `bx card` (plain), `bx soft` (gray), `bx hi`
-  (gold-edged: Big Brain card, featured On Deck games), `bx gold` (Photo
+  (light blue with a gold border, navy in dark mode; no pale-yellow fills, they're hard to read: Big Brain card, featured On Deck games), `bx gold` (Photo
   Finish), `bx panel` (navy: Big Story stat grid, Playoff Line); stat rows
   `<div class="stats" style="--n:4">`; team rows `.tm`; leaderboard rows `.row`;
   matchups `.mu`; chips `.tag` / `.tag soft` / `.tag ghost`; results
