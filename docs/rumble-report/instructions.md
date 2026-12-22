@@ -126,6 +126,11 @@ then sections such as "Still In Play" and "Basically Over"), and add
 `{w:N, tag:'<NFL game>', t:'<headline>', d:'<one-line dek>'}` to the top of the
 `MNS` array.
 
+Playoff weeks: cover only the playoff games, no consolation bracket (`rr/m15.html` is
+the example). To make a Sweat take over the homepage, add `top:{...}` to its `MNS`
+entry (see `docs/site-build-notes.md`); it steps aside when that week's Rumble Report
+is published.
+
 ---
 
 ## 3. Sections, in order

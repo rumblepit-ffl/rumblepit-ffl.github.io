@@ -115,7 +115,7 @@ the `document.title` map.
 | `NFL` | Synced: player name → NFL team abbreviation |
 | `IR` | Synced: names of rostered players in their team's fantasy IR slot (ESPN roster `lineupSlotId` 21; Kody's choice over NFL injury status, Dec 20 2026). Team Rosters and All Contracts show a red "IR" badge (`.ir`, built by `irb()`) after the player tag. |
 | `ED` | Rumble Report editions, newest first: `{w, tag, t: headline, d: dek}`, plus optional homepage overrides `hd` (hero subtitle text; falls back to `d`), `g:{a,b,tag}` and `pv:{h,m:[[a,b,text,label]],byes}` / `pv:{t:{team:'text'}}` / `pv:false` |
-| `MNS` | Monday Night Sweat editions, same shape |
+| `MNS` | Monday Night Sweat editions, same shape, plus optional `top:{kick,hd,g:[a,b],tag,pv:{h,m,byes}}` = homepage takeover: while that Sweat's week is newer than `ED[0]`, it replaces the hero, score bug (live from `PO`, playoff games only) and preview cards. Publishing that week's Rumble Report hands the homepage back automatically |
 | `PUB` | Config tying `ED`/`MNS` to routes and `rr/` file prefixes |
 | `GAMES` | All results by week `[week, [[a, sa, b, sb], …]]`. Full standings (PCT, GB, PF, PA, DIFF, AVG, HIGH, LOW, STRK, LAST 5, PF RK) are computed from it. |
 | `HIST` | League history, one row per owner-season: `[owner, year, reg_w, reg_l, reg_stndg, plyf, sb_app, sb_w, plyf_app, p_w, p_l]`. `plyf`: 0 missed, 1 lost quarters, 2 lost semis, 3 runner-up, 4 champion. Derived `H` adds `tw`/`tl` (overall W-L) and a season score. |

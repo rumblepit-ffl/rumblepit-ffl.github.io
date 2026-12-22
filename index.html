@@ -487,6 +487,9 @@ const ED=[
  {w:1,tag:'The big story',t:'Marcus Goes Nuclear, League on Notice',d:'The Sandy Tiger Sharks open with 203.04 and win by 62. Caleb Williams leads the way.'}
 ];
 const MNS=[
+ {w:15,tag:'Quarterfinals Edition · Patriots at Chiefs',t:'D or Die',d:'Joe needs 18 points from the Chiefs defense to keep his season alive. Josh is done and can only watch.',
+  top:{kick:'Monday Night Sweat · Quarterfinals Edition',hd:'Joe’s season comes down to the Chiefs defense. He needs 18 points tonight, and all Josh can do is watch.',g:['josh','joe'],tag:'Quarterfinal',
+   pv:{h:'Quarterfinals · Tonight',m:[['josh','joe','Josh is done and up 17.02. Joe has the Chiefs D/ST left and needs 18 from it.','#5 vs #4'],['kevin','watson','Kevin is done and up 80.79. Watson is down to Mahomes, Kelce and a prayer.','#3 vs #6']],byes:['kody','darren']}}},
  {w:14,tag:'Steelers at Jaguars',t:'Featuring Absolutely Nothing Worth Watching',d:'MoneyMakers 94.36, Chase Me If You Cam 68.23. Pico trails by 26.13 with DK Metcalf left.'},
  {w:13,tag:'Cowboys at Seahawks',t:'One Real Sweat, Big Playoff Stakes',d:'Emmaculate Concepcion 107.42, 1-2-3 Packers 105.16, with Darnold, Smith-Njigba and Dak all still to play.'},
  {w:12,tag:'Panthers at Buccaneers',t:'Three Long Shots',d:'Kody is done at 148.35. Dave needs Bucky Irving and Tetairoa McMillan to cover 71 points.'},
@@ -534,9 +537,15 @@ const homeData=(e,D)=>{const out={g:null,pv:null},wk=(GAMES.find(g=>g[0]===e.w)|
  const tx=(e.pv&&e.pv.t)||{};m.forEach(x=>{const t=tx[x.a]||tx[x.b];if(t)x.t=t});
  if(m.length)out.pv={h:e.pv&&e.pv.h?e.pv.h:h3?h3.textContent.trim().replace(/\s+-\s+/g,' · '):`Week ${e.w+1} · Game of the week`,m,byes:by,po:by.length>0||m.some(x=>x.seeded)};
  return out};
+/* Homepage takeover: a Monday Night Sweat entry with top:{kick,hd,g:[a,b],tag,pv} leads the home page while it is newer than the latest
+   Rumble Report; publishing that week's report hands the hero back. The score bug reads the g matchup from PO, so it follows the ESPN sync. */
+const takeover=()=>{const s=MNS[0];return s.top&&s.w>ED[0].w?s:null};
+const bugH=({a,x,b,y,tag})=>`<div class="bug" aria-label="Featured score"><div class="tag">${esc(tag.toUpperCase())}</div><div class="row"><div class="t">${logo(a,112)}<div class="n">${T[a].n}</div><div class="o">${T[a].o}</div><div class="s">${f2(x)}</div></div><div class="vs">VS</div><div class="t l">${logo(b,112)}<div class="n">${T[b].n}</div><div class="o">${T[b].o}</div><div class="s">${f2(y)}</div></div></div></div>`;
+const poBug=o=>{const g=PO.r.flat().find(([a,,b])=>o.g.includes(a)&&o.g.includes(b));if(!g)return '';let [a,x,b,y,st]=g;if(y>x)[a,x,b,y]=[b,y,a,x];return bugH({a,x,b,y,tag:o.tag+(st==='final'?' · Final':st==='live'?' · Live':'')})};
+const pvH=(P,w)=>`<section class="blk"><div class="sh"><h2>${esc(P.h)}</h2>${P.po?'<a href="#playoffs">Bracket ›</a>':`<a href="#week-${w}">Full preview ›</a>`}</div><div class="grid2">${P.m.map(x=>mu(esc(x.lab),x.a,x.b,esc(x.t))).join('')}</div>${byes(P.byes)}</section>`;
 const homeFill=e=>{const f=`rr/w${e.w}.html`;const put=h=>{const D=h?new DOMParser().parseFromString(h,'text/html'):null,H=homeData(e,D),b=$('#hbug'),pv=$('#hprev');if(!b||!pv)return;
-  if(H.g){const {a,x,b:c,y,tag}=H.g;b.outerHTML=`<div class="bug" aria-label="Big Story score"><div class="tag">${esc(tag.toUpperCase())} · FINAL</div><div class="row"><div class="t">${logo(a,112)}<div class="n">${T[a].n}</div><div class="o">${T[a].o}</div><div class="s">${f2(x)}</div></div><div class="vs">VS</div><div class="t l">${logo(c,112)}<div class="n">${T[c].n}</div><div class="o">${T[c].o}</div><div class="s">${f2(y)}</div></div></div></div>`}
-  if(H.pv){const P=H.pv;pv.outerHTML=`<section class="blk"><div class="sh"><h2>${esc(P.h)}</h2>${P.po?'<a href="#playoffs">Bracket ›</a>':`<a href="#week-${e.w}">Full preview ›</a>`}</div><div class="grid2">${P.m.map(x=>mu(esc(x.lab),x.a,x.b,esc(x.t))).join('')}</div>${byes(P.byes)}</section>`}};
+  if(H.g)b.outerHTML=bugH({...H.g,tag:H.g.tag+' · FINAL'});
+  if(H.pv)pv.outerHTML=pvH(H.pv,e.w)};
  (cache[f]?Promise.resolve(cache[f]):fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>cache[f]=h)).then(put,()=>put(null))};
 
 /* GAMES: [week, [[team, pts, team, pts], ...]], leader first. */
@@ -545,11 +554,11 @@ const ORDER=Object.keys(T).sort((a,b)=>T[a].s-T[b].s);
 const table=()=>`<div class="card" style="padding:4px 10px 10px"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th><th class="hide">Status</th></tr></thead><tbody>${ORDER.map(k=>{const t=T[k];const cls=t.s<=6?'in':'';const line=t.s===6?' line':'';const c=t.s===1?'y':t.s===2?'y':t.s<=6?'p':'';return `<tr class="${cls}${line}"><td class="rk">${t.s}</td><td class="tm"><div>${logo(k,32)}<span><b>${t.n}</b><small>${t.o}</small></span></div></td><td><b>${t.r}</b></td><td>${f2(t.pf)}</td><td class="hide"><span class="cl ${c}">${t.st}</span></td></tr>`}).join('')}</tbody></table></div><p class="note">${LG.done?'Final regular-season standings':'Standings through Week '+LG.wk}. Ties broken by points scored. Gold line marks the playoff cutoff.</p>`;
 
 const V={};
-V.home=()=>{const e=ED[0];homeFill(e);return `
-<section class="hero"><div class="wrap"><div><span class="kick">Rumble Report · Week ${e.w}</span><h1>${e.t}</h1><p>${e.hd||e.d} <a class="hlk" href="#week-${e.w}">Read Week ${e.w}&nbsp;›</a></p></div>
-<div id="hbug"></div></div></section>
+V.home=()=>{const e=ED[0],s=takeover(),o=s&&s.top;if(!s)homeFill(e);return `
+<section class="hero"><div class="wrap"><div><span class="kick">${s?o.kick:`Rumble Report · Week ${e.w}`}</span><h1>${(s||e).t}</h1><p>${s?`${o.hd||s.d} <a class="hlk" href="#sweat-${s.w}">Read the Sweat&nbsp;›</a>`:`${e.hd||e.d} <a class="hlk" href="#week-${e.w}">Read Week ${e.w}&nbsp;›</a>`}</p></div>
+${s?poBug(o):'<div id="hbug"></div>'}</div></section>
 <div class="wrap">
-<div id="hprev"></div>
+${s&&o.pv?pvH({po:true,byes:[],...o.pv,m:o.pv.m.map(([a,b,t,lab])=>({a,b,t,lab}))},s.w):s?'':'<div id="hprev"></div>'}
 <section class="blk"><div class="sh"><h2>Rumble Report</h2><a href="#rumble-report">All editions ›</a></div><div class="ed one">${card(ED[0],0)}</div></section>
 <section class="blk"><div class="sh"><h2>Monday Night Sweat</h2><a href="#monday-night-sweat">All editions ›</a></div><div class="ed one">${card(MNS[0],0,0,'sweat')}</div></section>
 <section class="blk"><div class="sh"><h2>Standings</h2><a href="#standings">Full table ›</a></div>${table()}</section>
