@@ -382,7 +382,9 @@ Revise to remove AI writing patterns and make the prose feel naturally human.
 - **No antithesis/corrective constructions:** "It's not X, it's Y," "This
   isn't about X. It's about Y," "The question isn't whether X, but whether Y,"
   "Not because X, but because Y."
-- **No rule of three by default.**
+- **No rule of three by default.** Kody has flagged this habit (Dec 2026): long sentences that
+  list three names, stats or events in a row are hard to follow. Pick the one or two that matter,
+  use short sentences, and break On Deck write-ups into short paragraphs with one idea each.
 - **No parallel sentence runs** ("He has the talent. He has the opportunity. He has the matchup.").
 - **No mic-drop closers** that restate the argument.
 - **Few one-sentence paragraphs.**
