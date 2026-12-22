@@ -53,6 +53,18 @@ The Playoff Race section should:
 
 ---
 
+## ⚑ Playoff weeks (15+)
+
+Cover only the playoff games; ignore the consolation bracket completely (scores,
+awards, leaderboard, bench). `rr/w15.html` (Quarterfinals Edition) is the example.
+"The Final Four" (who's still standing, who's out, short storylines) replaces
+Standings & Outlook, and On Deck uses a `bx hi` box with seeds for each playoff game.
+Playoff scores aren't in `GAMES`; the homepage score bug reads them from `PO`. On
+the `ED` entry, `kick:'Rumble Report · Quarterfinals Edition'` replaces the hero's
+"Rumble Report · Week N" label.
+
+---
+
 ## 1. What the operator provides each week
 - **Box scores**: one full-page screenshot per matchup (6 total)
 - **League scoreboard** for the week just played

@@ -471,6 +471,7 @@ const TICK=[["FINAL · QUARTERFINAL","josh",148.11,"joe",137.09],["FINAL · QUAR
 const PO={"r":[[["josh",148.11,"joe",137.09,"final","josh"],["kevin",166.31,"watson",103.75,"final","kevin"]],[["kody",0,"josh",0,"pre",""],["darren",0,"kevin",0,"pre",""]],[]],"c":[[15,[["jeff",102.16,"brian",84.98,"final","jeff"],["dave",127.14,"marcus",92.59,"final","dave"],["pico",74.1,"craig",60.68,"final","pico"]]],[16,[["joe",0,"watson",0,"pre",""],["jeff",0,"dave",0,"pre",""],["brian",0,"pico",0,"pre",""],["marcus",0,"craig",0,"pre",""]]]]};
 /* Rumble Report editions: page body lives in rr/w<N>.html. Monday Night Sweat: rr/m<N>.html. Add new weeks at the top. */
 const ED=[
+ {w:15,kick:'Rumble Report · Quarterfinals Edition',hd:'The league’s highest-scoring team is out. Josh sends Joe home, Kevin buries Watson, and the semifinals are set.',g:{tag:'Quarterfinal'},tag:'Quarterfinals Edition · Playoff shocker',t:'Down Goes Joe!',d:'Josh knocks out the league’s highest-scoring team, Kevin rolls Watson, and the final four is set.'},
  {w:14,hd:'Kevin plays the perfect lineup, still loses to Joe, and slides to the 3 seed.',g:{tag:'Game of the year'},pv:{t:{kevin:'Kevin got the worst break of the week, and now has to avoid the upset vs a volatile MoneyMakers lineup.'}},tag:'Week 14 heartbreak',t:'Somebody Hand Kevin a Purple Drank',d:'Kevin plays a perfect lineup, scores 178.92, loses to Joe’s 208.44 and slides to the 3 seed.'},
  {w:13,tag:'Last playoff spot secured',t:'Gronky Ticket Punched!',d:'gronky punch hangs 158.42 on Kevin, the week’s high score, and Josh clinches at 8-5.'},
  {w:12,tag:'Ice cream sandwiches for everyone',t:'1-2-3 Feelers!',d:'Joe buries Watson by 58 with three starters over 30 and locks up a playoff spot.'},
@@ -513,6 +514,7 @@ const byes=ks=>ks.length?`<div class="byes">${ks.map(k=>`<div class="bye">${logo
 /* Home hero score bug + "On Deck" preview: read from the latest Rumble Report page (rr/w<N>.html).
    Bug = the Big Story game (the week's game whose final scores appear in the Big Story), else the week's top score.
    Preview = the featured On Deck matchups (Game of the Week / playoff games), first sentence of each write-up, plus byes.
+   Playoff weeks (15+) aren't in GAMES, so their scores come from the bracket (PO). kick:'...' on the ED entry replaces the hero's "Rumble Report · Week N" label.
    To override, add to that week's ED entry: g:{a:'joe',b:'kevin',tag:'Game of the year'} (any part),
    pv:{h:'Heading',m:[['joe','josh','Text','#4 vs #5'],...],byes:['kody','darren']} (replaces the preview),
    pv:{t:{kevin:'New text'},h:'Heading'} (keeps the report's matchups, changes the text for the game a listed team plays in / the heading), or pv:false to hide it. */
@@ -520,7 +522,7 @@ const LKEY=Object.fromEntries(Object.keys(T).map(k=>[T[k].l,k]));LKEY.feelers='j
 const teamOf=sd=>{const m=((sd.querySelector('img')||{src:''}).getAttribute('src')||'').match(/([a-z0-9]+)\.(jpg|png)/i),nm=((sd.querySelector('.nm')||sd).textContent||'').trim().toLowerCase();return (m&&LKEY[m[1]])||Object.keys(T).find(k=>T[k].n.toLowerCase()===nm)};
 const sent1=t=>{t=t.replace(/\s+/g,' ').trim();if(t.length<=170)return t;const m=t.match(/^.{40,}?[.!?](?=\s+[A-Z"“'‘(]|$)/);return m?m[0]:t};
 const secBy=(D,re)=>[...D.querySelectorAll('section')].find(x=>{const h=x.querySelector('h2.rh');return h&&re.test(h.textContent)});
-const homeData=(e,D)=>{const out={g:null,pv:null},wk=(GAMES.find(g=>g[0]===e.w)||[0,[]])[1],o=e.g||{};
+const homeData=(e,D)=>{const out={g:null,pv:null},wk=(GAMES.find(g=>g[0]===e.w)||[0,PO.r[e.w-15]||[]])[1],o=e.g||{};
  let gm=o.a&&o.b?wk.find(([a,,b])=>[a,b].includes(o.a)&&[a,b].includes(o.b)):null;
  if(!gm&&D){const bs=secBy(D,/big story/i),nums=bs?(bs.textContent.match(/\d+\.\d\d/g)||[]):[];let best=0;wk.forEach(g=>{const n=nums.filter(v=>v===f2(g[1])||v===f2(g[3])).length;if(n>best){best=n;gm=g}})}
  if(!gm&&wk.length)gm=wk.reduce((a,g)=>Math.max(g[1],g[3])>Math.max(a[1],a[3])?g:a);
@@ -555,7 +557,7 @@ const table=()=>`<div class="card" style="padding:4px 10px 10px"><table class="s
 
 const V={};
 V.home=()=>{const e=ED[0],s=takeover(),o=s&&s.top;if(!s)homeFill(e);return `
-<section class="hero"><div class="wrap"><div><span class="kick">${s?o.kick:`Rumble Report · Week ${e.w}`}</span><h1>${(s||e).t}</h1><p>${s?`${o.hd||s.d} <a class="hlk" href="#sweat-${s.w}">Read the Sweat&nbsp;›</a>`:`${e.hd||e.d} <a class="hlk" href="#week-${e.w}">Read Week ${e.w}&nbsp;›</a>`}</p></div>
+<section class="hero"><div class="wrap"><div><span class="kick">${s?o.kick:(e.kick||`Rumble Report · Week ${e.w}`)}</span><h1>${(s||e).t}</h1><p>${s?`${o.hd||s.d} <a class="hlk" href="#sweat-${s.w}">Read the Sweat&nbsp;›</a>`:`${e.hd||e.d} <a class="hlk" href="#week-${e.w}">Read Week ${e.w}&nbsp;›</a>`}</p></div>
 ${s?poBug(o):'<div id="hbug"></div>'}</div></section>
 <div class="wrap">
 ${s&&o.pv?pvH({po:true,byes:[],...o.pv,m:o.pv.m.map(([a,b,t,lab])=>({a,b,t,lab}))},s.w):s?'':'<div id="hprev"></div>'}
