@@ -213,8 +213,17 @@ the `document.title` map.
 Team logos (square crops that fill the circle): `roosters` (Kody), `yakkum`
 (Darren), `purpledrank` (Kevin), `packers` (Joe), `gronkypunch` (Josh),
 `moneymakers` (Watson), `concepcion` (Jeff), `gingersnaps` (Brian), `munson`
-(Dave), `tigersharks` (Marcus), `striblingwarriors` (Craig), `helmet` (Pico /
-generic). All `.jpg`.
+(Dave), `tigersharks` (Marcus), `striblingwarriors` (Craig), `chasemeifyoucam`
+(Pico); `helmet` is the generic fallback. All 192px `.jpg`.
+
+Logo source (Kody, Dec 23 2026): every team uses its logo from the ESPN league
+site, **except Munson**, which keeps the logo Kody provided. Never replace
+Munson's from ESPN. The `mTeam` view lists each team's `logo` URL. Preset logos
+(`g.espncdn.com`, SVG) download freely; custom uploads
+(`mystique-api.fantasy.espn.com`) return 401 without an ESPN sign-in, so fetch
+them from a signed-in browser page on fantasy.espn.com. The logos in use before
+this change are in `img/archive/team-logos-2026-12-23/`. When a logo changes,
+raise the `?v=` number in `logo()` in index.html.
 
 Player tags (`.ptag`, built by `ptag(pos, teamAbbr)`): a tiny NFL team logo
 plus the position after player names on Team Rosters, All Contracts and edition

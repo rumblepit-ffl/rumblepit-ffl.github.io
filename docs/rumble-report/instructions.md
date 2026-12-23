@@ -428,7 +428,7 @@ Unbeaten," "Marcus Shops the Top Shelf"), never generic ("Five Players to Watch"
 - **Logos:** `img/<key>.jpg` (`lg` small, `lg big` 44px): roosters, tigersharks,
   munson, purpledrank, striblingwarriors, moneymakers, concepcion, gingersnaps,
   gronkypunch, yakkum, packers (Joe's cheesehead; the Feelers logo is retired).
-  Chase Me If You Cam and any team without a logo use `img/helmet.jpg`.
+  chasemeifyoucam (Pico). A team without a logo uses `img/helmet.jpg`.
 - **Don't add new CSS classes or inline styles** beyond the template's
   `--n` grid counts. If a new kind of block is needed, add its styles to
   index.html's `.rr` rules and to the template in the same change.
