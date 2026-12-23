@@ -260,6 +260,8 @@ table.full .cl{font-size:10.5px;padding:3px 5px}}
 .psk b{font-size:calc(78pt*var(--s));line-height:1;color:#EDB000;transform:translateY(-.045em)}
 @supports (text-box:trim-both cap alphabetic){.psk b{text-box:trim-both cap alphabetic;transform:none}}
 .psk span{color:#FFFFFF;line-height:1.1;text-transform:uppercase}
+.psk span{text-box:trim-both cap alphabetic}
+@supports not (text-box:trim-both cap alphabetic){.psk span{transform:translateY(.08em)}}
 .champs{display:grid;gap:10px}
 @media(min-width:760px){.champs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ch{display:grid;grid-template-columns:calc(1.19in*.64) minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 14px 7px 10px}
