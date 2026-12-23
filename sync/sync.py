@@ -405,7 +405,7 @@ ROUNDS = ["Quarterfinals", "Semifinals", "Rumble Bowl"]
 TICK_ROUND = ["QUARTERFINAL", "SEMIFINAL", "RUMBLE BOWL"]
 
 
-def build_league(espn):
+def build_league(espn, now):
     """Standings (LG), regular-season results (GAMES), score ticker (TICK) and
     playoff bracket (PO) from ESPN. Returns (lg, games, tick, po, fails)."""
     s = espn["sched"]
@@ -466,7 +466,9 @@ def build_league(espn):
         if cg:
             po["c"].append([mp, cg])
 
-    # ticker: this week if anything has kicked off, otherwise last week's finals
+    # ticker: Tuesday and Wednesday show last week's finals; from Thursday morning's run
+    # through Monday, this week's games, even before kickoff (Kody, Dec 23 2026).
+    # A game that kicks off before Thursday brings the new week up early.
     def tick_for(mp):
         out = []
         for m in s["schedule"]:
@@ -482,7 +484,8 @@ def build_league(espn):
             out.append((g, lab))
         return out
     t = tick_for(cur)
-    if not any(g[4] != "pre" for g, _ in t) and cur > 1:
+    game_days = now.weekday() not in (1, 2)          # Central time; Tue = 1, Wed = 2
+    if not (t and game_days) and not any(g[4] != "pre" for g, _ in t) and cur > 1:
         t = tick_for(cur - 1)
     tick = [[("FINAL · " if g[4] == "final" else "LIVE · " if g[4] == "live" else "UPCOMING · ") + lab,
              g[0], g[1], g[2], g[3]] for g, lab in t]
@@ -626,7 +629,7 @@ def main():
     dtx_changed = json.dumps(dtx, sort_keys=True) != json.dumps(old_dtx, sort_keys=True)
     now = datetime.now(CT)
     sync_at = f"{now.strftime('%b')} {now.day}, {now.year} · {now.strftime('%I:%M %p').lstrip('0')} CT"
-    lg, games, tick, po, lfails = build_league(espn)
+    lg, games, tick, po, lfails = build_league(espn, now)
     lchanges = diff_league(html, lg, games, tick, po)
 
     lnew, lwait, lnotes, lstate = check_logos(espn, f"{now.month}/{now.day}/{now.strftime('%y')}")

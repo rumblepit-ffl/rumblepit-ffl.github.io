@@ -21,8 +21,8 @@ whether the result is safe to publish. Every push to `main` goes live to the lea
    the draft $ in those rows. Track draft $ only, never FAAB.
 5. Pulls standings and every matchup from ESPN: records, points for, seeds and
    status (`LG`), every finished regular-season week (`GAMES`), the homepage
-   score ticker (`TICK`: this week's games once any have kicked off, otherwise
-   last week's finals; in the playoffs, winners-bracket games only, no consolation
+   score ticker (`TICK`: last week's finals on Tuesday and Wednesday, then this
+   week's games from Thursday morning's run through Monday, or sooner if one kicks off early; in the playoffs, winners-bracket games only, no consolation
    games) and the playoff and consolation brackets (`PO`, with
    scores; rounds ESPN hasn't set yet show as "Quarterfinal winner" etc.).
 6. With `--write`, rewrites `ROS`, `NFL`, `IR`, `DTX`, `LG`, `GAMES`, `TICK`, `PO` and

@@ -514,7 +514,7 @@ const logo=(k,z)=>`<img class="lg" src="img/${T[k].l}.jpg?v=2" width="${z}" heig
 const f2=n=>n.toFixed(2);
 const upd=()=>`<p class="upd"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg>Updated ${SYNC_AT}</p>`;
 
-$('#ticker').innerHTML=TICK.map(([h,a,as,b,bs])=>`<div class="tk"><div class="h">${/^LIVE\b/.test(h)?LIVE+h.replace(/^LIVE\b/,''):h}</div><div class="r">${logo(a,22)}<span class="tn">${T[a].n}</span><b>${f2(as)}</b></div><div class="r l">${logo(b,22)}<span class="tn">${T[b].n}</span><b>${f2(bs)}</b></div></div>`).join('');
+$('#ticker').innerHTML=TICK.map(([h,a,as,b,bs])=>`<div class="tk"><div class="h">${/^LIVE\b/.test(h)?LIVE+h.replace(/^LIVE\b/,''):h}</div><div class="r">${logo(a,22)}<span class="tn">${T[a].n}</span><b>${f2(as)}</b></div><div class="r${/^UPCOMING/.test(h)?'':' l'}">${logo(b,22)}<span class="tn">${T[b].n}</span><b>${f2(bs)}</b></div></div>`).join('');
 const fitTk=()=>document.querySelectorAll('#ticker .tn').forEach(e=>{let z=15;e.style.fontSize='';while(e.scrollWidth>e.clientWidth&&z>11){z-=.5;e.style.fontSize=z+'px'}});fitTk();document.fonts&&document.fonts.ready.then(fitTk);
 
 const card=(e,i,_,r='week')=>`<a class="card ec${i===0?' new':''}${r==='sweat'?' sw':''}" href="#${r}-${e.w}"><div class="wk"><small>WEEK</small><b>${e.w}</b></div><div><div class="tg">${e.tag}</div><h3>${e.t}</h3><p>${e.d}</p></div></a>`;

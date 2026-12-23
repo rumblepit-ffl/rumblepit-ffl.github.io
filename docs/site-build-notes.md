@@ -206,6 +206,7 @@ the `document.title` map.
 - Page headers (`.ph`): navy band with gold bottom rule, uppercase condensed
   h1, light subtitle. Section subheads: bold condensed with a gold accent bar.
   Cards: white/dark rounded panels.
+- Score ticker switches to the new week with Thursday morning's sync (last week's finals show Tuesday and Wednesday); upcoming games show 0.00 with neither team grayed.
 - Score ticker (home only): names auto-shrink (15px down to 11px) to fit 196px cards.
 - Live games: ticker headers starting "LIVE" and bracket games with status `live` show the `LIVE` marker (`.lv`: red text plus a pulsing red dot `.ld`, color `--live`; the pulse stops for reduced-motion users). Red is used only for this. Upcoming/Final stay gray.
 - Roster tables (`.ro`): header and cell side padding match (6px; 3px on phones) so headers line up with values. The Signed thru column (`.thr`) keeps 24px right padding, and the traded "T" badge sits absolutely in that space, so years line up with or without it. On All Contracts the sort arrow sits above right-aligned labels, not beside them.
