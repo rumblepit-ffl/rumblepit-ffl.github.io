@@ -1,0 +1,39 @@
+{
+ "pico": {
+  "url": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/a0e1f160-c702-11f1-b70e-3b79d16938b9"
+ },
+ "kody": {
+  "url": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/1fba9e80-9c40-11f1-9b94-67d561221a90"
+ },
+ "marcus": {
+  "url": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/5868a4f0-abfb-11f1-9afc-5feb43d211a1"
+ },
+ "dave": {
+  "url": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/29075630-9c41-11f1-bf02-4fad1e4a2328",
+  "keep": true
+ },
+ "kevin": {
+  "url": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/e25bc9a0-ab22-11f1-a12f-2b44c2a1875d"
+ },
+ "craig": {
+  "url": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/e1d82600-abb7-11f1-b3fa-cd9add676ca8"
+ },
+ "watson": {
+  "url": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/9d648570-ac5e-11f1-8623-4f919cfbc4d9"
+ },
+ "jeff": {
+  "url": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/11fdb270-ab48-11f1-bc05-dd37ff031f6c"
+ },
+ "brian": {
+  "url": "https://g.espncdn.com/lm-static/logo-packs/ffl/1stStringAllStars-SportsManias/burrow-01.svg"
+ },
+ "josh": {
+  "url": "https://g.espncdn.com/lm-static/ffl/images/default_logos/8.svg"
+ },
+ "darren": {
+  "url": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/60b50510-9cd1-11f1-a729-bd2399ba10fc"
+ },
+ "joe": {
+  "url": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/4c4c5df0-ef63-11f1-b3d6-bd69ff36175c"
+ }
+}

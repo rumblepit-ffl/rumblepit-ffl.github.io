@@ -29,6 +29,8 @@ whether the result is safe to publish. Every push to `main` goes live to the lea
    `SYNC_AT` in `index.html` on **every** run, and writes `sync/report.md`.
    `SYNC_AT` is the "Updated …" line at the top of Rosters, All Contracts,
    Draft Budget, Standings and Playoffs, so it always shows when the sync last ran.
+7. Compares each team's ESPN logo address with `logos.json` and lists changes under
+   **Team logos**. It never changes a logo: custom uploads need an ESPN sign-in.
 
 It never guesses quietly. Anything uncertain lands under **Needs review**.
 
@@ -61,9 +63,13 @@ It never guesses quietly. Anything uncertain lands under **Needs review**.
 6. `python3 sync/sync.py --trade-log sync/trade_log.csv --write`, check the
    Rosters, All Contracts, Draft Budget, Standings and Playoffs pages and the
    homepage ticker at 390px in a headless browser, then commit `index.html`,
-   `sync/report.md` and any `sync/overrides.json` change, and push `main`.
+   `sync/report.md`, `sync/logos.json` and any `sync/overrides.json` change, and push `main`.
    Push on every run, even with no roster changes: the "Updated" time and the
    scores change on every run. Commit message: `Sync <date>: <n> roster changes`.
+   **Logo changes:** always tell Kody, near the top of the message, when the
+   report lists a NEW logo change: the team, the owner and the new logo's link,
+   and that he can update it by asking Claude in the Claude app. While one is
+   "Still waiting", keep a one-line reminder. Don't try to update logos in this run.
 7. Message Kody only when something needs him (open review items, a failed
    check, a run that couldn't finish). Quiet runs need no message, and an open
    item an earlier run already reported isn't repeated unless it changed.
@@ -80,8 +86,19 @@ Never commit `sync/trade_log.csv` (it has email addresses; the repo is public).
 |---|---|---|
 | `baseline.json` | Keepers' base salary, contract start, traded flag (from the Team Rosters tab), each team's carryover draft $ | Offseason, after keepers are set |
 | `overrides.json` | Judgment calls, each with a `why` | The daily run, when it resolves a flag |
+| `logos.json` | The ESPN logo address each site logo came from; `pending` = changed on ESPN, not yet on the site; `keep` = site logo doesn't follow ESPN (Munson) | Every run; and whoever updates a logo |
 | `report.md` | Last run's report | Every run |
 | `trade_log.csv` | Trade Log tab export | Every run (git-ignored) |
+
+## Updating a team logo (when Kody asks)
+
+1. Get the new image from the address in `logos.json` (`pending`). Custom uploads
+   need a signed-in ESPN page in Kody's browser; see `docs/site-build-notes.md`, section 8.
+2. Copy the old `img/<team>.jpg` to `img/archive/`, save the new one at 192 x 192 (sRGB
+   JPEG), and raise the `?v=` number in `logo()` in `index.html`.
+3. In `logos.json`, set that team's `url` to the new address and remove `pending` and `since`.
+
+Munson (`dave`) keeps the logo Kody provided; never replace it from ESPN.
 
 ## Offseason
 

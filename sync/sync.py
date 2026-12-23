@@ -21,6 +21,7 @@ Files:
                        per-player fixes, items to ignore. Every entry has a "why".
   sync/trade_log.csv   the "Trade Log" tab of the Rumble Pit - Rosters sheet,
                        exported fresh before each run (not committed).
+  sync/logos.json      the ESPN logo address each site logo came from, to spot changes.
   sync/report.md       what changed and what needs review (committed each run).
 """
 import argparse, csv, difflib, http.client, json, re, sys, time, unicodedata, urllib.request
@@ -523,6 +524,33 @@ def diff_league(html, lg, games, tick, po):
     return out
 
 
+# ---------------------------------------------------------------- team logos
+def check_logos(espn, today):
+    """Compare each team's ESPN logo address with the one the site's logo came
+    from (sync/logos.json). Only reports: the images themselves need an ESPN
+    sign-in, so Kody has them updated through the Claude app.
+    Returns (new changes, changes already reported, notes, updated logos.json)."""
+    state = load_json(SYNC / "logos.json", {})
+    new, waiting, notes = [], [], []
+    for t in espn["league"]["teams"]:
+        k, url, name = TEAM_KEY[t["id"]], (t.get("logo") or "").strip(), t["name"].strip()
+        s = state.get(k)
+        if not url or s is None:
+            notes.append(f"{name} ({k}): couldn't check the logo ({'none listed on ESPN' if not url else 'no entry in sync/logos.json'}).")
+            continue
+        if url == s["url"]:
+            s.pop("pending", None); s.pop("since", None)     # never changed, or changed back
+        elif s.get("keep"):                                  # site logo doesn't follow ESPN: say so once
+            new.append(f"**{name}** ({k}) changed its ESPN logo: {url} . No action needed: the site keeps the logo Kody provided.")
+            s["url"] = url
+        elif url == s.get("pending"):
+            waiting.append(f"**{name}** ({k}), changed {s['since']}: {url}")
+        else:
+            new.append(f"**{name}** ({k}) changed its ESPN logo: {url} . The site still shows the old one.")
+            s["pending"], s["since"] = url, today
+    return new, waiting, notes, state
+
+
 # ---------------------------------------------------------------- index.html
 def js_line(name, value):
     return f"const {name}={json.dumps(value, ensure_ascii=False, separators=(',', ':'))};"
@@ -601,6 +629,8 @@ def main():
     lg, games, tick, po, lfails = build_league(espn)
     lchanges = diff_league(html, lg, games, tick, po)
 
+    lnew, lwait, lnotes, lstate = check_logos(espn, f"{now.month}/{now.day}/{now.strftime('%y')}")
+
     rep = [f"# Roster sync report — {now.strftime('%Y-%m-%d %H:%M')} CT", "",
            f"ESPN: {len(ros)} rostered players ({len(ir)} in IR slots), {len(trades)} trades. "
            f"Trade Log: {'not provided' if log is None else f'{len(matched)} Applied rows matched'}.", "",
@@ -610,7 +640,10 @@ def main():
           ["", f"## Draft Budget changed: {'yes' if dtx_changed else 'no'}", ""] + \
           [f"## Standings, playoffs and scores ({len(lchanges)})", "",
            f"Regular season: {lg['wk']} of {espn['sched']['settings']['scheduleSettings']['matchupPeriodCount']} weeks final. Ticker: {tick[0][0] if tick else 'empty'}.", ""] + \
-          ([f"- {c}" for c in lchanges] or ["- No change."]) + [""]
+          ([f"- {c}" for c in lchanges] or ["- No change."]) + \
+          ["", f"## Team logos: {len(lnew)} new change(s), {len(lwait)} waiting to be updated", ""] + \
+          ([f"- NEW: {c}" for c in lnew] + [f"- Still waiting: {c}" for c in lwait] + [f"- {c}" for c in lnotes]
+           or ["- No change."]) + [""]
     (SYNC / "report.md").write_text("\n".join(rep) + "\n")
 
     # Hard sanity checks: refuse to write if the data looks broken.
@@ -645,8 +678,9 @@ def main():
         if n != 1:
             raise SystemExit("could not find SYNC_AT in index.html")
         (ROOT / "index.html").write_text(html)
+        (SYNC / "logos.json").write_text(json.dumps(lstate, indent=1) + "\n")
     print("\n".join(rep))
-    print(f"\nRESULT changes={len(changes)} dtx_changed={dtx_changed} league_changes={len(lchanges)} warnings={len(warn)} wrote={bool(args.write)}")
+    print(f"\nRESULT changes={len(changes)} dtx_changed={dtx_changed} league_changes={len(lchanges)} logo_changes={len(lnew)} logos_waiting={len(lwait)} warnings={len(warn)} wrote={bool(args.write)}")
 
 
 if __name__ == "__main__":

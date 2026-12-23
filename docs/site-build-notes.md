@@ -89,7 +89,8 @@ them in node).
 
 **Routes** (hash-based, `render()` picks `V[route]`). Nav order: Home, News,
 Rosters, 2026 Season, History. Footer links use the same order, plus
-"Submit a Trade ↗" (Watson's Trade Submissions form).
+"Submit a Trade ↗" (Watson's Trade Submissions form). In the Rosters sub-bar it
+sits second, right after Team Rosters (Kody, Dec 23 2026).
 
 | Top nav | data-s | Sub-tabs (route) |
 |---|---|---|
@@ -222,7 +223,9 @@ Munson's from ESPN. The `mTeam` view lists each team's `logo` URL. Preset logos
 (`g.espncdn.com`, SVG) download freely; custom uploads
 (`mystique-api.fantasy.espn.com`) return 401 without an ESPN sign-in, so fetch
 them from a signed-in browser page on fantasy.espn.com. The logos in use before
-this change are in `img/archive/team-logos-2026-12-23/`. When a logo changes,
+this change are in `img/archive/team-logos-2026-12-23/`. The daily sync tells
+Kody when an owner changes a logo on ESPN; steps to update one are in
+`sync/README.md`. When a logo changes,
 raise the `?v=` number in `logo()` in index.html.
 
 Player tags (`.ptag`, built by `ptag(pos, teamAbbr)`): a tiny NFL team logo
