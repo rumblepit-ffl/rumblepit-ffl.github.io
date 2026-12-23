@@ -1,4 +1,4 @@
-# Roster sync report — 2026-12-22 17:38 CT
+# Roster sync report — 2026-12-22 23:38 CT
 
 ESPN: 200 rostered players (22 in IR slots), 45 trades. Trade Log: 24 Applied rows matched.
 
