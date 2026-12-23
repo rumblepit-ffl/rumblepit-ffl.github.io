@@ -184,7 +184,9 @@ the `document.title` map.
   a `.navw` wrapper with `margin-left:12px` to clear the slant (logo padding tightened Dec 18 2026: panel `--lx + 36px`, slash at `--lx - 5px`, logo `margin-left:-6px`; desktop `margin-left:8px`, panel `--lx + 28px`). `.navw` also
   holds two scroll-hint buttons (`.nvh.l` / `.nvh.r`), shown via `.cl` / `.cr`
   only when the menu can scroll that way. Nav scrolls sideways. Sub-tabs are
-  short pills on a blue bar.
+  short pills on a blue bar. All four sub-bars have the same ‹ › hints (Dec 23
+  2026, classes on `.sub`, shared `hint()` script), and `render()` scrolls the
+  current sub-tab into view. A new sub-bar needs the two `.nvh` buttons.
 - League logo `img/league.png` uses the site gold #FCBA02 outline (referenced
   as `league.png?v=2`).
 - League logo replaced Dec 18 2026 with Kody's new redraw: `img/league.png?v=3`
