@@ -629,15 +629,14 @@ const sticker=y=>{const k=STK[y];return `<div class="psk" role="img" aria-label=
 const champs=()=>`<div class="champs">${YEARS.map(y=>{const c=H.find(r=>r.y===y&&r.pf===4)||XCH[y],u=H.find(r=>r.y===y&&r.pf===3);
  return `<div class="card ch">${sticker(y)}<div><div class="w">${c?`<span>${nm(c.o)}${sd(c)}</span>`:'<span class="none">Champion not in the league records</span>'}</div>
  ${u?`<div class="l"><span class="tag2">Runner-up</span><span>${nm(u.o)}${sd(u)}</span></div>`:''}</div>${c&&c.tw!=null?`<span class="rec">${c.tw}-${c.tl}</span>`:''}</div>`}).join('')}</div>
- <p class="note">Small numbers are each team's regular-season seed. The record is the champion's overall record that season, playoffs included. Missing details are seasons that aren't in the League History Data tab.</p>`;
+ <p class="note">Small numbers are each team's regular-season seed. The record is the champion's overall record that season, playoffs included. Missing details are seasons for which there is no recorded historical data.</p>`;
 const seasonTable=(rows,cols)=>`<div class="card"><div class="scroll fs"><table class="st hx otab num sea"><thead><tr><th class="o">Owner</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td class="o tm"><div>${oimg(r.o,26)}<b>${nm(r.o)}</b></div></td>${cols.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
 const BEST=()=>H.filter(r=>r.rk<6).sort(cmp((a,b)=>a.rk-b.rk,(a,b)=>b.w-a.w,(a,b)=>a.st-b.st,(a,b)=>b.y-a.y)).slice(0,7);
 const NONCH=()=>H.filter(r=>r.pf<4&&r.st<4).sort(cmp((a,b)=>b.w-a.w,(a,b)=>a.st-b.st,(a,b)=>a.l-b.l,(a,b)=>b.pf-a.pf,(a,b)=>b.y-a.y)).slice(0,5);
 const WORST=()=>H.filter(r=>r.wr<6).sort(cmp((a,b)=>a.wr-b.wr,(a,b)=>b.l-a.l,(a,b)=>b.st-a.st,(a,b)=>b.y-a.y)).slice(0,5);
 const subhead=(t,d)=>`<div class="sh"><h2>${t}</h2></div>${d?`<p class="note" style="margin:-6px 2px 12px">${d}</p>`:''}`;
 V.history=()=>`<div class="ph"><div class="wrap phh"><img class="chh" src="img/champ-helmet.png?v=3" alt="Rumble Pit Champions helmet" width="640" height="502"><div><h1>Rumble Bowl Champions</h1><p>Every Rumble Bowl since ${YEARS[YEARS.length-1]}.</p></div></div></div><div class="wrap">
-<section class="blk">${champs()}</section>
-<p class="note">Source: League History Data tab, Rumble Pit - Rosters, through the 2025 season.</p></div>`;
+<section class="blk">${champs()}</section></div>`;
 V['best-worst']=()=>`<div class="ph"><div class="wrap"><h1>Best &amp; Worst</h1><p>The seasons we still talk about, for better or worse.</p></div></div><div class="wrap">
 <section class="blk">${subhead('Best seasons of all-time','Ranked on wins, Rumble Bowl trips and titles, seed and win percentage.')}${seasonTable(BEST(),[['Year',r=>r.y],['OVR W-L',r=>`<b>${r.tw}-${r.tl}</b>`],['OVR %',r=>pct(r.tw,r.tl)],['Seed',r=>r.st],['Finish',r=>fin(r.pf)],['Reg W-L',r=>`${r.w}-${r.l}`],['Reg %',r=>pct(r.w,r.l)],['PLYF W-L',r=>`${r.pw}-${r.pl}`]])}</section>
 <section class="blk">${subhead('Best teams to not win the title','Top teams that came up short.')}${seasonTable(NONCH(),[['Year',r=>r.y],['W-L',r=>`<b>${r.w}-${r.l}</b>`],['Win %',r=>pct(r.w,r.l)],['Seed',r=>r.st],['Finish',r=>fin(r.pf)]])}</section>
