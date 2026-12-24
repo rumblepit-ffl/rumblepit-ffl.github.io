@@ -1,4 +1,4 @@
-# Roster sync report — 2026-12-24 11:38 CT
+# Roster sync report — 2026-12-24 17:38 CT
 
 ESPN: 199 rostered players (21 in IR slots), 45 trades. Trade Log: 24 Applied rows matched.
 
@@ -14,14 +14,10 @@ ESPN: 199 rostered players (21 in IR slots), 45 trades. Trade Log: 24 Applied ro
 - Trade Log row 23 (11/19/2026 10:37:32): ESPN also shows Xavier Hutchinson to pico (acknowledged: Xavier Hutchinson to pico. Throw-in player left off the form. ESPN confirms who moved, contracts follow ESPN, and the draft $ match the league's Transactions block. Reviewed Dec 17 2026.).
 - Trade Log row 25 (11/24/2026 12:12:21): ESPN also shows Stefon Diggs to jeff (acknowledged: Stefon Diggs to jeff. Throw-in player left off the form. ESPN confirms who moved, contracts follow ESPN, and the draft $ match the league's Transactions block. Reviewed Dec 17 2026.).
 
-## Roster changes vs. the site (6)
+## Roster changes vs. the site (2)
 
-    + Joey Slye (K) to darren, $5 thru 2028 [F]
-    + Texans D/ST (D/ST) to darren, $5 thru 2028 [F]
-    + Emanuel Wilson (RB) to jeff, $5 thru 2028 [F]
-    - Cairo Santos off darren
-    - Steelers D/ST off darren
-    - Jaylen Wright off jeff
+    + Jason Myers (K) to craig, $5 thru 2028 [F]
+    - Drew Stevens off craig
 
 ## Draft Budget changed: no
 
