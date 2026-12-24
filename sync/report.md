@@ -1,4 +1,4 @@
-# Roster sync report — 2026-12-24 05:38 CT
+# Roster sync report — 2026-12-24 11:38 CT
 
 ESPN: 199 rostered players (21 in IR slots), 45 trades. Trade Log: 24 Applied rows matched.
 
@@ -16,20 +16,20 @@ ESPN: 199 rostered players (21 in IR slots), 45 trades. Trade Log: 24 Applied ro
 
 ## Roster changes vs. the site (6)
 
-    + Cairo Santos (K) to darren, $5 thru 2028 [F]
-    + Samaje Perine (RB) to kevin, $7 thru 2028 [W]
-    + Khalil Shakir (WR) to kody, $5 thru 2028 [W]
-    + Tommy Tremble (TE) to kody, $5 thru 2028 [W]
-    - Chig Okonkwo off kody
-    - Jaylen Warren off kody
+    + Joey Slye (K) to darren, $5 thru 2028 [F]
+    + Texans D/ST (D/ST) to darren, $5 thru 2028 [F]
+    + Emanuel Wilson (RB) to jeff, $5 thru 2028 [F]
+    - Cairo Santos off darren
+    - Steelers D/ST off darren
+    - Jaylen Wright off jeff
 
 ## Draft Budget changed: no
 
-## Standings, playoffs and scores (1)
+## Standings, playoffs and scores (0)
 
 Regular season: 14 of 14 weeks final. Ticker: UPCOMING · SEMIFINAL.
 
-- score ticker: UPCOMING · SEMIFINAL
+- No change.
 
 ## Team logos: 0 new change(s), 0 waiting to be updated
 
