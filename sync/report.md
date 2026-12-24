@@ -1,6 +1,6 @@
-# Roster sync report — 2026-12-23 23:38 CT
+# Roster sync report — 2026-12-24 05:38 CT
 
-ESPN: 197 rostered players (21 in IR slots), 45 trades. Trade Log: 24 Applied rows matched.
+ESPN: 199 rostered players (21 in IR slots), 45 trades. Trade Log: 24 Applied rows matched.
 
 ## Needs review (0)
 
@@ -14,17 +14,22 @@ ESPN: 197 rostered players (21 in IR slots), 45 trades. Trade Log: 24 Applied ro
 - Trade Log row 23 (11/19/2026 10:37:32): ESPN also shows Xavier Hutchinson to pico (acknowledged: Xavier Hutchinson to pico. Throw-in player left off the form. ESPN confirms who moved, contracts follow ESPN, and the draft $ match the league's Transactions block. Reviewed Dec 17 2026.).
 - Trade Log row 25 (11/24/2026 12:12:21): ESPN also shows Stefon Diggs to jeff (acknowledged: Stefon Diggs to jeff. Throw-in player left off the form. ESPN confirms who moved, contracts follow ESPN, and the draft $ match the league's Transactions block. Reviewed Dec 17 2026.).
 
-## Roster changes vs. the site (0)
+## Roster changes vs. the site (6)
 
-- None.
+    + Cairo Santos (K) to darren, $5 thru 2028 [F]
+    + Samaje Perine (RB) to kevin, $7 thru 2028 [W]
+    + Khalil Shakir (WR) to kody, $5 thru 2028 [W]
+    + Tommy Tremble (TE) to kody, $5 thru 2028 [W]
+    - Chig Okonkwo off kody
+    - Jaylen Warren off kody
 
 ## Draft Budget changed: no
 
-## Standings, playoffs and scores (0)
+## Standings, playoffs and scores (1)
 
-Regular season: 14 of 14 weeks final. Ticker: FINAL · QUARTERFINAL.
+Regular season: 14 of 14 weeks final. Ticker: UPCOMING · SEMIFINAL.
 
-- No change.
+- score ticker: UPCOMING · SEMIFINAL
 
 ## Team logos: 0 new change(s), 0 waiting to be updated
 
