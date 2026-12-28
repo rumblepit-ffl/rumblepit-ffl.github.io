@@ -143,6 +143,17 @@ the example). To make a Sweat take over the homepage, add `top:{...}` to its `MN
 entry (see `docs/site-build-notes.md`); it steps aside when that week's Rumble Report
 is published.
 
+**Sweat status boxes** (Kody's pick, Dec 28 2026; `rr/m16.html` is the example, and it
+replaces the older "X needs [TAG] 00.00" row, which read as one garbled sentence).
+Under each game's two team rows:
+- **Still in play:** a `bx hi` box with a `<div class="k">` heading (e.g. "ALL TO PLAY
+  FOR", "LONG SHOT"), then a two-tile `<div class="stats" style="--n:2">`: what the
+  trailing owner needs ("Kody needs from Goff") beside the projection of who's left.
+- **Decided:** a `bx soft` box with a `k` heading (e.g. "TICKET PUNCHED") and one or two
+  sentences, the first in bold. The lead goes in the sentence. No big number.
+- Never put a tag or chip in the middle of a line that has to be read across.
+- Don't repeat the needed number in the stat row under the headline.
+
 ---
 
 ## 3. Sections, in order
