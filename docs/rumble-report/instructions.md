@@ -152,7 +152,8 @@ Under each game's two team rows:
 - **Decided:** a `bx soft` box with a `k` heading (e.g. "TICKET PUNCHED") and one or two
   sentences, the first in bold. The lead goes in the sentence. No big number.
 - Never put a tag or chip in the middle of a line that has to be read across.
-- Don't repeat the needed number in the stat row under the headline.
+- Lead the stat row under the headline with the needed number too, next to the player's
+  track record. Kody likes seeing them side by side.
 
 ---
 
