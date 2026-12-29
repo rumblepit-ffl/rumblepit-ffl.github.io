@@ -241,6 +241,11 @@ Rumble Bowl heading: `rumble-bowl-2026.png` (wide block logo), class `.rbl`, ove
 the final on Playoffs. Replaced the trophy + text heading Dec 28 2026. Swap in a
 new year's version each season.
 
+Champions page header (Dec 28 2026): helmet, then `rumble-bowl.png` (wide block
+logo with the star, blue letters; Kody chose it over a white-letter version) with
+white "CHAMPIONS" under it. The word is an inline SVG using `textLength`, so it
+always spans the logo's width. Class `.rbc`. No subtitle.
+
 Trophy icon: `trophy.png`, class `.tro` (the
 All-Time Records "Rumble Bowl" column group, Owner Stats champion line).
 

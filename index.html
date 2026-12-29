@@ -252,9 +252,9 @@ table.full .cl{font-size:10.5px;padding:3px 5px}}
 .ed.one{grid-template-columns:minmax(0,1fr)}
 .hx td,.hx th{white-space:nowrap}
 @media(max-width:600px){.st.hx td,.st.hx th{padding:8px 5px;font-size:14px}.st.hx th{font-size:11.5px;letter-spacing:.03em}.st.hx td.o .lg{width:22px;height:22px}.st.hx td.o div{gap:6px}.st.hx .fin{font-size:11px;padding:3px 5px;letter-spacing:.02em}}
-.phh{display:flex;align-items:center;gap:14px}.phh h1{line-height:.95}
-.chh{height:clamp(64px,19vw,96px);width:auto;flex:none;filter:drop-shadow(0 0 1px rgb(255 255 255/.8)) drop-shadow(0 0 5px rgb(255 255 255/.32)) drop-shadow(0 2px 4px rgb(0 0 0/.18))}
-@media(max-width:699px){.chh{height:clamp(86px,26vw,110px);margin-left:-10px}.phh{gap:8px}.phh p{white-space:nowrap;font-size:clamp(13px,4vw,16px)}}
+.phh{display:flex;align-items:center;gap:14px}.ph .rbc{flex:1;min-width:0;max-width:400px;margin:0;line-height:0;font-size:0}.rbc img,.rbc svg{display:block;width:100%;height:auto}.rbc svg{margin-top:5%}.rbc text{font:800 236px "Barlow Condensed",sans-serif;fill:#fff}
+.chh{height:140px;width:auto;flex:none;filter:drop-shadow(0 0 1px rgb(255 255 255/.8)) drop-shadow(0 0 5px rgb(255 255 255/.32)) drop-shadow(0 2px 4px rgb(0 0 0/.18))}
+@media(max-width:699px){.chh{height:clamp(86px,26vw,110px);margin-left:-10px}.phh{gap:8px}}
 .psk{--s:.64;width:calc(1.19in*var(--s));height:calc(1.19in*var(--s));border-radius:50%;overflow:hidden;background:#00467A;border:.75pt solid #00467A;display:grid;place-items:center;text-align:center;flex:none}
 .psk>*{grid-area:1/1;font-family:"Bahnschrift SemiCondensed",Bahnschrift,"Barlow Condensed",sans-serif;font-stretch:semi-condensed;font-weight:700;white-space:nowrap}
 .psk b{font-size:calc(78pt*var(--s));line-height:1;color:#EDB000;transform:translateY(-.045em)}
@@ -639,7 +639,7 @@ const BEST=()=>H.filter(r=>r.rk<6).sort(cmp((a,b)=>a.rk-b.rk,(a,b)=>b.w-a.w,(a,b
 const NONCH=()=>H.filter(r=>r.pf<4&&r.st<4).sort(cmp((a,b)=>b.w-a.w,(a,b)=>a.st-b.st,(a,b)=>a.l-b.l,(a,b)=>b.pf-a.pf,(a,b)=>b.y-a.y)).slice(0,5);
 const WORST=()=>H.filter(r=>r.wr<6).sort(cmp((a,b)=>a.wr-b.wr,(a,b)=>b.l-a.l,(a,b)=>b.st-a.st,(a,b)=>b.y-a.y)).slice(0,5);
 const subhead=(t,d)=>`<div class="sh"><h2>${t}</h2></div>${d?`<p class="note" style="margin:-6px 2px 12px">${d}</p>`:''}`;
-V.history=()=>`<div class="ph"><div class="wrap phh"><img class="chh" src="img/champ-helmet.png?v=3" alt="Rumble Pit Champions helmet" width="640" height="502"><div><h1>Rumble Bowl Champions</h1><p>Every Rumble Bowl since ${YEARS[YEARS.length-1]}.</p></div></div></div><div class="wrap">
+V.history=()=>`<div class="ph"><div class="wrap phh"><img class="chh" src="img/champ-helmet.png?v=3" alt="Rumble Pit Champions helmet" width="640" height="502"><h1 class="rbc"><img src="img/rumble-bowl.png" alt="Rumble Bowl" width="1200" height="171"><svg viewBox="0 0 1200 172" role="img" aria-label="Champions"><text x="1" y="166" textLength="1198" lengthAdjust="spacing">CHAMPIONS</text></svg></h1></div></div><div class="wrap">
 <section class="blk">${champs()}</section></div>`;
 V['best-worst']=()=>`<div class="ph"><div class="wrap"><h1>Best &amp; Worst</h1><p>The seasons we still talk about, for better or worse.</p></div></div><div class="wrap">
 <section class="blk">${subhead('Best seasons of all-time','Ranked on wins, Rumble Bowl trips and titles, seed and win percentage.')}${seasonTable(BEST(),[['Year',r=>r.y],['OVR W-L',r=>`<b>${r.tw}-${r.tl}</b>`],['OVR %',r=>pct(r.tw,r.tl)],['Seed',r=>r.st],['Finish',r=>fin(r.pf)],['Reg W-L',r=>`${r.w}-${r.l}`],['Reg %',r=>pct(r.w,r.l)],['PLYF W-L',r=>`${r.pw}-${r.pl}`]])}</section>

@@ -83,7 +83,8 @@ from the other location.
   `6d710185…b67986c`.
 - Rumble Bowl generic logos (no year; League Gold star with a white outline in
   the football, tilted 42.6° to match its tip-to-tip angle; Dec 28 2026). Use
-  for any season or all-time items. None used on the site yet:
+  for any season or all-time items. The wide block one is in the Champions page
+  header (web copy, 1200×171: repo `img/rumble-bowl.png`):
 
   | Layout | Repo `brand/` | Drive › Branding | SHA-256 |
   |---|---|---|---|
