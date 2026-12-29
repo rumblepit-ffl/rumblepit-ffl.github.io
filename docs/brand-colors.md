@@ -58,7 +58,7 @@ from the other location.
   league logo master Dec 21 2026; 3862×1452, transparent; not used on the site
   yet): repo `brand/champions-logo-master.png`; Drive › Branding ›
   `rumble-pit-champions-logo-full-size.png`.
-- Rumble Bowl logo, 2026 (Kody's art, chosen Dec 28 2026: "Rumble" script over
+- Alternate: Rumble Bowl script logo, 2026 (Kody's art, chosen Dec 28 2026: "Rumble" script over
   block "BOWL" with a '26 football as the O; recolored to exact League Blue and
   League Gold the same day; 1024×1024, white background; not used on the site
   yet): repo `brand/rumble-bowl-2026-logo-master.png`; Drive › Branding ›
@@ -76,7 +76,7 @@ from the other location.
   `e35e3ae0…047dc57`. Web copy (1200×171): repo `img/rumble-bowl-2026.png`,
   the heading over the final on 2026 Season › Playoffs. Has the year in it, so
   it needs a new version each season.
-- Rumble Bowl wide script logo, 2026 (script "Rumble" beside block "BOWL", '26
+- Alternate: Rumble Bowl wide script logo, 2026 (script "Rumble" beside block "BOWL", '26
   football; 1474×281, transparent; Dec 28 2026): repo
   `brand/rumble-bowl-2026-wide-script-logo-master.png`; Drive › Branding ›
   `rumble-bowl-logo-2026-wide-script-full-size.png`. SHA-256
@@ -95,6 +95,28 @@ from the other location.
 
 Older versions and the uncorrected originals are in `img/archive/` and
 Drive › Branding › Logo Archive.
+
+## Official Rumble Bowl logos (block letters)
+
+Kody made the all-block versions the official Rumble Bowl logos on Dec 28 2026.
+"The Rumble Bowl logo" means one of these four. Use the generic (star) ones for
+all-time or any-season items and the year ones for that season's game; the year
+ones need a new version each season. All are transparent PNGs in League Blue,
+League Gold and white.
+
+| Version | Size | Repo `brand/` | Drive › Branding | SHA-256 |
+|---|---|---|---|---|
+| Stacked, generic (star) | 834×511 | `rumble-bowl-stacked-block-logo-master.png` | `rumble-bowl-logo-stacked-block-full-size.png` | `f64958e1…1031576` |
+| Stacked, 2026 ('26) | 834×511 | `rumble-bowl-2026-stacked-block-logo-master.png` | `rumble-bowl-logo-2026-stacked-block-full-size.png` | `edbc2f2c…b23484b` |
+| Side by side, generic (star) | 1967×281 | `rumble-bowl-wide-logo-master.png` | `rumble-bowl-logo-wide-full-size.png` | `8f38685d…1e0051e` |
+| Side by side, 2026 ('26) | 1967×281 | `rumble-bowl-2026-wide-logo-master.png` | `rumble-bowl-logo-2026-wide-full-size.png` | `e35e3ae0…047dc57` |
+
+On the site: side by side 2026 heads the final on Playoffs
+(`img/rumble-bowl-2026.png`); side by side generic is in the Champions header
+(`img/rumble-bowl.png`).
+
+The versions with the script "Rumble" (listed above) are kept as alternates, not
+the official logo.
 
 ## Site colors that are not league colors
 
