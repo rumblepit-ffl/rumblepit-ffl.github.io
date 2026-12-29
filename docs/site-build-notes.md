@@ -120,7 +120,7 @@ the `document.title` map.
 | `PUB` | Config tying `ED`/`MNS` to routes and `rr/` file prefixes |
 | `GAMES` | All results by week `[week, [[a, sa, b, sb], …]]`. Full standings (PCT, GB, PF, PA, DIFF, AVG, HIGH, LOW, STRK, LAST 5, PF RK) are computed from it. |
 | `HIST` | League history, one row per owner-season: `[owner, year, reg_w, reg_l, reg_stndg, plyf, sb_app, sb_w, plyf_app, p_w, p_l]`. `plyf`: 0 missed, 1 lost quarters, 2 lost semis, 3 runner-up, 4 champion. Derived `H` adds `tw`/`tl` (overall W-L) and a season score. |
-| `XCH` | Champions missing from `HIST`: 2016 Sean (5 seed, 8-7), 2012 Jerod, 2005 Jeff (a former owner, not today's Jeff). `x:1` = former owner (letter badge). |
+| `XCH` | Champions missing from `HIST`: 2016 Sean (5 seed, 9-7; corrected by Kody Dec 28 2026), 2012 Jerod, 2005 Jeff (a former owner, not today's Jeff). `x:1` = former owner (letter badge). |
 | `STK` | Pride sticker text per year `[[lines], font pt]` |
 | `ONAME` | Display names: Mike → **Watson** |
 | `OTEAM` | Owner → current team key (for logos). Munson's owner is "Munson" in history, "Dave" in `T`. |

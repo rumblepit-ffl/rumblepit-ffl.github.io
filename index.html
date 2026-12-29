@@ -626,7 +626,7 @@ const cmp=(...f)=>(a,b)=>{for(const g of f){const d=g(a,b);if(d)return d}return 
 const YEARS=[...new Set(H.map(r=>r.y))].sort((a,b)=>b-a);
 const sd=r=>r.st?`<sub>${r.st}</sub>`:'';
 /* Champions from owners who aren't in the League History Data tab (from Kody, Dec 2026) */
-const XCH={2016:{o:'Sean',st:5,tw:8,tl:7,x:1},2012:{o:'Jerod',x:1},2005:{o:'Jeff',x:1}}; /* x: former owner, not today's owner of that name */
+const XCH={2016:{o:'Sean',st:5,tw:9,tl:7,x:1},2012:{o:'Jerod',x:1},2005:{o:'Jeff',x:1}}; /* x: former owner, not today's owner of that name */
 /* Championship stickers, from RumblePit_PrideStickers deck: [name lines, name size in pt]. 2024 and 2025 follow the same style. */
 const STK={"2004":[["MONEYMAKERS"],14.0],"2010":[["MONEYMAKERS"],14.0],"2016":[["A TEAM HAS","NO NAME"],17.0],"2022":[["YAKKUM"],22.0],"2005":[["TROJANS"],22.0],"2011":[["PURPLE","DRANK"],22.0],"2017":[["MUNSON"],22.0],"2006":[["MONEYMAKERS"],14.0],"2012":[["PUNISHER"],21.0],"2018":[["ROOSTERS"],20.0],"2007":[["MONEYMAKERS"],14.0],"2013":[["MONEYMAKERS"],14.0],"2019":[["PURPLE","DRANK"],22.0],"2008":[["MONEYMAKERS"],14.0],"2014":[["MUNSON"],22.0],"2020":[["MUNSON"],22.0],"2009":[["MUNSON"],22.0],"2015":[["WHO DIS"],22.0],"2021":[["ROOSTERS"],20.0],"2023":[["MONEYMAKERS"],14.0],"2024":[["GINGER","SNAPS"],22.0],"2025":[["GOD BLESS","CHARLIE","KIRK"],16.0]};
 const sticker=y=>{const k=STK[y];return `<div class="psk" role="img" aria-label="${y} champion sticker"><b>${String(y).slice(-2)}</b>${k?`<span style="font-size:calc(${k[1]}pt*var(--s))">${k[0].join('<br>')}</span>`:''}</div>`};
