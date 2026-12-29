@@ -283,6 +283,15 @@ master `brand/favicon-rp-master.png`. Rebuild all of them with
 - **After the Rumble Bowl:** add each owner's new row to `HIST` (and to the
   Drive dataset), the champion's sticker to `STK`, and update the History
   footnote year. Switch the sync to offseason mode (docs/data-sync.md).
+  Kody's requests (Dec 28 2026):
+  - **Archive the finished season first**, before any new-season rollover can
+    overwrite it: final standings (`GAMES`, `LG`) and the full playoff and
+    consolation brackets (`PO`), saved in the repo by year.
+  - Check that **Owner Stats, All-Time Records and Best & Worst** all include
+    the finished season (they compute from `HIST`), plus the champion on
+    Champions.
+  - **Planned feature:** a year drop-down in the upper right of the Standings
+    and Playoffs tabs, so users can see past seasons' results from that archive.
 - **Each new season:** update the "2026 Season" label, `SEASON` in
   `sync/sync.py`, and `sync/baseline.json`.
 
