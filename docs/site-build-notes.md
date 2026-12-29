@@ -231,6 +231,12 @@ Kody when an owner changes a logo on ESPN; steps to update one are in
 `sync/README.md`. When a logo changes,
 raise the `?v=` number in `logo()` in index.html.
 
+Roosters (Kody, Dec 28 2026): new logo Kody supplied directly, a lighter metallic
+gold rooster on navy. Full size `brand/roosters-logo-master.png` (1024x1024); the
+site copy is its centered 940px square at 192px. The one before it is in
+`img/archive/team-logos-2026-12-28/`. ESPN still had the older logo that day, so
+don't re-pull Roosters from ESPN unless Kody changes it there.
+
 Player tags (`.ptag`, built by `ptag(pos, teamAbbr)`): a tiny NFL team logo
 plus the position after player names on Team Rosters, All Contracts and edition
 leaderboards. Logos are hot-linked from ESPN's image CDN
