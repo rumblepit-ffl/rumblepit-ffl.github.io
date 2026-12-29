@@ -292,6 +292,7 @@ master `brand/favicon-rp-master.png`. Rebuild all of them with
     Champions.
   - **Planned feature:** a year drop-down in the upper right of the Standings
     and Playoffs tabs, so users can see past seasons' results from that archive.
+    Years start at 2026; no backfill of earlier seasons (Kody, Dec 28 2026).
 - **Each new season:** update the "2026 Season" label, `SEASON` in
   `sync/sync.py`, and `sync/baseline.json`.
 
