@@ -59,10 +59,12 @@ from the other location.
   yet): repo `brand/champions-logo-master.png`; Drive › Branding ›
   `rumble-pit-champions-logo-full-size.png`.
 - Rumble Bowl logo, 2026 (Kody's art, chosen Dec 28 2026: "Rumble" script over
-  block "BOWL" with a '26 football as the O; 1024×1024, white background; saved
-  exactly as supplied, not recolored to the league hex values; not used on the
-  site yet): repo `brand/rumble-bowl-2026-logo-master.png`; Drive › Branding ›
-  `rumble-bowl-logo-2026-full-size.png`. SHA-256 `dc52addb…a2caaf6`.
+  block "BOWL" with a '26 football as the O; recolored to exact League Blue and
+  League Gold the same day; 1024×1024, white background; not used on the site
+  yet): repo `brand/rumble-bowl-2026-logo-master.png`; Drive › Branding ›
+  `rumble-bowl-logo-2026-full-size.png`. SHA-256 `f75537a8…817cbe1`.
+  Uncorrected original: `img/archive/rumble-bowl-2026-12-28-original.png`;
+  Drive › Logo Archive.
 
 Older versions and the uncorrected originals are in `img/archive/` and
 Drive › Branding › Logo Archive.
