@@ -76,6 +76,21 @@ from the other location.
   `e35e3ae0…047dc57`. Web copy (1200×171): repo `img/rumble-bowl-2026.png`,
   the heading over the final on 2026 Season › Playoffs. Has the year in it, so
   it needs a new version each season.
+- Rumble Bowl wide script logo, 2026 (script "Rumble" beside block "BOWL", '26
+  football; 1474×281, transparent; Dec 28 2026): repo
+  `brand/rumble-bowl-2026-wide-script-logo-master.png`; Drive › Branding ›
+  `rumble-bowl-logo-2026-wide-script-full-size.png`. SHA-256
+  `6d710185…b67986c`.
+- Rumble Bowl generic logos (no year; League Gold star with a white outline in
+  the football, tilted 42.6° to match its tip-to-tip angle; Dec 28 2026). Use
+  for any season or all-time items. None used on the site yet:
+
+  | Layout | Repo `brand/` | Drive › Branding | SHA-256 |
+  |---|---|---|---|
+  | Stacked, white background (1024×1024) | `rumble-bowl-logo-master.png` | `rumble-bowl-logo-full-size.png` | `7292f9ce…8f20bd5` |
+  | Stacked, transparent (834×600) | `rumble-bowl-logo-transparent.png` | `rumble-bowl-logo-transparent.png` | `6accf9fc…c6f8376` |
+  | Wide, script (1474×281, transparent) | `rumble-bowl-wide-script-logo-master.png` | `rumble-bowl-logo-wide-script-full-size.png` | `66cea517…130316c` |
+  | Wide, block (1967×281, transparent) | `rumble-bowl-wide-logo-master.png` | `rumble-bowl-logo-wide-full-size.png` | `8f38685d…1e0051e` |
 
 Older versions and the uncorrected originals are in `img/archive/` and
 Drive › Branding › Logo Archive.
