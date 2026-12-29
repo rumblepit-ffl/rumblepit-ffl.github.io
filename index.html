@@ -435,8 +435,9 @@ tr.dnp td{color:var(--mut);font-style:italic}
 </style>
 
 <style>
-.bracket{display:grid;gap:16px}
-@media(min-width:860px){.bracket{grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}}
+/* rounds sit side by side; on phones the bracket swipes sideways, edge to edge, with the next round peeking in */
+.bracket{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+@media(max-width:859px){.bracket{grid-template-columns:repeat(3,min(82vw,340px));gap:14px;margin:0 -16px;padding:0 16px;scroll-snap-type:x proximity;scroll-padding:0 16px}.bracket .rd{scroll-snap-align:start}}
 .rd h3.rbl{margin:14px 0 12px;line-height:0}.rbl img{display:block;width:min(100%,380px);height:auto;margin:0 auto}
 .rd h3{font-size:20px;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 .slot{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--rule)}
@@ -604,7 +605,7 @@ V.playoffs=()=>{const R=PO.r;
  const sf=R[1].length?R[1].map(pgame):[1,2].map(n=>`<div class="card">${slot(bySeed(n))}${tbd('Quarterfinal winner')}</div>`);
  const rb=R[2].length?R[2].map(pgame):[`<div class="card">${tbd('Semifinal winner')}${tbd('Semifinal winner')}</div>`];
  const cons=PO.c.length?PO.c.map(([mp,gs])=>`${PO.c.length>1?`<h3 class="cwk">Week ${mp}</h3>`:''}<div class="grid2 cons">${gs.map(pgame).join('')}</div>`).join(''):`<div class="grid2 cons">${seeded([[7,8],[9,10],[11,12]]).join('')}</div>`;
- return `<div class="ph"><div class="wrap"><h1>Playoffs</h1><p>Six teams. Three rounds. One champion.</p>${upd()}</div></div><div class="wrap"><section class="blk"><div class="sh"><h2>Bracket</h2></div><div class="bracket">
+ return `<div class="ph"><div class="wrap"><h1>Playoffs</h1><p>Six teams. Three rounds. One champion.</p>${upd()}</div></div><div class="wrap"><section class="blk"><div class="sh"><h2>Bracket</h2></div><div class="bracket scroll" tabindex="0" role="region" aria-label="Playoff bracket, scrolls sideways">
 <div class="rd"><h3>Quarterfinals</h3>${qf.join('')}</div>
 <div class="rd"><h3>Semifinals</h3>${sf.join('')}</div>
 <div class="rd"><h3 class="rbl"><img src="img/rumble-bowl-2026.png" alt="Rumble Bowl 2026" width="1200" height="171"></h3>${rb.join('')}</div>

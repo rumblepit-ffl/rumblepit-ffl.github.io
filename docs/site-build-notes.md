@@ -166,7 +166,9 @@ the `document.title` map.
   are hidden. Gold line under seed 6 = playoff cutoff.
 - **Playoffs:** "Six teams. Three rounds. One champion." Quarterfinals,
   Semifinals, Rumble Bowl. Semifinals reseed (1 seed plays the worst remaining
-  seed, 2 seed the best remaining). Consolation bracket below.
+  seed, 2 seed the best remaining). Rounds sit side by side; under 860px the
+  bracket swipes sideways with the next round peeking in (Dec 28 2026).
+  Consolation bracket below.
 
 ## 7. Design system
 
