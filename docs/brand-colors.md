@@ -63,6 +63,10 @@ from the other location.
   League Gold the same day; 1024×1024, white background; not used on the site
   yet): repo `brand/rumble-bowl-2026-logo-master.png`; Drive › Branding ›
   `rumble-bowl-logo-2026-full-size.png`. SHA-256 `f75537a8…817cbe1`.
+  Transparent version (834×600, for navy or colored backgrounds; the '26 keeps
+  its white outline): repo `brand/rumble-bowl-2026-logo-transparent.png`;
+  Drive › Branding › `rumble-bowl-logo-2026-transparent.png`. SHA-256
+  `4a1f73b8…d8306cc`.
   Uncorrected original: `img/archive/rumble-bowl-2026-12-28-original.png`;
   Drive › Logo Archive.
 
