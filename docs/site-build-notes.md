@@ -237,7 +237,11 @@ leaderboards. Logos are hot-linked from ESPN's image CDN
 (`a.espncdn.com/combiner/i?img=/i/teamlogos/nfl/500[-dark]/<abbr>.png&h=48&w=48&transparent=true`),
 not stored here.
 
-Trophy icon: `trophy.png`, class `.tro` (Playoffs Rumble Bowl heading, the
+Rumble Bowl heading: `rumble-bowl-2026.png` (wide block logo), class `.rbl`, over
+the final on Playoffs. Replaced the trophy + text heading Dec 28 2026. Swap in a
+new year's version each season.
+
+Trophy icon: `trophy.png`, class `.tro` (the
 All-Time Records "Rumble Bowl" column group, Owner Stats champion line).
 
 Branding: `league.png` (script logo), `rumblereport.png` (Rumble Report

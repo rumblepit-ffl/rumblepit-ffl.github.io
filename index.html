@@ -437,6 +437,7 @@ tr.dnp td{color:var(--mut);font-style:italic}
 <style>
 .bracket{display:grid;gap:16px}
 @media(min-width:860px){.bracket{grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}}
+.rd h3.rbl{margin:14px 0 12px;line-height:0}.rbl img{display:block;width:min(100%,380px);height:auto;margin:0 auto}
 .rd h3{font-size:20px;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 .slot{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--rule)}
 .slot:last-child{border:0}
@@ -606,7 +607,7 @@ V.playoffs=()=>{const R=PO.r;
  return `<div class="ph"><div class="wrap"><h1>Playoffs</h1><p>Six teams. Three rounds. One champion.</p>${upd()}</div></div><div class="wrap"><section class="blk"><div class="sh"><h2>Bracket</h2></div><div class="bracket">
 <div class="rd"><h3>Quarterfinals</h3>${qf.join('')}</div>
 <div class="rd"><h3>Semifinals</h3>${sf.join('')}</div>
-<div class="rd"><h3><img class="tro" src="img/trophy.png" alt="" width="123" height="256">Rumble Bowl</h3>${rb.join('')}</div>
+<div class="rd"><h3 class="rbl"><img src="img/rumble-bowl-2026.png" alt="Rumble Bowl 2026" width="1200" height="171"></h3>${rb.join('')}</div>
 </div><p class="note">Semifinals reseed: the 1-seed plays the worst remaining seed, and the 2-seed plays the best remaining seed. Scores from ESPN as of the last update.</p></section>
 <section class="blk"><div class="sh"><h2>Consolation bracket</h2></div>${cons}</section></div>`};
 

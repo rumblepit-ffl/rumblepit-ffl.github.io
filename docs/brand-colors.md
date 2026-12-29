@@ -69,6 +69,13 @@ from the other location.
   `4a1f73b8…d8306cc`.
   Uncorrected original: `img/archive/rumble-bowl-2026-12-28-original.png`;
   Drive › Logo Archive.
+- Rumble Bowl wide logo, 2026 (all block letters on one line, '26 football as
+  the O; drawn Dec 28 2026 to match the stacked logo; transparent): master
+  (1967×281) repo `brand/rumble-bowl-2026-wide-logo-master.png`; Drive ›
+  Branding › `rumble-bowl-logo-2026-wide-full-size.png`. SHA-256
+  `e35e3ae0…047dc57`. Web copy (1200×171): repo `img/rumble-bowl-2026.png`,
+  the heading over the final on 2026 Season › Playoffs. Has the year in it, so
+  it needs a new version each season.
 
 Older versions and the uncorrected originals are in `img/archive/` and
 Drive › Branding › Logo Archive.
