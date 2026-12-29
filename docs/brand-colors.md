@@ -111,6 +111,15 @@ League Gold and white.
 | Side by side, generic (star) | 1967×281 | `rumble-bowl-wide-logo-master.png` | `rumble-bowl-logo-wide-full-size.png` | `8f38685d…1e0051e` |
 | Side by side, 2026 ('26) | 1967×281 | `rumble-bowl-2026-wide-logo-master.png` | `rumble-bowl-logo-2026-wide-full-size.png` | `e35e3ae0…047dc57` |
 
+Icon (part of the official set, Dec 28 2026): just the football and star, redrawn
+as vector art with a complete gold outline and stripe ends cut parallel to the
+football's edge. Transparent, square.
+
+| File | Repo `brand/` | Drive › Branding | SHA-256 |
+|---|---|---|---|
+| PNG (1024×1024) | `rumble-bowl-icon-master.png` | `rumble-bowl-icon-full-size.png` | `de728498…68b1dbd` |
+| SVG (any size) | `rumble-bowl-icon.svg` | `rumble-bowl-icon.svg` | `8ad14777…dca0c53` |
+
 On the site: side by side 2026 heads the final on Playoffs
 (`img/rumble-bowl-2026.png`); side by side generic is in the Champions header
 (`img/rumble-bowl.png`).
