@@ -125,7 +125,7 @@ Claude project files or Drive), so they aren't re-uploaded each week.
       write-up for the game that team plays in; `h` changes the heading), or
       `pv:false` to hide the preview. For an upcoming game in the hero box, use
       `g:{up:['kody','kevin'],rec:['14-1','12-4'],img:'img/rumble-bowl-2026.png',tag:'Rumble Bowl 2026'}`
-      (records in place of scores; `img` replaces the tag text with a wide logo). For
+      (records in place of scores, seeds added before the team names; `img` replaces the tag text with a wide logo). For
       finished games in the preview cards, add `sc:true` (scores in place of seeds) and
       `po:true` (links to the bracket). `rr/w16.html` and its `ED` entry are the example.
     - Never write about the third-place game or any consolation games (Kody, Dec 29 2026).

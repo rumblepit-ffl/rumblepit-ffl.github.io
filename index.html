@@ -180,6 +180,7 @@ section.blk{margin-top:28px}
 .bug .t img{margin:0 auto 8px;width:clamp(76px,22vw,112px);height:clamp(76px,22vw,112px);border:3px solid #fff}
 .bug .t.l img{border-color:rgb(255 255 255/.35);filter:saturate(.6)}
 .bug .n{font:700 17px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.bug .n .sd{color:var(--gold)}
 .bug .o{font-size:13px;color:#b9c8d8}
 .bug .s{font:800 clamp(34px,9vw,46px)/1 "Barlow Condensed",sans-serif;margin-top:6px}
 .bug .t.l .s{color:#9fb2c6}
@@ -565,7 +566,7 @@ const homeData=(e,D)=>{const out={g:null,pv:null,up:null},wk=(GAMES.find(g=>g[0]
 /* Homepage takeover: a Monday Night Sweat entry with top:{kick,hd,g:[a,b],tag,pv} leads the home page while it is newer than the latest
    Rumble Report; publishing that week's report hands the hero back. The score bug reads the g matchup from PO, so it follows the ESPN sync. */
 const takeover=()=>{const s=MNS[0];return s.top&&s.w>ED[0].w?s:null};
-const bugH=({a,x,b,y,tag,rec,img})=>`<div class="bug" aria-label="Featured score">${img?`<div class="rbl"><img src="${img}" alt="${esc(tag)}" width="1200" height="171"></div>`:`<div class="tag">${esc(tag.toUpperCase())}</div>`}<div class="row"><div class="t">${logo(a,112)}<div class="n">${T[a].n}</div><div class="o">${T[a].o}</div><div class="s">${rec?rec[0]:f2(x)}</div></div><div class="vs">VS</div><div class="t${rec?'':' l'}">${logo(b,112)}<div class="n">${T[b].n}</div><div class="o">${T[b].o}</div><div class="s">${rec?rec[1]:f2(y)}</div></div></div></div>`;
+const bugH=({a,x,b,y,tag,rec,img})=>`<div class="bug" aria-label="Featured score">${img?`<div class="rbl"><img src="${img}" alt="${esc(tag)}" width="1200" height="171"></div>`:`<div class="tag">${esc(tag.toUpperCase())}</div>`}<div class="row"><div class="t">${logo(a,112)}<div class="n">${rec?`<span class="sd">#${T[a].s}</span> `:''}${T[a].n}</div><div class="o">${T[a].o}</div><div class="s">${rec?rec[0]:f2(x)}</div></div><div class="vs">VS</div><div class="t${rec?'':' l'}">${logo(b,112)}<div class="n">${rec?`<span class="sd">#${T[b].s}</span> `:''}${T[b].n}</div><div class="o">${T[b].o}</div><div class="s">${rec?rec[1]:f2(y)}</div></div></div></div>`;
 const poBug=o=>{const g=PO.r.flat().find(([a,,b])=>o.g.includes(a)&&o.g.includes(b));if(!g)return '';let [a,x,b,y,st]=g;if(y>x)[a,x,b,y]=[b,y,a,x];return bugH({a,x,b,y,tag:o.tag+(st==='final'?' · Final':st==='live'?' · Live':'')})};
 const pvH=(P,w)=>`<section class="blk"><div class="sh"><h2>${esc(P.h)}</h2>${P.po?'<a href="#playoffs">Bracket ›</a>':`<a href="#week-${w}">Full preview ›</a>`}</div><div class="grid2">${P.m.map(x=>mu(esc(x.lab),x.a,x.b,esc(x.t),x.sc)).join('')}</div>${byes(P.byes)}</section>`;
 const homeFill=e=>{const f=`rr/w${e.w}.html`;const put=h=>{const D=h?new DOMParser().parseFromString(h,'text/html'):null,H=homeData(e,D),b=$('#hbug'),pv=$('#hprev');if(!b||!pv)return;
