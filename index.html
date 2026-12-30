@@ -197,6 +197,7 @@ section.blk{margin-top:28px}
 .mu .tr .nm{font-weight:700;line-height:1.2}
 .mu .tr .ow{font-size:13px;color:var(--mut)}
 .mu .tr .sd{margin-left:auto;font:800 20px/1 "Barlow Condensed",sans-serif;color:var(--mut)}
+.mu .tr .sd.win{color:inherit}
 .mu p{margin:10px 0 0;font-size:15px;color:var(--mut);border-top:1px solid var(--rule);padding-top:10px}
 .byes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .bye{flex:1 1 220px;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--soft);border:1px dashed var(--rule);border-radius:10px}
@@ -438,7 +439,7 @@ tr.dnp td{color:var(--mut);font-style:italic}
 /* rounds sit side by side; on phones the bracket swipes sideways, edge to edge, with the next round peeking in */
 .bracket{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
 @media(max-width:859px){.bracket{grid-template-columns:repeat(3,min(82vw,340px));gap:14px;margin:0 -16px;padding:0 16px;scroll-snap-type:x proximity;scroll-padding:0 16px}.bracket .rd{scroll-snap-align:start}}
-.rd h3.rbl{margin:14px 0 12px;line-height:0}.rbl img{display:block;width:min(100%,380px);height:auto;margin:0 auto}
+.rd h3.rbl{margin:14px 0 12px;line-height:0}.bug .rbl{margin:2px 0 18px}.rr .rbl{margin:6px 0 18px}.rbl img{display:block;width:min(100%,380px);height:auto;margin:0 auto}
 .rd h3{font-size:20px;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 .slot{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--rule)}
 .slot:last-child{border:0}
@@ -486,6 +487,7 @@ const TICK=[["FINAL · SEMIFINAL","kody",104.7,"josh",100.52],["FINAL · SEMIFIN
 const PO={"r":[[["josh",148.11,"joe",137.09,"final","josh"],["kevin",166.31,"watson",103.75,"final","kevin"]],[["kody",104.7,"josh",100.52,"final","kody"],["kevin",164.73,"darren",89.63,"final","kevin"]],[["kody",0,"kevin",0,"pre",""]]],"c":[[15,[["jeff",102.16,"brian",84.98,"final","jeff"],["dave",127.14,"marcus",92.59,"final","dave"],["pico",74.1,"craig",60.68,"final","pico"]]],[16,[["joe",120.2,"watson",77.85,"final","joe"],["dave",123.45,"jeff",96.84,"final","dave"],["brian",103.47,"pico",70.61,"final","brian"],["craig",87.26,"marcus",63.21,"final","craig"]]],[17,[["darren",0,"josh",0,"pre",""],["joe",0,"watson",0,"pre",""],["brian",0,"dave",0,"pre",""],["jeff",0,"craig",0,"pre",""],["marcus",0,"pico",0,"pre",""]]]]};
 /* Rumble Report editions: page body lives in rr/w<N>.html. Monday Night Sweat: rr/m<N>.html. Add new weeks at the top. */
 const ED=[
+ {w:16,kick:'Rumble Report · Semifinals Edition',hd:'Kevin is the only guy who’s beaten Kody all year. Now he has to do it again, but this time, with the Rumble Pit championship on the line.',g:{up:['kody','kevin'],rec:['14-1','12-4'],img:'img/rumble-bowl-2026.png',tag:'Rumble Bowl 2026'},pv:{h:'How They Got Here',po:true,sc:true,m:[['kody','josh','Goff threw one touchdown pass all night, and Kevin’s own running back caught it. Kody escapes by 4.18 and owes somebody a thank-you card.','Semifinal · Final'],['kevin','darren','Kevin’s $7 pickup outscored Darren’s two star receivers by himself. Kevin by 75.10, and it wasn’t that close.','Semifinal · Final']]},tag:'Semifinals Edition · Rumble Bowl set',t:'Ready to Rumble!',d:'It’s Kody vs. Kevin for the title, and Kevin is the only owner who beat him all year.'},
  {w:15,kick:'Rumble Report · Quarterfinals Edition',hd:'One injury brings down the best offense in RumblePit. Joe is out, Josh and Kevin move on, and Kody and Darren await.',g:{tag:'Quarterfinal'},tag:'Quarterfinals Edition · Playoff shocker',t:'Drake London Bridges Falling Down',d:'Joe loses his star receiver and then his season. Josh is there to finish the job.'},
  {w:14,hd:'Kevin plays the perfect lineup, still loses to Joe, and slides to the 3 seed.',g:{tag:'Game of the year'},pv:{t:{kevin:'Kevin got the worst break of the week, and now has to avoid the upset vs a volatile MoneyMakers lineup.'}},tag:'Week 14 heartbreak',t:'Somebody Hand Kevin a Purple Drank',d:'Kevin plays a perfect lineup, scores 178.92, loses to Joe’s 208.44 and slides to the 3 seed.'},
  {w:13,tag:'Last playoff spot secured',t:'Gronky Ticket Punched!',d:'gronky punch hangs 158.42 on Kevin, the week’s high score, and Josh clinches at 8-5.'},
@@ -527,7 +529,8 @@ const fitTk=()=>document.querySelectorAll('#ticker .tn').forEach(e=>{let z=15;e.
 
 const card=(e,i,_,r='week')=>`<a class="card ec${i===0?' new':''}${r==='sweat'?' sw':''}" href="#${r}-${e.w}"><div class="wk"><small>WEEK</small><b>${e.w}</b></div><div><div class="tg">${e.tag}</div><h3>${e.t}</h3><p>${e.d}</p></div></a>`;
 
-const mu=(lab,a,b,txt)=>`<div class="card mu"><div class="lab">${lab}</div>${[a,b].map(k=>`<div class="tr">${logo(k,44)}<div><div class="nm">${T[k].n}</div><div class="ow">${T[k].o} · ${T[k].r}</div></div><div class="sd">#${T[k].s}</div></div>`).join('')}${txt?`<p>${txt}</p>`:''}</div>`;
+/* sc: optional [a's points, b's points], shown in place of seeds */
+const mu=(lab,a,b,txt,sc)=>`<div class="card mu"><div class="lab">${lab}</div>${[a,b].map((k,i)=>`<div class="tr">${logo(k,44)}<div><div class="nm">${T[k].n}</div><div class="ow">${T[k].o} · ${T[k].r}</div></div><div class="sd${sc&&sc[i]>sc[1-i]?' win':''}">${sc?f2(sc[i]):'#'+T[k].s}</div></div>`).join('')}${txt?`<p>${txt}</p>`:''}</div>`;
 const byes=ks=>ks.length?`<div class="byes">${ks.map(k=>`<div class="bye">${logo(k,40)}<div><b>#${T[k].s} ${T[k].n}</b><small>First-round bye · ${T[k].r}</small></div></div>`).join('')}</div>`:'';
 /* Home hero score bug + "On Deck" preview: read from the latest Rumble Report page (rr/w<N>.html).
    Bug = the Big Story game (the week's game whose final scores appear in the Big Story), else the week's top score.
@@ -540,13 +543,15 @@ const LKEY=Object.fromEntries(Object.keys(T).map(k=>[T[k].l,k]));LKEY.feelers='j
 const teamOf=sd=>{const m=((sd.querySelector('img')||{src:''}).getAttribute('src')||'').match(/([a-z0-9]+)\.(jpg|png)/i),nm=((sd.querySelector('.nm')||sd).textContent||'').trim().toLowerCase();return (m&&LKEY[m[1]])||Object.keys(T).find(k=>T[k].n.toLowerCase()===nm)};
 const sent1=t=>{t=t.replace(/\s+/g,' ').trim();if(t.length<=170)return t;const m=t.match(/^.{40,}?[.!?](?=\s+[A-Z"“'‘(]|$)/);return m?m[0]:t};
 const secBy=(D,re)=>[...D.querySelectorAll('section')].find(x=>{const h=x.querySelector('h2.rh');return h&&re.test(h.textContent)});
-const homeData=(e,D)=>{const out={g:null,pv:null},wk=(GAMES.find(g=>g[0]===e.w)||[0,PO.r[e.w-15]||[]])[1],o=e.g||{};
+const homeData=(e,D)=>{const out={g:null,pv:null,up:null},wk=(GAMES.find(g=>g[0]===e.w)||[0,PO.r[e.w-15]||[]])[1],o=e.g||{};
+ /* g:{up:['kody','kevin'],rec:['14-1','12-4'],tag,img} = an upcoming matchup in the hero box: records in place of scores; img = a wide logo in place of the tag text */
+ if(o.up)out.up={a:o.up[0],b:o.up[1],rec:o.rec,tag:o.tag,img:o.img};
  let gm=o.a&&o.b?wk.find(([a,,b])=>[a,b].includes(o.a)&&[a,b].includes(o.b)):null;
  if(!gm&&D){const bs=secBy(D,/big story/i),nums=bs?(bs.textContent.match(/\d+\.\d\d/g)||[]):[];let best=0;wk.forEach(g=>{const n=nums.filter(v=>v===f2(g[1])||v===f2(g[3])).length;if(n>best){best=n;gm=g}})}
  if(!gm&&wk.length)gm=wk.reduce((a,g)=>Math.max(g[1],g[3])>Math.max(a[1],a[3])?g:a);
  if(gm){let [a,x,b,y]=gm;if(y>x)[a,x,b,y]=[b,y,a,x];out.g={a,x,b,y,tag:o.tag||`Week ${e.w}`}}
  if(e.pv===false)return out;
- if(e.pv&&e.pv.m){out.pv={h:e.pv.h||`Week ${e.w+1} · On Deck`,m:(e.pv.m||[]).map(([a,b,t,lab])=>({a,b,t,lab:lab||'Matchup'})),byes:e.pv.byes||[],po:!!(e.pv.byes||[]).length};return out}
+ if(e.pv&&e.pv.m){out.pv={h:e.pv.h||`Week ${e.w+1} · On Deck`,m:(e.pv.m||[]).map(([a,b,t,lab])=>{const g=e.pv.sc&&wk.find(([p,,q])=>[p,q].includes(a)&&[p,q].includes(b));return {a,b,t,lab:lab||'Matchup',sc:g?(g[0]===a?[g[1],g[3]]:[g[3],g[1]]):null}}),byes:e.pv.byes||[],po:!!e.pv.po||!!(e.pv.byes||[]).length};return out}
  const od=D&&secBy(D,/on deck/i);if(!od)return out;
  const m=[...od.querySelectorAll('.bx.hi')].map(bx=>{const sd=[...bx.querySelectorAll('.mu .sd')],ks=sd.map(teamOf);if(ks.length!==2||!ks[0]||!ks[1])return null;
   const sds=sd.map(x=>((x.querySelector('.m')||{}).textContent||'').match(/#(\d+)\s*seed/i)),p=bx.querySelector(':scope > p'),k=bx.querySelector('.k');
@@ -560,11 +565,11 @@ const homeData=(e,D)=>{const out={g:null,pv:null},wk=(GAMES.find(g=>g[0]===e.w)|
 /* Homepage takeover: a Monday Night Sweat entry with top:{kick,hd,g:[a,b],tag,pv} leads the home page while it is newer than the latest
    Rumble Report; publishing that week's report hands the hero back. The score bug reads the g matchup from PO, so it follows the ESPN sync. */
 const takeover=()=>{const s=MNS[0];return s.top&&s.w>ED[0].w?s:null};
-const bugH=({a,x,b,y,tag})=>`<div class="bug" aria-label="Featured score"><div class="tag">${esc(tag.toUpperCase())}</div><div class="row"><div class="t">${logo(a,112)}<div class="n">${T[a].n}</div><div class="o">${T[a].o}</div><div class="s">${f2(x)}</div></div><div class="vs">VS</div><div class="t l">${logo(b,112)}<div class="n">${T[b].n}</div><div class="o">${T[b].o}</div><div class="s">${f2(y)}</div></div></div></div>`;
+const bugH=({a,x,b,y,tag,rec,img})=>`<div class="bug" aria-label="Featured score">${img?`<div class="rbl"><img src="${img}" alt="${esc(tag)}" width="1200" height="171"></div>`:`<div class="tag">${esc(tag.toUpperCase())}</div>`}<div class="row"><div class="t">${logo(a,112)}<div class="n">${T[a].n}</div><div class="o">${T[a].o}</div><div class="s">${rec?rec[0]:f2(x)}</div></div><div class="vs">VS</div><div class="t${rec?'':' l'}">${logo(b,112)}<div class="n">${T[b].n}</div><div class="o">${T[b].o}</div><div class="s">${rec?rec[1]:f2(y)}</div></div></div></div>`;
 const poBug=o=>{const g=PO.r.flat().find(([a,,b])=>o.g.includes(a)&&o.g.includes(b));if(!g)return '';let [a,x,b,y,st]=g;if(y>x)[a,x,b,y]=[b,y,a,x];return bugH({a,x,b,y,tag:o.tag+(st==='final'?' · Final':st==='live'?' · Live':'')})};
-const pvH=(P,w)=>`<section class="blk"><div class="sh"><h2>${esc(P.h)}</h2>${P.po?'<a href="#playoffs">Bracket ›</a>':`<a href="#week-${w}">Full preview ›</a>`}</div><div class="grid2">${P.m.map(x=>mu(esc(x.lab),x.a,x.b,esc(x.t))).join('')}</div>${byes(P.byes)}</section>`;
+const pvH=(P,w)=>`<section class="blk"><div class="sh"><h2>${esc(P.h)}</h2>${P.po?'<a href="#playoffs">Bracket ›</a>':`<a href="#week-${w}">Full preview ›</a>`}</div><div class="grid2">${P.m.map(x=>mu(esc(x.lab),x.a,x.b,esc(x.t),x.sc)).join('')}</div>${byes(P.byes)}</section>`;
 const homeFill=e=>{const f=`rr/w${e.w}.html`;const put=h=>{const D=h?new DOMParser().parseFromString(h,'text/html'):null,H=homeData(e,D),b=$('#hbug'),pv=$('#hprev');if(!b||!pv)return;
-  if(H.g)b.outerHTML=bugH({...H.g,tag:H.g.tag+' · FINAL'});
+  if(H.up)b.outerHTML=bugH(H.up);else if(H.g)b.outerHTML=bugH({...H.g,tag:H.g.tag+' · FINAL'});
   if(H.pv)pv.outerHTML=pvH(H.pv,e.w)};
  (cache[f]?Promise.resolve(cache[f]):fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>cache[f]=h)).then(put,()=>put(null))};
 
@@ -762,7 +767,7 @@ new MutationObserver(fitY).observe(document.getElementById('main'),{childList:tr
 const doc=(k,w)=>{const P=PUB[k],L=P.list,i=L.findIndex(e=>e.w===w),e=L[i],nx=L[i-1],pv=L[i+1],r=P.route;
 return `<div class="wkh${k==='mns'?' sw':''}"><div class="wrap"><div class="crumb"><a href="#news">News</a> › <a href="#${P.slug}">${P.name}</a> › Week ${w}</div><div class="chips scroll" id="chips">${L.map(x=>x.w).reverse().map(x=>`<a href="#${r}-${x}"${x===w?' aria-current="true"':''} aria-label="Week ${x}">${x}</a>`).join('')}</div></div></div>
 <div class="doc" id="doc"><div class="load">Loading Week ${w}…</div></div>
-<div class="pager"><div class="wrap">${pv?`<a href="#${r}-${pv.w}">‹ Wk ${pv.w}</a>`:'<span>Start</span>'}<a class="all" href="#${P.slug}">All</a>${nx?`<a href="#${r}-${nx.w}">Wk ${nx.w} ›</a>`:'<span>Latest</span>'}</div></div>`};
+${r==='week'?'':`<div class="pager"><div class="wrap">${pv?`<a href="#${r}-${pv.w}">‹ Wk ${pv.w}</a>`:'<span>Start</span>'}<a class="all" href="#${P.slug}">All</a>${nx?`<a href="#${r}-${nx.w}">Wk ${nx.w} ›</a>`:'<span>Latest</span>'}</div></div>`}`};
 const cache={};
 const load=(k,w)=>{const f=`rr/${PUB[k].file}${w}.html`;const put=h=>{const d=$('#doc');if(d&&d.dataset.f===f){d.innerHTML=h;d.querySelectorAll('.stk span.m').forEach(m=>{const g=m.textContent.trim().match(/^(QB|RB|WR|TE|K|D\/ST) · ([A-Z]{2,3})$/);if(g)m.outerHTML=ptag(g[1],g[2])})}};$('#doc').dataset.f=f;
  if(cache[f])return put(cache[f]);

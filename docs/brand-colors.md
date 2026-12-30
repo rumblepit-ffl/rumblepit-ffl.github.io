@@ -121,7 +121,8 @@ football's edge. Transparent, square.
 | SVG (any size) | `rumble-bowl-icon.svg` | `rumble-bowl-icon.svg` | `8ad14777…dca0c53` |
 
 On the site: side by side 2026 heads the final on Playoffs
-(`img/rumble-bowl-2026.png`); side by side generic is in the Champions header
+(`img/rumble-bowl-2026.png`), the homepage matchup box and the Week 16 On Deck
+section; side by side generic is in the Champions header
 (`img/rumble-bowl.png`).
 
 The versions with the script "Rumble" (listed above) are kept as alternates, not

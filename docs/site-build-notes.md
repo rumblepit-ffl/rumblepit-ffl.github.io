@@ -247,7 +247,13 @@ not stored here.
 
 Rumble Bowl heading: `rumble-bowl-2026.png` (wide block logo), class `.rbl`, over
 the final on Playoffs. Replaced the trophy + text heading Dec 28 2026. Swap in a
-new year's version each season.
+new year's version each season. Since Dec 29 2026 it also tops the homepage matchup box
+(`img` on an `ED` entry's `g:{up:...}`) and the Rumble Bowl box in an edition's On Deck
+section (`<div class="rbl"><img ...></div>`).
+
+Rumble Report pages have no sticky bottom week bar (removed Dec 29 2026 at Kody's
+request; readers switch weeks with the number chips at the top). Monday Night Sweat
+pages still have it (`.pager`, in `doc()`).
 
 Champions page header (Dec 28 2026): helmet, then `rumble-bowl.png` (wide block
 logo with the star, blue letters; Kody chose it over a white-letter version) with

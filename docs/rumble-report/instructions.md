@@ -123,7 +123,12 @@ Claude project files or Drive), so they aren't re-uploaded each week.
       `pv:{h:'Heading',m:[['joe','josh','Text','#4 vs #5']],byes:['kody','darren']}`
       (replaces the whole preview), `pv:{t:{kevin:'New text'}}` (changes only the
       write-up for the game that team plays in; `h` changes the heading), or
-      `pv:false` to hide the preview.
+      `pv:false` to hide the preview. For an upcoming game in the hero box, use
+      `g:{up:['kody','kevin'],rec:['14-1','12-4'],img:'img/rumble-bowl-2026.png',tag:'Rumble Bowl 2026'}`
+      (records in place of scores; `img` replaces the tag text with a wide logo). For
+      finished games in the preview cards, add `sc:true` (scores in place of seeds) and
+      `po:true` (links to the bracket). `rr/w16.html` and its `ED` entry are the example.
+    - Never write about the third-place game or any consolation games (Kody, Dec 29 2026).
     - Don't hand-edit scores, standings, the ticker or the playoff bracket: the
       scheduled sync pulls them from ESPN (`docs/data-sync.md`).
     - Commit `rr/w<N>.html` and index.html and push to `main`. It's live in a
