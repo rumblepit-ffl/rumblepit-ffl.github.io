@@ -631,7 +631,7 @@ V.home=()=>{const e=ED[0],s=takeover(),o=s&&s.top;if(!s)homeFill(e);return `
 ${s?poBug(o):'<div id="hbug"></div>'}</div></section>
 <div class="wrap">
 ${s&&o.pv?pvH({po:true,byes:[],...o.pv,m:o.pv.m.map(([a,b,t,lab])=>({a,b,t,lab}))},s.w):s?'':'<div id="hprev"></div>'}
-<section class="blk"><div class="sh"><h2>Rumble Report</h2><a href="#rumble-report">All editions ›</a></div><div class="ed one">${card(ED[0],0)}</div></section>
+<section class="blk"><div class="sh"><h2>Rumble Report</h2><a href="#rumble-report">All editions ›</a></div><div class="ed one">${SP.on?spCard():card(ED[0],0)}</div></section>
 <section class="blk"><div class="sh"><h2>Monday Night Sweat</h2><a href="#monday-night-sweat">All editions ›</a></div><div class="ed one">${card(MNS[0],0,0,'sweat')}</div></section>
 <section class="blk"><div class="sh"><h2>Standings</h2><a href="#standings">Full table ›</a></div>${table()}</section>
 </div>`};
