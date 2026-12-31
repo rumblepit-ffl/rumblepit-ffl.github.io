@@ -560,7 +560,7 @@ const MNS=[
  {w:9,tag:'Bills at Vikings',t:'Ginger Snaps vs. Chase Me If You Cam',d:'Brian leads 77.89 to 74.56 with Jefferson left. Pico still has four starters to play.'}
 ];
 /* Special article. on:true puts it on top of the home page (hero text only; the rest of the page is unchanged); on:false leaves it in News only. Body: rr/media-day.html. */
-const SP={on:true,slug:'media-day',f:'rr/media-day.html',kick:'Rumble Report · Special Edition',tag:'Special Edition · Rumble Bowl ’26',t:'Media Day',
+const SP={on:true,slug:'media-day',f:'rr/media-day.html',kick:'Rumble Report · Special Edition',tag:'Special Edition · Rumble Bowl ’26',t:'Media Day',ht:'Rumble Bowl Media Day',
  hd:'Kevin and Kody meet the press before the Rumble Bowl. Check out all the questions, previews, and predictions from the Rumble Bowl ’26 Media Day.',
  d:'Kevin and Kody meet the press, and the experts make their picks. Some of them even answered the question.'};
 const PUB={rr:{list:ED,name:'Rumble Report',slug:'rumble-report',route:'week',file:'w'},mns:{list:MNS,name:'Monday Night Sweat',slug:'monday-night-sweat',route:'sweat',file:'m'}};
@@ -627,7 +627,7 @@ const table=()=>`<div class="card" style="padding:4px 10px 10px"><table class="s
 const V={};
 V[SP.slug]=()=>`<div class="wkh"><div class="wrap"><div class="crumb"><a href="#news">News</a> › <a href="#rumble-report">Rumble Report</a> › ${SP.t}</div></div></div><div class="doc" id="doc"><div class="load">Loading…</div></div>`;
 V.home=()=>{const e=ED[0],s=takeover(),o=s&&s.top;if(!s)homeFill(e);return `
-<section class="hero"><div class="wrap"><div><span class="kick">${SP.on?SP.kick:s?o.kick:(e.kick||`Rumble Report · Week ${e.w}`)}</span><h1>${SP.on?SP.t:(s||e).t}</h1><p>${SP.on?`${SP.hd} <a class="hlk" href="#${SP.slug}">Read Media Day&nbsp;›</a>`:s?`${o.hd||s.d} <a class="hlk" href="#sweat-${s.w}">Read the Sweat&nbsp;›</a>`:`${e.hd||e.d} <a class="hlk" href="#week-${e.w}">Read Week ${e.w}&nbsp;›</a>`}</p></div>
+<section class="hero"><div class="wrap"><div><span class="kick">${SP.on?SP.kick:s?o.kick:(e.kick||`Rumble Report · Week ${e.w}`)}</span><h1>${SP.on?SP.ht:(s||e).t}</h1><p>${SP.on?`${SP.hd} <a class="hlk" href="#${SP.slug}">Read Media Day&nbsp;›</a>`:s?`${o.hd||s.d} <a class="hlk" href="#sweat-${s.w}">Read the Sweat&nbsp;›</a>`:`${e.hd||e.d} <a class="hlk" href="#week-${e.w}">Read Week ${e.w}&nbsp;›</a>`}</p></div>
 ${s?poBug(o):'<div id="hbug"></div>'}</div></section>
 <div class="wrap">
 ${s&&o.pv?pvH({po:true,byes:[],...o.pv,m:o.pv.m.map(([a,b,t,lab])=>({a,b,t,lab}))},s.w):s?'':'<div id="hprev"></div>'}
