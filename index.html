@@ -501,17 +501,6 @@ tr.dnp td{color:var(--mut);font-style:italic}
 .md .xh{display:flex;align-items:center;gap:14px;margin-bottom:12px}.md .xh p.m{margin:0}.md .av2{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
 .md .pk{display:flex;align-items:center;gap:12px;background:light-dark(#e4effa,#123a61);border:2px solid var(--gold);border-radius:10px;padding:9px 12px}
 .md .pk .lg{width:36px;height:36px}.md .pk b{display:block;font:800 22px/1.05 "Barlow Condensed",sans-serif}.md .pk span{display:block;font-size:14px;line-height:1.35;margin-top:2px}
-/* Homepage feature for a special article (SP): quote cards and expert picks */
-.qg{display:grid;gap:14px}@media(min-width:760px){.qg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.qc{display:flex;flex-direction:column;padding:16px;border-top:5px solid var(--gold)}
-.qc q{flex:1;quotes:"\201c" "\201d";font:700 25px/1.16 "Barlow Condensed",sans-serif;color:var(--link);text-wrap:pretty}
-.qc .by{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
-.qc .by b,.xpk b{display:block;line-height:1.2}.qc .by small{display:block;color:var(--mut);font-size:13.5px}
-.xpks{display:grid;padding:2px 14px}@media(min-width:760px){.xpks{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
-.xpk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
-.xpk:first-child{border-top:0}@media(min-width:760px){.xpk:nth-child(2){border-top:0}}
-.xpk>img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-.xpk .pkd{text-align:right;font:800 19px/1.05 "Barlow Condensed",sans-serif;color:var(--link)}.xpk .pkd small{display:block;font:600 14.5px/1.25 Barlow,sans-serif;color:var(--mut)}
 .ec .wk.sp{background:var(--gold)!important;color:var(--navy)}.ec .wk.sp small{color:var(--navy)}
 </style>
 
@@ -570,12 +559,10 @@ const MNS=[
  {w:10,tag:'Chargers at Ravens',t:'Coin Flip',d:'Jeff is done at 119.10. Kevin trails by 8.43 with Justin Herbert left.'},
  {w:9,tag:'Bills at Vikings',t:'Ginger Snaps vs. Chase Me If You Cam',d:'Brian leads 77.89 to 74.56 with Jefferson left. Pico still has four starters to play.'}
 ];
-/* Special article. on:true puts it on top of the home page (hero, quotes, picks); on:false leaves it in News only. Body: rr/media-day.html. */
+/* Special article. on:true puts it on top of the home page (hero text only; the rest of the page is unchanged); on:false leaves it in News only. Body: rr/media-day.html. */
 const SP={on:true,slug:'media-day',f:'rr/media-day.html',kick:'Rumble Report · Special Edition',tag:'Special Edition · Rumble Bowl ’26',t:'Media Day',
- hd:'Kevin and Kody meet the press before the Rumble Bowl. One of them leaves chicken nuggets out for Josh Allen. The other one owns this website.',
- d:'Kevin and Kody meet the press, and the experts make their picks. Some of them even answered the question.',
- q:[['kevin','I leave a chicken nugget out for Josh Allen every Saturday night. In the morning it’s gone.','On the secret to beating Kody'],['kody','If I win, it’s the greatest story in league history. If I lose, the site will be down for maintenance.','On fair coverage from his own website']],
- x:[['expert-mccoffee.png','Pat McCoffee','Purple Drank','141-128'],['expert-millions.png','Matt Millions','Roosters','16-0'],['expert-promo.png','Antonio Promo','Purple Drank','131-128'],['mom.jpg','Kevin’s Mom','Purple Drank','200-0'],['chasemeifyoucam.jpg','Pico','None','Wrong chat'],['yakkum.jpg','Darren','Yakkum','177.88']]};
+ hd:'Kevin and Kody meet the press before the Rumble Bowl. Check out all the questions, previews, and predictions from the Rumble Bowl ’26 Media Day.',
+ d:'Kevin and Kody meet the press, and the experts make their picks. Some of them even answered the question.'};
 const PUB={rr:{list:ED,name:'Rumble Report',slug:'rumble-report',route:'week',file:'w'},mns:{list:MNS,name:'Monday Night Sweat',slug:'monday-night-sweat',route:'sweat',file:'m'}};
 const $=s=>document.querySelector(s);
 const logo=(k,z)=>`<img class="lg" src="img/${T[k].l}.jpg?v=3" width="${z}" height="${z}" alt="" loading="lazy">`;
@@ -638,18 +625,9 @@ const ORDER=Object.keys(T).sort((a,b)=>T[a].s-T[b].s);
 const table=()=>`<div class="card" style="padding:4px 10px 10px"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th><th class="hide">Status</th></tr></thead><tbody>${ORDER.map(k=>{const t=T[k];const cls=t.s<=6?'in':'';const line=t.s===6?' line':'';const c=t.s===1?'y':t.s===2?'y':t.s<=6?'p':'';return `<tr class="${cls}${line}"><td class="rk">${t.s}</td><td class="tm"><div>${logo(k,32)}<span><b>${t.n}</b><small>${t.o}</small></span></div></td><td><b>${t.r}</b></td><td>${f2(t.pf)}</td><td class="hide"><span class="cl ${c}">${t.st}</span></td></tr>`}).join('')}</tbody></table></div><p class="note">${LG.done?'Final regular-season standings':'Standings through Week '+LG.wk}. Ties broken by points scored. Gold line marks the playoff cutoff.</p>`;
 
 const V={};
-const spHome=()=>`<section class="hero"><div class="wrap"><div><span class="kick">${SP.kick}</span><h1>${SP.t}</h1><p>${SP.hd} <a class="hlk" href="#${SP.slug}">Read Media Day&nbsp;›</a></p></div>
-${bugH({a:'kody',b:'kevin',rec:['14-1','12-4'],img:'img/rumble-bowl-2026.png',tag:'Rumble Bowl 2026'})}</div></section>
-<div class="wrap">
-<section class="blk"><div class="sh"><h2>Heard at Media Day</h2><a href="#${SP.slug}" data-to="md-press">All the answers ›</a></div><div class="qg">${SP.q.map(([k,q,c])=>`<a class="card qc" href="#${SP.slug}" data-to="md-press"><q>${q}</q><div class="by">${logo(k,44)}<div><b>${T[k].o}, ${T[k].n}</b><small>${c}</small></div></div></a>`).join('')}</div></section>
-<section class="blk"><div class="sh"><h2>Expert Picks</h2><a href="#${SP.slug}" data-to="md-exp">Their reasons ›</a></div><div class="card xpks">${SP.x.map(([i,n,t,v])=>`<a class="xpk" href="#${SP.slug}" data-to="md-exp"><img src="img/${i}" width="44" height="44" alt=""><b>${n}</b><span class="pkd">${t}<small>${v}</small></span></a>`).join('')}</div><p class="note">The quotes are made up. The grudges are real.</p></section>
-<section class="blk"><div class="sh"><h2>Rumble Report</h2><a href="#rumble-report">All editions ›</a></div><div class="ed two">${spCard()}${card(ED[0],1)}</div></section>
-<section class="blk"><div class="sh"><h2>Monday Night Sweat</h2><a href="#monday-night-sweat">All editions ›</a></div><div class="ed one">${card(MNS[0],0,0,'sweat')}</div></section>
-<section class="blk"><div class="sh"><h2>Standings</h2><a href="#standings">Full table ›</a></div>${table()}</section>
-</div>`;
 V[SP.slug]=()=>`<div class="wkh"><div class="wrap"><div class="crumb"><a href="#news">News</a> › <a href="#rumble-report">Rumble Report</a> › ${SP.t}</div></div></div><div class="doc" id="doc"><div class="load">Loading…</div></div>`;
-V.home=()=>{if(SP.on)return spHome();const e=ED[0],s=takeover(),o=s&&s.top;if(!s)homeFill(e);return `
-<section class="hero"><div class="wrap"><div><span class="kick">${s?o.kick:(e.kick||`Rumble Report · Week ${e.w}`)}</span><h1>${(s||e).t}</h1><p>${s?`${o.hd||s.d} <a class="hlk" href="#sweat-${s.w}">Read the Sweat&nbsp;›</a>`:`${e.hd||e.d} <a class="hlk" href="#week-${e.w}">Read Week ${e.w}&nbsp;›</a>`}</p></div>
+V.home=()=>{const e=ED[0],s=takeover(),o=s&&s.top;if(!s)homeFill(e);return `
+<section class="hero"><div class="wrap"><div><span class="kick">${SP.on?SP.kick:s?o.kick:(e.kick||`Rumble Report · Week ${e.w}`)}</span><h1>${SP.on?SP.t:(s||e).t}</h1><p>${SP.on?`${SP.hd} <a class="hlk" href="#${SP.slug}">Read Media Day&nbsp;›</a>`:s?`${o.hd||s.d} <a class="hlk" href="#sweat-${s.w}">Read the Sweat&nbsp;›</a>`:`${e.hd||e.d} <a class="hlk" href="#week-${e.w}">Read Week ${e.w}&nbsp;›</a>`}</p></div>
 ${s?poBug(o):'<div id="hbug"></div>'}</div></section>
 <div class="wrap">
 ${s&&o.pv?pvH({po:true,byes:[],...o.pv,m:o.pv.m.map(([a,b,t,lab])=>({a,b,t,lab}))},s.w):s?'':'<div id="hprev"></div>'}
@@ -842,15 +820,14 @@ const load=(k,w)=>{const f=`rr/${PUB[k].file}${w}.html`;const put=h=>{const d=$(
  if(cache[f])return put(cache[f]);
  fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{cache[f]=h;put(h)}).catch(()=>put('<div class="load">This edition couldn’t load. Pull down to refresh.</div>'))};
 /* Special article: load the body, then run its sticky section bar (.jmp) */
-let spTo='';
 const spTop=()=>{const n=document.querySelector('nav.top');return n?n.offsetHeight:56};
 const spOff=()=>{const j=$('.jmp');return spTop()+(j?j.offsetHeight:0)+10};
 const spMark=()=>{const j=$('.jmp');if(!j)return;document.documentElement.style.setProperty('--nh',spTop()+'px');const b=[...j.children],y=i=>document.getElementById(i.dataset.go).getBoundingClientRect().top;let c=b[0];for(const i of b)if(y(i)<=spOff()+20)c=i;
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=b[b.length-1];b.forEach(i=>i.setAttribute('aria-current',i===c))};
 const spGo=(id,sm)=>{const x=document.getElementById(id);if(x)scrollTo({top:x.getBoundingClientRect().top+scrollY-spOff(),behavior:sm&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})};
-const spLoad=()=>{const to=spTo;spTo='';const put=h=>{const d=$('#doc');if(!d||location.hash!=='#'+SP.slug)return;d.innerHTML=h;spMark();if(to){spGo(to);d.querySelectorAll('img').forEach(i=>{if(!i.complete)i.addEventListener('load',()=>spGo(to),{once:true})})}};
+const spLoad=()=>{const put=h=>{const d=$('#doc');if(!d||location.hash!=='#'+SP.slug)return;d.innerHTML=h;spMark()};
  if(cache[SP.f])return put(cache[SP.f]);fetch(SP.f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{cache[SP.f]=h;put(h)}).catch(()=>put('<div class="load">This article couldn’t load. Pull down to refresh.</div>'))};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-to]');if(a)spTo=a.dataset.to;const b=e.target.closest('.jmp button');if(b)spGo(b.dataset.go,1)});
+document.addEventListener('click',e=>{const b=e.target.closest('.jmp button');if(b)spGo(b.dataset.go,1)});
 addEventListener('scroll',spMark,{passive:true});addEventListener('resize',spMark);
 
 const render=()=>{let r=location.hash.slice(1)||'home';const rt=r.match(/^rosters\/(\w+)$/);if(rt){if(T[rt[1]]){RSEL=rt[1];try{localStorage.setItem('rp-team',RSEL)}catch(_){}}r='rosters'}const m=r.match(/^(week|sweat)-(\d+)$/);let sec=r;const k=m&&(m[1]==='week'?'rr':'mns');
