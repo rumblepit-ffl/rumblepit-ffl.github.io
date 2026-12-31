@@ -251,6 +251,7 @@ table.full th:nth-child(2),table.full td.tm{left:0;min-width:0;width:148px;max-w
 table.full td.tm div{gap:6px}table.full td.tm .lg{width:24px;height:24px}table.full td.tm b{font:700 16px/1.05 "Barlow Condensed",sans-serif}table.full td.tm{overflow:hidden}table.full td.tm small{display:none}
 table.full .cl{font-size:10.5px;padding:3px 5px}}
 .st td.pos{color:var(--win);font-weight:600}.st td.neg{color:var(--loss);font-weight:600}
+.ed.two{grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.ed.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ed.one{grid-template-columns:minmax(0,1fr)}
 .hx td,.hx th{white-space:nowrap}
 @media(max-width:600px){.st.hx td,.st.hx th{padding:8px 5px;font-size:14px}.st.hx th{font-size:11.5px;letter-spacing:.03em}.st.hx td.o .lg{width:22px;height:22px}.st.hx td.o div{gap:6px}.st.hx .fin{font-size:11px;padding:3px 5px;letter-spacing:.02em}}
@@ -462,6 +463,56 @@ tr.dnp td{color:var(--mut);font-style:italic}
 .gst{font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:9px 12px 0}
 .cwk{font-size:16px;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
 .cwk:first-child{margin-top:0}
+.md .jmp{position:sticky;top:var(--nh,56px);z-index:10;display:grid;grid-template-columns:1fr .8fr 1.15fr .8fr;margin:14px 0 0;background:#014A88;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgb(0 0 0/.22)}
+.md .jmp button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:5px 6px 2px;color:#fff;font:700 16px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;border-bottom:4px solid transparent;-webkit-tap-highlight-color:transparent}
+.md .jmp button+button{border-left:1px solid rgb(255 255 255/.18)}
+.md .jmp button[aria-current=true]{color:var(--gold);border-bottom-color:var(--gold)}
+.md .jmp button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+@media(max-width:699px){.md .jmp{margin-inline:-12px;border-radius:0}}
+.md .mdm{padding:16px 14px 18px}
+.md .mast .rl{width:min(46%,190px)}
+.md .mast .se{display:flex;align-items:center;gap:12px;margin:10px auto 16px;max-width:420px;font:800 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:#014B92}
+.md .se::before,.md .se::after{content:"";flex:1;height:3px;background:#FCBA02}
+.md .mast h1 .bl{width:min(80%,360px)}
+.md .mast h1 .dy{display:block;margin-top:14px;font:800 clamp(62px,19.5vw,88px)/.86 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#014B92}
+.md .dis{text-align:center;font-size:14.5px;line-height:1.4;color:var(--mut);font-style:italic;margin:14px 12px 0}
+.md .lede{font-size:18px}
+.md .pod{display:flex;align-items:center;gap:14px;margin:20px 0 4px;border-bottom:4px solid var(--gold)}
+.md .pod .lg{width:60px;height:60px;border:2px solid #fff}
+.md .pod h3{font-size:34px;line-height:1;text-transform:uppercase}.md .pod p{margin:4px 0 0;font-size:15px}
+.md .qa{padding:14px 0;border-top:1px solid var(--rule)}.md .pod+.qa{border-top:0}
+.md .qa .q{font-weight:600;font-size:15.5px;line-height:1.45;color:var(--mut);margin:0 0 6px}
+.md .qa .a{font:700 23px/1.18 "Barlow Condensed",sans-serif;color:var(--link);margin:0}
+.md .dh{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:center;padding:4px 0 12px}.md .dh i{position:absolute;left:50%;top:40px;transform:translate(-50%,-50%)}
+.md .dh .lg{width:72px;height:72px;margin:0 auto 6px;display:block}.md .dh b{display:block;white-space:nowrap;font:800 clamp(22px,6.8vw,28px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.md .dh i,.md .hd i{font:800 16px/1 "Barlow Condensed",sans-serif;color:var(--mut)}
+.md .dr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;text-align:center;padding:12px 0;border-top:1px solid var(--rule);align-items:center}
+.md .dr .k{grid-column:1/-1}.md .dr b{text-wrap:balance;font:700 21px/1.1 "Barlow Condensed",sans-serif}.md .dr small{display:block;font:500 13.5px/1.3 Barlow,sans-serif;color:var(--mut)}
+.md .ps{padding:14px}.md .ps .t2{text-transform:uppercase;margin:0 0 10px}
+.md .hd{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin-bottom:12px}
+.md .hd>div{align-self:stretch;background:var(--soft);border:1px solid var(--rule);border-radius:8px;padding:9px 6px;font:700 18px/1.15 "Barlow Condensed",sans-serif}
+.md .hd>.won{border:2px solid var(--gold);padding:8px 5px}
+.md .hd small{display:block;font:600 13px/1 Barlow,sans-serif;color:var(--mut);margin-bottom:5px}
+.md .edge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#00335F;border-radius:999px;padding:4px 14px 4px 4px;font:800 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.md .edge .lg{border:0}.md .edge.no{background:var(--soft);color:var(--mut);border:1px solid var(--rule);padding:9px 14px}
+.md .fc{text-align:center;padding:16px}.md .fc .k{font-size:17px}.md .fs2{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0 12px}
+.md .fs2>div{flex:1}.md .fs2 .lg{display:block;width:52px;height:52px;margin:0 auto 4px}.md .fs2 span{white-space:nowrap;font:700 16px/1 "Barlow Condensed",sans-serif}.md .fs2 b{font:800 60px/.9 "Barlow Condensed",sans-serif;color:var(--gold)}.md .fs2 i{font-size:26px}
+.md .xp{padding:16px 0;border-top:1px solid var(--rule)}.md .xp:last-child{padding-bottom:0}.md .xp .t2{font-size:27px;margin:0 0 4px}
+.md .xh{display:flex;align-items:center;gap:14px;margin-bottom:12px}.md .xh p.m{margin:0}.md .av2{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.md .pk{display:flex;align-items:center;gap:12px;background:light-dark(#e4effa,#123a61);border:2px solid var(--gold);border-radius:10px;padding:9px 12px}
+.md .pk .lg{width:36px;height:36px}.md .pk b{display:block;font:800 22px/1.05 "Barlow Condensed",sans-serif}.md .pk span{display:block;font-size:14px;line-height:1.35;margin-top:2px}
+/* Homepage feature for a special article (SP): quote cards and expert picks */
+.qg{display:grid;gap:14px}@media(min-width:760px){.qg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qc{display:flex;flex-direction:column;padding:16px;border-top:5px solid var(--gold)}
+.qc q{flex:1;quotes:"\201c" "\201d";font:700 25px/1.16 "Barlow Condensed",sans-serif;color:var(--link);text-wrap:pretty}
+.qc .by{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.qc .by b,.xpk b{display:block;line-height:1.2}.qc .by small{display:block;color:var(--mut);font-size:13.5px}
+.xpks{display:grid;padding:2px 14px}@media(min-width:760px){.xpks{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+.xpk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
+.xpk:first-child{border-top:0}@media(min-width:760px){.xpk:nth-child(2){border-top:0}}
+.xpk>img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.xpk .pkd{text-align:right;font:800 19px/1.05 "Barlow Condensed",sans-serif;color:var(--link)}.xpk .pkd small{display:block;font:600 14.5px/1.25 Barlow,sans-serif;color:var(--mut)}
+.ec .wk.sp{background:var(--gold)!important;color:var(--navy)}.ec .wk.sp small{color:var(--navy)}
 </style>
 
 <script>
@@ -519,6 +570,12 @@ const MNS=[
  {w:10,tag:'Chargers at Ravens',t:'Coin Flip',d:'Jeff is done at 119.10. Kevin trails by 8.43 with Justin Herbert left.'},
  {w:9,tag:'Bills at Vikings',t:'Ginger Snaps vs. Chase Me If You Cam',d:'Brian leads 77.89 to 74.56 with Jefferson left. Pico still has four starters to play.'}
 ];
+/* Special article. on:true puts it on top of the home page (hero, quotes, picks); on:false leaves it in News only. Body: rr/media-day.html. */
+const SP={on:true,slug:'media-day',f:'rr/media-day.html',kick:'Rumble Report · Special Edition',tag:'Special Edition · Rumble Bowl ’26',t:'Media Day',
+ hd:'Kevin and Kody meet the press before the Rumble Bowl. One of them leaves chicken nuggets out for Josh Allen. The other one owns this website.',
+ d:'Kevin and Kody meet the press, and the experts make their picks. Some of them even answered the question.',
+ q:[['kevin','I leave a chicken nugget out for Josh Allen every Saturday night. In the morning it’s gone.','On the secret to beating Kody'],['kody','If I win, it’s the greatest story in league history. If I lose, the site will be down for maintenance.','On fair coverage from his own website']],
+ x:[['expert-mccoffee.png','Pat McCoffee','Purple Drank','141-128'],['expert-millions.png','Matt Millions','Roosters','16-0'],['expert-promo.png','Antonio Promo','Purple Drank','131-128'],['mom.jpg','Kevin’s Mom','Purple Drank','200-0'],['chasemeifyoucam.jpg','Pico','None','Wrong chat'],['yakkum.jpg','Darren','Yakkum','177.88']]};
 const PUB={rr:{list:ED,name:'Rumble Report',slug:'rumble-report',route:'week',file:'w'},mns:{list:MNS,name:'Monday Night Sweat',slug:'monday-night-sweat',route:'sweat',file:'m'}};
 const $=s=>document.querySelector(s);
 const logo=(k,z)=>`<img class="lg" src="img/${T[k].l}.jpg?v=3" width="${z}" height="${z}" alt="" loading="lazy">`;
@@ -531,6 +588,7 @@ const fitTk=()=>document.querySelectorAll('#ticker .tn').forEach(e=>{let z=15;e.
 const card=(e,i,_,r='week')=>`<a class="card ec${i===0?' new':''}${r==='sweat'?' sw':''}" href="#${r}-${e.w}"><div class="wk"><small>WEEK</small><b>${e.w}</b></div><div><div class="tg">${e.tag}</div><h3>${e.t}</h3><p>${e.d}</p></div></a>`;
 
 /* sc: optional [a's points, b's points], shown in place of seeds */
+const spCard=()=>`<a class="card ec new" href="#${SP.slug}"><div class="wk sp"><small>BOWL</small><b>’26</b></div><div><div class="tg">${SP.tag}</div><h3>${SP.t}</h3><p>${SP.d}</p></div></a>`;
 const mu=(lab,a,b,txt,sc)=>`<div class="card mu"><div class="lab">${lab}</div>${[a,b].map((k,i)=>`<div class="tr">${logo(k,44)}<div><div class="nm">${T[k].n}</div><div class="ow">${T[k].o} · ${T[k].r}</div></div><div class="sd${sc&&sc[i]>sc[1-i]?' win':''}">${sc?f2(sc[i]):'#'+T[k].s}</div></div>`).join('')}${txt?`<p>${txt}</p>`:''}</div>`;
 const byes=ks=>ks.length?`<div class="byes">${ks.map(k=>`<div class="bye">${logo(k,40)}<div><b>#${T[k].s} ${T[k].n}</b><small>First-round bye · ${T[k].r}</small></div></div>`).join('')}</div>`:'';
 /* Home hero score bug + "On Deck" preview: read from the latest Rumble Report page (rr/w<N>.html).
@@ -580,7 +638,17 @@ const ORDER=Object.keys(T).sort((a,b)=>T[a].s-T[b].s);
 const table=()=>`<div class="card" style="padding:4px 10px 10px"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th><th class="hide">Status</th></tr></thead><tbody>${ORDER.map(k=>{const t=T[k];const cls=t.s<=6?'in':'';const line=t.s===6?' line':'';const c=t.s===1?'y':t.s===2?'y':t.s<=6?'p':'';return `<tr class="${cls}${line}"><td class="rk">${t.s}</td><td class="tm"><div>${logo(k,32)}<span><b>${t.n}</b><small>${t.o}</small></span></div></td><td><b>${t.r}</b></td><td>${f2(t.pf)}</td><td class="hide"><span class="cl ${c}">${t.st}</span></td></tr>`}).join('')}</tbody></table></div><p class="note">${LG.done?'Final regular-season standings':'Standings through Week '+LG.wk}. Ties broken by points scored. Gold line marks the playoff cutoff.</p>`;
 
 const V={};
-V.home=()=>{const e=ED[0],s=takeover(),o=s&&s.top;if(!s)homeFill(e);return `
+const spHome=()=>`<section class="hero"><div class="wrap"><div><span class="kick">${SP.kick}</span><h1>${SP.t}</h1><p>${SP.hd} <a class="hlk" href="#${SP.slug}">Read Media Day&nbsp;›</a></p></div>
+${bugH({a:'kody',b:'kevin',rec:['14-1','12-4'],img:'img/rumble-bowl-2026.png',tag:'Rumble Bowl 2026'})}</div></section>
+<div class="wrap">
+<section class="blk"><div class="sh"><h2>Heard at Media Day</h2><a href="#${SP.slug}" data-to="md-press">All the answers ›</a></div><div class="qg">${SP.q.map(([k,q,c])=>`<a class="card qc" href="#${SP.slug}" data-to="md-press"><q>${q}</q><div class="by">${logo(k,44)}<div><b>${T[k].o}, ${T[k].n}</b><small>${c}</small></div></div></a>`).join('')}</div></section>
+<section class="blk"><div class="sh"><h2>Expert Picks</h2><a href="#${SP.slug}" data-to="md-exp">Their reasons ›</a></div><div class="card xpks">${SP.x.map(([i,n,t,v])=>`<a class="xpk" href="#${SP.slug}" data-to="md-exp"><img src="img/${i}" width="44" height="44" alt=""><b>${n}</b><span class="pkd">${t}<small>${v}</small></span></a>`).join('')}</div><p class="note">The quotes are made up. The grudges are real.</p></section>
+<section class="blk"><div class="sh"><h2>Rumble Report</h2><a href="#rumble-report">All editions ›</a></div><div class="ed two">${spCard()}${card(ED[0],1)}</div></section>
+<section class="blk"><div class="sh"><h2>Monday Night Sweat</h2><a href="#monday-night-sweat">All editions ›</a></div><div class="ed one">${card(MNS[0],0,0,'sweat')}</div></section>
+<section class="blk"><div class="sh"><h2>Standings</h2><a href="#standings">Full table ›</a></div>${table()}</section>
+</div>`;
+V[SP.slug]=()=>`<div class="wkh"><div class="wrap"><div class="crumb"><a href="#news">News</a> › <a href="#rumble-report">Rumble Report</a> › ${SP.t}</div></div></div><div class="doc" id="doc"><div class="load">Loading…</div></div>`;
+V.home=()=>{if(SP.on)return spHome();const e=ED[0],s=takeover(),o=s&&s.top;if(!s)homeFill(e);return `
 <section class="hero"><div class="wrap"><div><span class="kick">${s?o.kick:(e.kick||`Rumble Report · Week ${e.w}`)}</span><h1>${(s||e).t}</h1><p>${s?`${o.hd||s.d} <a class="hlk" href="#sweat-${s.w}">Read the Sweat&nbsp;›</a>`:`${e.hd||e.d} <a class="hlk" href="#week-${e.w}">Read Week ${e.w}&nbsp;›</a>`}</p></div>
 ${s?poBug(o):'<div id="hbug"></div>'}</div></section>
 <div class="wrap">
@@ -589,9 +657,9 @@ ${s&&o.pv?pvH({po:true,byes:[],...o.pv,m:o.pv.m.map(([a,b,t,lab])=>({a,b,t,lab})
 <section class="blk"><div class="sh"><h2>Monday Night Sweat</h2><a href="#monday-night-sweat">All editions ›</a></div><div class="ed one">${card(MNS[0],0,0,'sweat')}</div></section>
 <section class="blk"><div class="sh"><h2>Standings</h2><a href="#standings">Full table ›</a></div>${table()}</section>
 </div>`};
-V.news=()=>`<div class="ph"><div class="wrap"><h1>News</h1><p>Read all about it. Then go yell in the group chat.</p></div></div><div class="wrap"><section class="blk"><div class="sh"><h2>Latest Rumble Report</h2><a href="#rumble-report">All editions ›</a></div><div class="ed one">${card(ED[0],0)}</div></section><section class="blk"><div class="sh"><h2>Latest Monday Night Sweat</h2><a href="#monday-night-sweat">All editions ›</a></div><div class="ed one">${card(MNS[0],0,0,'sweat')}</div></section></div>`;
+V.news=()=>`<div class="ph"><div class="wrap"><h1>News</h1><p>Read all about it. Then go yell in the group chat.</p></div></div><div class="wrap"><section class="blk"><div class="sh"><h2>Latest Rumble Report</h2><a href="#rumble-report">All editions ›</a></div><div class="ed two">${spCard()}${card(ED[0],1)}</div></section><section class="blk"><div class="sh"><h2>Latest Monday Night Sweat</h2><a href="#monday-night-sweat">All editions ›</a></div><div class="ed one">${card(MNS[0],0,0,'sweat')}</div></section></div>`;
 V['monday-night-sweat']=()=>`<div class="ph sw mnsm"><div class="wrap"><h1><img src="img/mns.jpg?v=2" alt="The Monday Night Sweat" width="1040" height="328"></h1><p>Somebody&#8217;s down by 20 and praying for garbage time&#8230;</p></div></div><div class="wrap"><section class="blk"><div class="sh"><h2>2026 Season</h2><a href="#sweat-${MNS[0].w}">Latest ›</a></div><div class="ed">${MNS.map((e,i)=>card(e,i,0,'sweat')).join('')}</div></section></div>`;
-V['rumble-report']=()=>`<div class="rrm"><div class="wrap"><img src="img/rumblereport.png?v=2" alt="The Rumble Report" width="1440" height="419"><p>Read by all 12 owners. Respected by none.</p></div></div><div class="wrap"><section class="blk"><div class="sh"><h2>2026 Season</h2><a href="#week-${ED[0].w}">Latest ›</a></div><div class="ed">${ED.map(card).join('')}</div></section></div>`;
+V['rumble-report']=()=>`<div class="rrm"><div class="wrap"><img src="img/rumblereport.png?v=2" alt="The Rumble Report" width="1440" height="419"><p>Read by all 12 owners. Respected by none.</p></div></div><div class="wrap"><section class="blk"><div class="sh"><h2>2026 Season</h2><a href="#week-${ED[0].w}">Latest ›</a></div><div class="ed">${spCard()}${ED.map(card).join('')}</div></section></div>`;
 const stats=()=>{const S={};for(const k in T)S[k]={w:0,l:0,pf:0,pa:0,hi:-1,lo:1e9,res:[]};
  for(const [wk,gs] of GAMES)for(const [a,x,b,y] of gs){for(const [k,p,q] of [[a,x,y],[b,y,x]]){const r=S[k];r.pf+=p;r.pa+=q;r.hi=Math.max(r.hi,p);r.lo=Math.min(r.lo,p);const W=p>q;W?r.w++:r.l++;r.res.push(W?'W':'L')}}
  const top=Math.max(...Object.values(S).map(r=>r.w));
@@ -773,9 +841,21 @@ const cache={};
 const load=(k,w)=>{const f=`rr/${PUB[k].file}${w}.html`;const put=h=>{const d=$('#doc');if(d&&d.dataset.f===f){d.innerHTML=h;d.querySelectorAll('.stk span.m').forEach(m=>{const g=m.textContent.trim().match(/^(QB|RB|WR|TE|K|D\/ST) · ([A-Z]{2,3})$/);if(g)m.outerHTML=ptag(g[1],g[2])})}};$('#doc').dataset.f=f;
  if(cache[f])return put(cache[f]);
  fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{cache[f]=h;put(h)}).catch(()=>put('<div class="load">This edition couldn’t load. Pull down to refresh.</div>'))};
+/* Special article: load the body, then run its sticky section bar (.jmp) */
+let spTo='';
+const spTop=()=>{const n=document.querySelector('nav.top');return n?n.offsetHeight:56};
+const spOff=()=>{const j=$('.jmp');return spTop()+(j?j.offsetHeight:0)+10};
+const spMark=()=>{const j=$('.jmp');if(!j)return;document.documentElement.style.setProperty('--nh',spTop()+'px');const b=[...j.children],y=i=>document.getElementById(i.dataset.go).getBoundingClientRect().top;let c=b[0];for(const i of b)if(y(i)<=spOff()+20)c=i;
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=b[b.length-1];b.forEach(i=>i.setAttribute('aria-current',i===c))};
+const spGo=(id,sm)=>{const x=document.getElementById(id);if(x)scrollTo({top:x.getBoundingClientRect().top+scrollY-spOff(),behavior:sm&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})};
+const spLoad=()=>{const to=spTo;spTo='';const put=h=>{const d=$('#doc');if(!d||location.hash!=='#'+SP.slug)return;d.innerHTML=h;spMark();if(to){spGo(to);d.querySelectorAll('img').forEach(i=>{if(!i.complete)i.addEventListener('load',()=>spGo(to),{once:true})})}};
+ if(cache[SP.f])return put(cache[SP.f]);fetch(SP.f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{cache[SP.f]=h;put(h)}).catch(()=>put('<div class="load">This article couldn’t load. Pull down to refresh.</div>'))};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-to]');if(a)spTo=a.dataset.to;const b=e.target.closest('.jmp button');if(b)spGo(b.dataset.go,1)});
+addEventListener('scroll',spMark,{passive:true});addEventListener('resize',spMark);
+
 const render=()=>{let r=location.hash.slice(1)||'home';const rt=r.match(/^rosters\/(\w+)$/);if(rt){if(T[rt[1]]){RSEL=rt[1];try{localStorage.setItem('rp-team',RSEL)}catch(_){}}r='rosters'}const m=r.match(/^(week|sweat)-(\d+)$/);let sec=r;const k=m&&(m[1]==='week'?'rr':'mns');
- if(m&&PUB[k].list.some(e=>e.w===+m[2])){$('#main').innerHTML=doc(k,+m[2]);sec=PUB[k].slug;load(k,+m[2])}else{if(!V[r]){r='home';sec='home'}$('#main').innerHTML=V[r]()}
- const top=['news','rumble-report','monday-night-sweat'].includes(sec)?'news':['history','best-worst','records','owners','stats'].includes(sec)?'history':['standings','playoffs'].includes(sec)?'season':['rosters','contracts','draft-budget','how-contracts-work'].includes(sec)?'rosters':sec;
+ if(m&&PUB[k].list.some(e=>e.w===+m[2])){$('#main').innerHTML=doc(k,+m[2]);sec=PUB[k].slug;load(k,+m[2])}else{if(!V[r]){r='home';sec='home'}$('#main').innerHTML=V[r]();if(r===SP.slug)sec='rumble-report'}
+ const top=['news','rumble-report','monday-night-sweat',SP.slug].includes(sec)?'news':['history','best-worst','records','owners','stats'].includes(sec)?'history':['standings','playoffs'].includes(sec)?'season':['rosters','contracts','draft-budget','how-contracts-work'].includes(sec)?'rosters':sec;
  document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===top));
  $('#sub').hidden=top!=='news';
  $('#sub2').hidden=top!=='history';
@@ -785,12 +865,13 @@ const render=()=>{let r=location.hash.slice(1)||'home';const rt=r.match(/^roster
  document.querySelectorAll('#sub a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===sec));
  /* bring the current sub-tab into view, clear of the scroll hints */
  {const a=document.querySelector('.sub:not([hidden]) a[aria-current=true]');if(a){const n=a.parentNode,x=a.getBoundingClientRect(),y=n.getBoundingClientRect();n.scrollLeft+=x.left+x.width/2-y.left-y.width/2}}
- const t=m?`Week ${m[2]} · ${PUB[k].name}`:({home:'',news:'News','rumble-report':'Rumble Report','monday-night-sweat':'Monday Night Sweat',standings:'Standings',playoffs:'Playoffs',history:'Champions','best-worst':'Best & Worst',records:'All-Time Records',owners:'Owner Stats',stats:'All-Time Records',rosters:'Team Rosters',contracts:'All Contracts','draft-budget':'Draft Budget','how-contracts-work':'How Contracts Work'})[r];
+ const t=m?`Week ${m[2]} · ${PUB[k].name}`:({home:'',[SP.slug]:SP.t,news:'News','rumble-report':'Rumble Report','monday-night-sweat':'Monday Night Sweat',standings:'Standings',playoffs:'Playoffs',history:'Champions','best-worst':'Best & Worst',records:'All-Time Records',owners:'Owner Stats',stats:'All-Time Records',rosters:'Team Rosters',contracts:'All Contracts','draft-budget':'Draft Budget','how-contracts-work':'How Contracts Work'})[r];
  document.title=(t?t+' · ':'')+'Rumble Pit HQ';
  window.scrollTo(0,0);
  const c=document.querySelector('#chips [aria-current=true]');if(c)c.scrollIntoView({inline:'center',block:'nearest'});
  const n=document.querySelector('#nav [aria-current=true]');if(n)n.scrollIntoView({inline:'nearest',block:'nearest'});
  window.scrollTo(0,0);
+ if(r===SP.slug)spLoad();
 };
 addEventListener('hashchange',render);render();
 }
