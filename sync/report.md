@@ -1,4 +1,4 @@
-# Roster sync report — 2026-12-31 23:38 CT
+# Roster sync report — 2027-01-01 05:38 CT
 
 ESPN: 201 rostered players (23 in IR slots), 45 trades. Trade Log: 24 Applied rows matched.
 
@@ -20,12 +20,11 @@ ESPN: 201 rostered players (23 in IR slots), 45 trades. Trade Log: 24 Applied ro
 
 ## Draft Budget changed: no
 
-## Standings, playoffs and scores (2)
+## Standings, playoffs and scores (0)
 
 Regular season: 14 of 14 weeks final. Ticker: LIVE · RUMBLE BOWL.
 
-- score ticker: LIVE · RUMBLE BOWL
-- playoff bracket updated
+- No change.
 
 ## Team logos: 0 new change(s), 0 waiting to be updated
 
